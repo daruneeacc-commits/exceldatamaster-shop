@@ -862,6 +862,7 @@ function sample(){var S=blank(),T=TODAY,m=function(n){return addD(T,n)};
   ec.forEach(function(c,j){var d=mm+"-"+String(Math.min(last,[25,1,10,15,20,5][j])).padStart(2,"0");if(d<=T)S.tx.push({id:"o"+k+j,t:"out",d:d,a:Math.round(ea[j]*(0.85+((k*7+j*3)%10)/30)),c:c,n:c,m:"โอนเงิน"})});
   if(k>0){var si=[62000,48000,71000,55000,83000][5-k]||60000;S.tx.push({id:"in"+k,t:"in",d:mm+"-18",a:si,c:"ค่าบริการ",n:"รายได้งานบริการ",m:"โอนเงิน"});S.tx.push({id:"is"+k,t:"in",d:mm+"-26",a:Math.round(si*0.25),c:"ขายสินค้า",n:"ขายสินค้า",m:"เงินสด"})}}
  S.tx.push({id:"in0",t:"in",d:addD(T,-Math.min(3,+T.slice(8)-1)),a:38500,c:"ค่าบริการ",n:"รายได้งานบริการ",m:"โอนเงิน"});
+ S.tx.push({id:"in0b",t:"in",d:addD(T,-Math.min(6,+T.slice(8)-1)),a:32000,c:"ค่าบริการ",n:"รายได้งานบริการ (งวดที่ 1)",m:"โอนเงิน"});
  S.tx.push({id:"op1",t:"out",d:m(-8),a:1200,c:"ค่าเดินทาง/ขนส่ง",n:"ค่ารถไปถ่ายงาน",pid:"p0",m:"เงินสด"});
  S.bud={"การตลาด/โฆษณา":5000,"อุปกรณ์สำนักงาน":2000,"ค่าน้ำ-ไฟ-เน็ต":3500};
  return S}
