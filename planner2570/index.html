@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planner 2570 ไฟล์ Excel วางแผนทั้งปี 5 สี | Excel Data Master</title>
+<meta name="description" content="แพลนเนอร์ Excel ปี 2570 ครบในไฟล์เดียว ปฏิทินทั้งปี+วันหยุด หน้ารายเดือน 12 เดือน To-Do เป้าหมาย ติดตามนิสัย รายรับรายจ่าย แดชบอร์ด มี 5 สี ใช้ได้ทั้ง Excel และ Google Sheets">
+<meta property="og:title" content="Planner 2570 · ไฟล์ Excel วางแผนทั้งปี มี 5 สี">
+<meta property="og:description" content="ปฏิทิน · เป้าหมาย · นิสัย · การเงิน ครบในไฟล์เดียว ใช้ได้ Excel & Google Sheets">
+<meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-planner2570.jpg">
+<meta property="og:type" content="product">
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2e9e7b;--g2:#23856a;--gl:#e3f6ef;--pk:#ff8fab;--tx:#22342d;--mu:#667a72;--bg:#f7fcfa}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:var(--tx);background:var(--bg);line-height:1.6}
+a{color:var(--g)}img{max-width:100%;display:block}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid #e3eee9;position:sticky;top:0;z-index:9}
+header .w{display:flex;align-items:center;gap:12px;height:56px}header b{flex:1;color:var(--g)}
+.btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:12px;border:0;cursor:pointer;font-size:17px}
+.btn:hover{background:var(--g2)}.btn.ln{background:#06c755}.btn.o{background:#fff;color:var(--g);border:2px solid var(--g)}
+.hero{padding:34px 0 10px;background:radial-gradient(circle at 10% 10%,#d3f3e6,transparent 45%),radial-gradient(circle at 90% 0,#ebe2fd,transparent 45%)}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center}
+h1{font-size:44px;line-height:1.2;margin:0 0 10px}h1 span{color:var(--g)}
+.tag{display:inline-block;background:#ffe3ea;color:#c2456b;font-weight:700;padding:4px 12px;border-radius:99px;font-size:14px;margin-bottom:10px}
+.price{display:flex;align-items:baseline;gap:10px;margin:16px 0}.price b{font-size:40px;color:var(--g)}.price small{color:var(--mu)}
+.hero img{border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.ticks{list-style:none;padding:0;margin:12px 0}.ticks li{padding:3px 0}.ticks li:before{content:"✓ ";color:var(--g);font-weight:700}
+section{padding:40px 0}h2{font-size:30px;text-align:center;margin:0 0 6px}.sub{text-align:center;color:var(--mu);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e3eee9;border-radius:16px;padding:18px}.card i{font-style:normal;font-size:26px}.card b{display:block;margin:6px 0 2px;font-size:17px}.card p{margin:0;color:var(--mu);font-size:14.5px}
+.shot{background:#fff;border-radius:16px;padding:10px;box-shadow:0 10px 26px rgba(0,0,0,.08);margin-bottom:18px}.shot img{border-radius:10px}
+.shot h3{margin:4px 6px 10px;font-size:18px}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.cols div{background:#fff;border-radius:14px;padding:8px;text-align:center;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.06)}.cols img{border-radius:8px;margin-bottom:6px}
+.cols span{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px}
+.buy{background:linear-gradient(120deg,#c8f1e0,#e6dcfb 70%,#ffe0e8);border-radius:22px;padding:30px;text-align:center}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.steps div{background:#fff;border-radius:14px;padding:14px;text-align:left}.steps div:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;margin-right:8px}
+details{background:#fff;border:1px solid #e3eee9;border-radius:12px;padding:12px 16px;margin-bottom:8px}summary{font-weight:600;cursor:pointer}
+.up{background:#fff;border:2px dashed var(--g);border-radius:18px;padding:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 0 90px}
+.fixb{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3eee9;padding:10px 16px;display:none;gap:10px;align-items:center;z-index:9}
+.fixb b{flex:1;color:var(--g);font-size:20px}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}h1{font-size:32px}.cols{grid-template-columns:repeat(3,1fr)}.fixb{display:flex}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="w"><b>Excel Data Master</b><a href="/">หน้าร้าน</a><a class="btn" href="#buy" style="padding:8px 16px;font-size:15px">สั่งซื้อ</a></div></header>
+
+<div class="hero"><div class="w">
+ <div>
+  <span class="tag">🎉 ใหม่ · รับปี 2570</span>
+  <h1>Planner <span>2570</span><br>วางแผนทั้งปี ในไฟล์ Excel เดียว</h1>
+  <div>ปฏิทิน · เป้าหมาย · นิสัย · การเงิน ครบ จัดชีวิตและงานให้เป็นระบบตั้งแต่วันแรกของปี</div>
+  <ul class="ticks"><li>24 หน้า พร้อมใช้ แค่กรอก</li><li>มี 5 สีให้เลือก มินต์ · ชมพู · ฟ้า · ม่วง · ครีม</li><li>ใช้ได้ทั้ง Excel และ Google Sheets</li><li>วันหยุดปี 2570 ใส่ให้แล้ว</li></ul>
+  <div class="price"><b><span data-p="">599</span> บาท</b><small>จ่ายครั้งเดียว ได้ครบ 5 สี</small></div>
+  <a class="btn js-buy" href="#buy">🛒 สั่งซื้อเลย</a>
+ </div>
+ <img src="hero.webp" alt="ตัวอย่าง Planner 2570" width="1200" height="1200">
+</div></div>
+
+<section><div class="w">
+ <h2>มีอะไรในไฟล์</h2><p class="sub">ทุกหน้าลิงก์กัน กรอกที่เดียว สรุปให้อัตโนมัติ</p>
+ <div class="grid">
+  <div class="card"><i>📊</i><b>แดชบอร์ดทั้งปี</b><p>งานเสร็จ · % เป้าหมาย · เงินที่ออมได้ · % นิสัย · งานใกล้กำหนด · วันหยุดถัดไป</p></div>
+  <div class="card"><i>📅</i><b>ปฏิทินทั้งปี + วันหยุด</b><p>12 เดือนในหน้าเดียว ไฮไลต์วันหยุดและวันสำคัญปี 2570</p></div>
+  <div class="card"><i>🗓️</i><b>หน้ารายเดือน 12 หน้า</b><p>ปฏิทินมีช่องจด · เป้าหมายเดือน · สิ่งที่ต้องทำ · การเงินเดือนนั้น</p></div>
+  <div class="card"><i>📝</i><b>วางแผนรายสัปดาห์</b><p>ใส่วันจันทร์ วันที่เรียงให้ แบ่งเช้า-บ่าย-เย็น + 3 เรื่องสำคัญ</p></div>
+  <div class="card"><i>✅</i><b>To-Do 200 งาน</b><p>สถานะ · ความสำคัญ · กำหนดเสร็จ เลยกำหนดเป็นสีแดง เสร็จแล้วขีดฆ่า</p></div>
+  <div class="card"><i>🏆</i><b>เป้าหมาย 8 ข้อ</b><p>แตกเป็นขั้นตอน ติ๊ก ✓ แล้ว % ขึ้นเอง + ช่องรางวัลให้ตัวเอง</p></div>
+  <div class="card"><i>🌱</i><b>ติดตามนิสัย</b><p>8 นิสัย × 12 เดือน ติ๊กรายวัน คิด % สำเร็จให้</p></div>
+  <div class="card"><i>💰</i><b>รายรับ-รายจ่าย + งบ</b><p>จด 800 รายการ สรุปรายเดือน งบตามหมวด ใช้เกินเป็นสีแดง พร้อมกราฟ</p></div>
+ </div>
+</div></section>
+
+<section style="background:#fff"><div class="w">
+ <h2>ตัวอย่างหน้าจริง</h2><p class="sub">ภาพจากไฟล์จริง (สีมินต์)</p>
+ <div class="shot"><h3>🗓️ หน้ารายเดือน</h3><img src="p06.webp" alt="หน้ารายเดือน" loading="lazy"></div>
+ <div class="shot"><h3>📅 ปฏิทินทั้งปี</h3><img src="p03.webp" alt="ปฏิทินทั้งปี" loading="lazy"></div>
+ <div class="shot"><h3>📊 แดชบอร์ด</h3><img src="p02.webp" alt="แดชบอร์ด" loading="lazy"></div>
+</div></section>
+
+<section><div class="w">
+ <h2>เลือกสีที่ชอบ</h2><p class="sub">ซื้อครั้งเดียว ได้ครบทั้ง 5 สี</p>
+ <div class="cols">
+  <div><img src="c-mint.webp" alt="มินต์" loading="lazy"><span style="background:#2E9E7B"></span>มินต์</div>
+  <div><img src="c-pink.webp" alt="ชมพู" loading="lazy"><span style="background:#D9668F"></span>ชมพู</div>
+  <div><img src="c-sky.webp" alt="ฟ้า" loading="lazy"><span style="background:#3A8BD6"></span>ฟ้า</div>
+  <div><img src="c-lav.webp" alt="ม่วง" loading="lazy"><span style="background:#8A6BD4"></span>ม่วง</div>
+  <div><img src="c-cream.webp" alt="ครีม" loading="lazy"><span style="background:#A8814A"></span>ครีม</div>
+ </div>
+</div></section>
+
+<section id="buy"><div class="w"><div class="buy">
+ <h2>Planner 2570 · <span style="color:var(--g)">599 บาท</span></h2>
+ <p class="sub" style="margin-bottom:10px">ไฟล์ Excel 5 สี · ใช้ได้ Excel & Google Sheets · ใช้ได้ตลอด</p>
+ <div class="steps"><div>กดสั่งซื้อ</div><div>สแกน QR จ่ายเงิน แนบสลิป</div><div>ได้ลิงก์ดาวน์โหลดทางอีเมล</div></div>
+ <a class="btn js-buy" href="https://line.me/R/ti/p/@856tvnxs">🛒 สั่งซื้อ Planner 2570</a>
+ <p style="margin:12px 0 0"><a class="btn ln" href="https://line.me/R/ti/p/@856tvnxs" style="padding:9px 18px;font-size:15px">💬 สอบถามทาง LINE</a></p>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="up"><div style="font-size:40px">📱</div><div style="flex:1;min-width:240px"><b style="font-size:18px">อยากใช้บนมือถือ ซิงก์ทุกเครื่อง?</b><br><span style="color:var(--mu)">ลอง EDM Planner แบบออนไลน์ ใช้ได้ทั้ง iPhone / Android / คอม ข้อมูลไม่หาย ทดลองฟรี 7 วัน</span></div><a class="btn o" href="/lifeplan/?start=signup">ทดลองฟรี</a></div>
+</div></section>
+
+<section><div class="w" style="max-width:800px">
+ <h2>คำถามที่พบบ่อย</h2>
+ <details><summary>ใช้บนมือถือได้ไหม</summary>ได้ค่ะ เปิดด้วยแอป Excel หรือ Google Sheets บนมือถือ (กรอกบนคอมจะสะดวกที่สุด)</details>
+ <details><summary>ใช้ Google Sheets ได้ไหม</summary>ได้ค่ะ อัปโหลดไฟล์ขึ้น Google Drive แล้วเปิดด้วย Google ชีต</details>
+ <details><summary>ได้กี่สี</summary>ซื้อครั้งเดียวได้ครบ 5 สี เลือกใช้สีไหนก็ได้ หรือใช้หลายสีแยกงาน/ส่วนตัว</details>
+ <details><summary>วันหยุดปี 2570 ครบไหม</summary>ใส่วันหยุดตามประกาศวันหยุดธนาคารปี 2570 ไว้แล้ว ถ้า ครม. ประกาศวันหยุดพิเศษเพิ่ม เพิ่มเองได้ในหน้าวันหยุด</details>
+ <details><summary>ปีหน้าใช้ต่อได้ไหม</summary>เปลี่ยนปีในหน้าเริ่มต้น ปฏิทินทุกหน้าเปลี่ยนตาม (วันหยุดต้องแก้ตามปีนั้น)</details>
+ <details><summary>จ่ายเงินแล้วได้ไฟล์เมื่อไหร่</summary>ร้านตรวจสลิปแล้วส่งลิงก์ดาวน์โหลดเข้าอีเมลภายใน 2 ชม. (8:00–22:00)</details>
+</div></section>
+
+<footer>© Excel Data Master · exceldatamaster.com · LINE @856tvnxs</footer>
+<div class="fixb"><b>599 บาท</b><a class="btn js-buy" href="#buy">🛒 สั่งซื้อ</a></div>
+<script>
+/* รหัสสินค้าในหลังร้าน: ใส่แล้วปุ่มสั่งซื้อจะไปตะกร้าหน้าร้าน (ว่าง = ทักไลน์) */
+var BUY="";
+if(BUY){document.querySelectorAll(".js-buy").forEach(function(a){if(a.getAttribute("href")!=="#buy")a.href="/?buy="+BUY});
+ var b=document.querySelector("#buy .js-buy");if(b)b.href="/?buy="+BUY;document.querySelectorAll("[data-p]").forEach(function(e){e.setAttribute("data-p",BUY)})}
+</script>
+<script src="../assets/track.js?v=6" defer></script>
+</body>
+</html>
