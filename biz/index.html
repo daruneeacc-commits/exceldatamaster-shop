@@ -223,6 +223,7 @@ nav.side button.on .ib{background:rgba(255,255,255,.25);color:#fff;box-shadow:no
  <div class="brand"><i id="logo"></i><div><b>ระบบบริหารธุรกิจ</b><small>Excel Data Master</small></div></div>
  <nav class="side" id="side"></nav>
  <button class="thb" data-a="theme">🎨 เปลี่ยนธีม</button>
+ <a class="thb" href="guide/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">📖 คู่มือใช้งาน</a>
  <div class="side-f">ข้อมูลเก็บในเครื่องนี้ · สำรองได้ที่ ตั้งค่า</div>
 </aside>
 <main id="main"></main>
@@ -440,7 +441,7 @@ V.dash=function(){
  var empty=!D.cust.length&&!D.tx.length&&!D.docs.length&&!D.tasks.length;
  var h=head("ภาพรวม",fdl(TODAY),'<button class="btn" data-a="quick">＋ เพิ่มด่วน</button>');
  if(empty&&!DEMO)h+='<div class="welcome">'+hero(190)+'<div><h2 style="margin:0 0 6px">👋 สวัสดีค่ะ น้องมิ้นพร้อมช่วยแล้ว!</h2><div>รวมลูกค้า ดีลขาย โปรเจกต์ งาน นัดหมาย ใบเสนอราคา บิล และรายรับ-รายจ่าย ไว้ในที่เดียว</div>'+
-  '<button class="btn" data-a="go" data-id="set">1. ใส่ข้อมูลกิจการ</button><button class="btn" data-a="new" data-id="cust">2. เพิ่มลูกค้าคนแรก</button><button class="btn" data-a="loadSample">👀 ลองดูข้อมูลตัวอย่างก่อน</button></div></div>';
+  '<button class="btn" data-a="go" data-id="set">1. ใส่ข้อมูลกิจการ</button><button class="btn" data-a="new" data-id="cust">2. เพิ่มลูกค้าคนแรก</button><button class="btn" data-a="loadSample">👀 ลองดูข้อมูลตัวอย่างก่อน</button><a class="btn" href="guide/" target="_blank" rel="noopener" style="text-decoration:none">📖 คู่มือใช้งาน</a></div></div>';
  else h+='<div class="welcome wel-s" style="padding:12px 16px">'+mascot("chart",84)+'<div><b style="font-size:16px">'+greet()+'</b><div class="mu" style="font-size:13.5px">'+tip()+'</div></div></div>';
  h+='<div class="kpis">'+kpi("💵","#16a34a","รายรับเดือนนี้",f0(inc),pinc?((inc>=pinc?"▲ ":"▼ ")+Math.abs(Math.round((inc-pinc)*100/pinc))+"% จากเดือนก่อน"):"","fin")+
   kpi("💸","#dc2626","รายจ่ายเดือนนี้",f0(exp),"","fin")+kpi("📊","#1d7a46","กำไรสุทธิเดือนนี้",'<span class="'+(inc-exp<0?"red":"")+'">'+f0(inc-exp)+'</span>',"","rep")+

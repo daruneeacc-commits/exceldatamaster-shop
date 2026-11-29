@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือใช้งาน ระบบบริหารธุรกิจ | Excel Data Master</title>
+<meta name="description" content="คู่มือใช้งานระบบบริหารธุรกิจออนไลน์ ทีละขั้นพร้อมรูป ลูกค้า ดีลขาย งาน นัดหมาย ใบเสนอราคา บิล QR พร้อมเพย์ รายรับ-รายจ่าย รายงาน">
+<link rel="canonical" href="https://exceldatamaster.com/biz/guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="คู่มือใช้งาน · ระบบบริหารธุรกิจ">
+<meta property="og:description" content="ทีละขั้นพร้อมรูป เริ่มใช้ได้ใน 10 นาที">
+<meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-biz.jpg">
+<meta property="og:url" content="https://exceldatamaster.com/biz/guide/">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#1f3a30;--sub:#55695f;--line:#d8eee4;--bg:#f4fbf8;--c:#2e9e7b;--c2:#e3f6ef;--green:#1f7a5e;--f:"IBM Plex Sans Thai",sans-serif;--h:"Anuphan","IBM Plex Sans Thai",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--h);font-weight:700}
+.brand img{width:36px;height:36px;border-radius:50%}
+.homeb{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.hero{text-align:center;padding:32px 0 10px}
+.tag{display:inline-block;background:var(--c);color:#fff;font-weight:700;font-size:14px;padding:5px 14px;border-radius:999px}
+h1{font-family:var(--h);font-size:clamp(26px,5vw,40px);line-height:1.25;margin:12px 0 8px}
+.lead{color:var(--sub);font-size:clamp(15px,2.2vw,18px)}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 20px}
+.btn.main{background:var(--c);color:#fff}.btn.line{background:#06C755;color:#fff}.btn.ghost{background:#fff;border:1.5px solid var(--line)}
+.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:22px 0 6px}
+.toc b{font-family:var(--h)}
+.toc ol{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:8px 0 0 20px}
+.toc a{text-decoration:none;color:var(--c);font-weight:600}
+section.step{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;scroll-margin-top:72px}
+section.step.r{grid-template-columns:280px 1fr}section.step.r .shot{order:-1}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;margin-right:8px;font-family:var(--h)}
+h2{font-family:var(--h);font-size:clamp(20px,3vw,26px);display:flex;align-items:center;margin-bottom:8px}
+h3{font-size:16px;margin:12px 0 4px}
+ol.do,ul.do{margin:6px 0 0 22px;display:grid;gap:6px}
+.do b{color:var(--c)}
+.tip{background:var(--c2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14.5px}
+.warn{background:#fdecec;color:#9b2c2c;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14.5px}
+.shot{display:grid;gap:10px}
+.shot img{width:100%;height:auto;border-radius:22px;border:7px solid #1f2a25;background:#fff;box-shadow:0 14px 30px -14px rgba(20,60,45,.4)}
+.shot.two{grid-template-columns:1fr 1fr}
+.shot.two img{border-width:5px;border-radius:16px}
+.shot small{display:block;text-align:center;color:var(--sub);font-size:13px}
+.k{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font-weight:700;font-size:14px;white-space:nowrap}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--sub)}
+.end{text-align:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin:22px 0}
+footer{text-align:center;color:var(--sub);font-size:14px;padding:20px 0 40px}
+@media(max-width:720px){
+ section.step,section.step.r{grid-template-columns:1fr}
+ section.step.r .shot{order:0}
+ .shot{max-width:300px;margin:0 auto;width:100%}
+ .shot.two{max-width:none}
+ .toc ol{grid-template-columns:1fr}
+ .homeb{font-size:13px;padding:8px 12px}
+}
+@media print{header,.cta,.end .btn{display:none}section.step{break-inside:avoid}}
+.shot.wide img{border:1px solid var(--line);border-radius:12px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.flow span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}.flow i{font-style:normal;color:var(--c);font-weight:900}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.jpg" alt="">Excel Data Master</a><a class="homeb" href="/biz/">📊 เปิดระบบ</a></div></header>
+<main class="wrap">
+  <div class="hero">
+    <span class="tag">คู่มือใช้งาน</span>
+    <h1>ระบบบริหารธุรกิจ</h1>
+    <p class="lead">ลูกค้า · ดีลขาย · งาน · นัดหมาย · ใบเสนอราคา · บิล · รายรับ-รายจ่าย<br>ทีละขั้นพร้อมรูป ใช้ได้ทั้งมือถือและคอม</p>
+    <div class="cta"><a class="btn main" href="/biz/">📊 เข้าระบบ</a><a class="btn line" href="https://line.me/R/ti/p/@856tvnxs" target="_blank" rel="noopener">💬 ถามร้านทาง LINE</a></div>
+  </div>
+  <nav class="toc"><b>📌 สารบัญ</b>
+    <ol><li><a href="#s1">สมัคร / เข้าสู่ระบบ</a></li><li><a href="#s2">หน้าแรก + ลองข้อมูลตัวอย่าง</a></li><li><a href="#s3">ตั้งค่ากิจการ (ทำครั้งเดียว)</a></li><li><a href="#s4">ภาพรวม + วันนี้ต้องทำ</a></li><li><a href="#s5">ลูกค้า</a></li><li><a href="#s6">ดีลขาย (ติดตามการขาย)</a></li><li><a href="#s7">โปรเจกต์ + งาน</a></li><li><a href="#s8">ปฏิทินนัดหมาย</a></li><li><a href="#s9">ใบเสนอราคา → ใบแจ้งหนี้</a></li><li><a href="#s10">ส่งบิลทาง LINE + QR พร้อมเพย์</a></li><li><a href="#s11">รับชำระเงิน + ใบเสร็จ</a></li><li><a href="#s12">ทวงเงินลูกค้าแบบสุภาพ</a></li><li><a href="#s13">รายรับ-รายจ่าย</a></li><li><a href="#s14">รายงาน</a></li><li><a href="#s15">ทีมงาน</a></li><li><a href="#s16">สำรองข้อมูล</a></li><li><a href="#faq">คำถามที่พบบ่อย</a></li></ol>
+  </nav>
+  <div class="tip" style="margin-top:14px">⚡ <b>เริ่มเร็วที่สุด 3 ขั้น:</b> ตั้งค่ากิจการ (ข้อ 3) › เพิ่มลูกค้า (ข้อ 5) › ออกใบแจ้งหนี้แล้วส่ง LINE (ข้อ 9–10)</div>
+  <section class="step" id="s1">
+    <div>
+      <h2><span class="num">1</span>สมัคร / เข้าสู่ระบบ</h2>
+      <h3>ครั้งแรก (ทดลองใช้ฟรี 7 วัน)</h3>
+      <ol class="do">
+        <li>เปิด <b>exceldatamaster.com/biz</b></li>
+        <li>แท็บ <span class="k">สมัครใหม่</span> ใส่ชื่อร้าน อีเมล และตั้งรหัสผ่าน (อย่างน้อย 8 ตัว)</li>
+        <li>กด <span class="k">สมัครทดลองใช้ฟรี</span> แล้วรอร้านเปิดใช้งาน <b>ภายใน 2 ชม. (8:00–22:00)</b> ระบบส่งอีเมลแจ้ง</li>
+      </ol>
+      <h3>ครั้งต่อไป</h3>
+      <ol class="do"><li>เลือกแท็บ <span class="k">เข้าสู่ระบบ</span> ใส่อีเมล + รหัสผ่านเดิม</li></ol>
+      <div class="tip">📱 <b>ไว้ที่หน้าจอโฮมเหมือนแอป</b><br>iPhone (Safari): กดปุ่มแชร์ ⬆️ › <b>เพิ่มไปยังหน้าจอโฮม</b><br>Android (Chrome): กด ⋮ › <b>เพิ่มลงในหน้าจอหลัก</b></div>
+      <div class="tip">🔑 ลืมรหัสผ่าน: กด "ลืมรหัสผ่าน?" แล้วเช็กอีเมล (ดูในจดหมายขยะ/โปรโมชันด้วย) ไม่เจอทัก LINE ร้านได้เลย</div>
+    </div>
+    <div class="shot"><img src="00-signup.webp?v=1" alt="หน้าสมัคร / เข้าสู่ระบบ" loading="lazy"><small>หน้าสมัคร / เข้าสู่ระบบ</small></div>
+  </section>
+  <section class="step r" id="s2">
+    <div>
+      <h2><span class="num">2</span>หน้าแรก + ลองข้อมูลตัวอย่าง</h2>
+      <p>เข้าครั้งแรกจะเจอ "น้องมิ้น" พร้อมทางลัด 3 ปุ่ม</p>
+      <ol class="do">
+        <li><span class="k">1. ใส่ข้อมูลกิจการ</span> ไปหน้าตั้งค่า (ข้อ 3)</li>
+        <li><span class="k">2. เพิ่มลูกค้าคนแรก</span></li>
+        <li><span class="k">👀 ลองดูข้อมูลตัวอย่างก่อน</span> ใส่ลูกค้า ดีล งาน บิล ตัวอย่างให้กดเล่นได้ทุกเมนู</li>
+      </ol>
+      <div class="tip">ลองเสร็จแล้ว กดปุ่ม <b>🧹 ลบตัวอย่าง เริ่มใช้จริง</b> ที่แถบเหลืองด้านบน ระบบจะว่างพร้อมใช้งานจริง</div>
+      <div class="tip">🎨 เปลี่ยนสีระบบได้ 7 ธีม กดปุ่ม 🎨 ด้านบน (มือถือ) หรือแถบซ้าย (คอม)</div>
+    </div>
+    <div class="shot"><img src="01-welcome.webp?v=1" alt="หน้าแรกตอนเริ่มใช้" loading="lazy"><small>หน้าแรกตอนเริ่มใช้</small></div>
+  </section>
+  <section class="step" id="s3">
+    <div>
+      <h2><span class="num">3</span>ตั้งค่ากิจการ (ทำครั้งเดียว)</h2>
+      <p>เมนู <span class="k">☰ เมนู</span> › <span class="k">ตั้งค่า</span> ข้อมูลนี้ใช้พิมพ์บนใบเสนอราคา บิล และใบเสร็จ</p>
+      <ol class="do">
+        <li>ชื่อกิจการ เลขผู้เสียภาษี สาขา ที่อยู่ เบอร์โทร LINE</li>
+        <li><b>บัญชีรับเงิน</b> แสดงท้ายใบแจ้งหนี้</li>
+        <li><b>พร้อมเพย์</b> (เบอร์มือถือ / เลข 13 หลัก) ใส่แล้วใบแจ้งหนี้มี QR ใส่ยอดให้เอง</li>
+        <li><b>โลโก้ร้าน</b> อัปโหลดรูป แสดงมุมซ้ายบนของเอกสาร</li>
+        <li>มี VAT 7% ไหม · พิมพ์ต้นฉบับ + สำเนา</li>
+        <li>กด <span class="k">บันทึก</span></li>
+      </ol>
+      <h3>📄 ตั้งค่าเอกสาร (ไม่ตั้งก็ได้)</h3>
+      <ul class="do"><li>หัวเอกสารเริ่มต้น เช่น ใบส่งของ/ใบแจ้งหนี้</li><li>ตัวอักษรนำหน้าเลขที่ เช่น INV</li><li>เงื่อนไขท้ายใบ เช่น ยืนราคา 30 วัน มัดจำ 50%</li><li>ชื่อช่องลงนาม · ซ่อนคอลัมน์ส่วนลด/ภาษี</li></ul>
+      <h3>🏷️ หมวดหมู่</h3><p>แก้หมวดรายรับ หมวดรายจ่าย และช่องทางที่ลูกค้ามา (Facebook, LINE OA, TikTok…) ได้ตามธุรกิจ</p>
+    </div>
+    <div class="shot two"><div><img src="02-set.webp?v=1" alt="ข้อมูลกิจการ" loading="lazy"><small>ข้อมูลกิจการ</small></div><div><img src="02b-docset.webp?v=1" alt="ตั้งค่าเอกสาร" loading="lazy"><small>ตั้งค่าเอกสาร</small></div></div>
+  </section>
+  <section class="step r" id="s4">
+    <div>
+      <h2><span class="num">4</span>ภาพรวม + วันนี้ต้องทำ</h2>
+      <ul class="do">
+        <li>ตัวเลขเดือนนี้: <b>รายรับ รายจ่าย กำไร ลูกค้าค้างชำระ</b> ดีลที่กำลังคุย</li>
+        <li>การ์ด <b>🔔 วันนี้ต้องทำ</b>: บิลเลยกำหนด (กด 💬 ทวง) · บิลใกล้ครบ 3 วัน · นัดวันนี้ · งานเลยกำหนด · ใบเสนอราคารอตอบเกิน 7 วัน</li>
+        <li>กราฟรายรับ-รายจ่าย 6 เดือน + ดีลตามขั้นตอน</li>
+      </ul>
+      <h3>➕ ปุ่มเพิ่มด่วน</h3>
+      <p>กดปุ่ม <span class="k">＋</span> มุมขวาบน เพิ่มได้ 8 อย่าง: ลูกค้า ดีล งาน นัดหมาย ใบเสนอราคา ใบแจ้งหนี้ รายรับ รายจ่าย</p>
+    </div>
+    <div class="shot two"><div><img src="03-dash.webp?v=1" alt="ภาพรวม" loading="lazy"><small>ภาพรวม</small></div><div><img src="04-quick.webp?v=1" alt="ปุ่ม ＋ เพิ่มด่วน" loading="lazy"><small>ปุ่ม ＋ เพิ่มด่วน</small></div></div>
+  </section>
+  <section class="step" id="s5">
+    <div>
+      <h2><span class="num">5</span>ลูกค้า</h2>
+      <ol class="do">
+        <li>เมนู <span class="k">ลูกค้า</span> › <span class="k">＋ เพิ่มลูกค้า</span></li>
+        <li>เลือกประเภท (นิติบุคคล/บริษัท/ร้าน หรือ บุคคลธรรมดา) · ลูกค้ามาจากช่องทางไหน</li>
+        <li>ใส่ชื่อ ผู้ติดต่อ เบอร์โทร LINE ID อีเมล เลขผู้เสียภาษี/สาขา ที่อยู่ › <span class="k">บันทึก</span> ระบบตั้งรหัส C0001 ให้เอง</li>
+      </ol>
+      <h3>แตะชื่อลูกค้าเพื่อดูประวัติ</h3>
+      <ul class="do"><li>ยอดซื้อรวม ยอดค้างชำระ</li><li><b>ประวัติการติดต่อ</b>: จดว่าคุยอะไรไปเมื่อไหร่</li><li>ปุ่มลัด ＋ ดีล ＋ ใบเสนอราคา ＋ ใบแจ้งหนี้ ＋ นัดหมาย 📞 โทร</li></ul>
+      <div class="tip">🔍 ค้นหาด้วยชื่อ เบอร์ หรือ LINE ได้ · กรองตามช่องทางที่ลูกค้ามา</div>
+    </div>
+    <div class="shot two"><div><img src="06-custdlg.webp?v=1" alt="เพิ่มลูกค้าใหม่" loading="lazy"><small>เพิ่มลูกค้าใหม่</small></div><div><img src="07-custview.webp?v=1" alt="หน้ารายละเอียดลูกค้า" loading="lazy"><small>หน้ารายละเอียดลูกค้า</small></div></div>
+  </section>
+  <section class="step r" id="s6">
+    <div>
+      <h2><span class="num">6</span>ดีลขาย (ติดตามการขาย)</h2>
+      <div class="flow"><span>ลูกค้าใหม่</span><i>›</i><span>ติดต่อแล้ว</span><i>›</i><span>เสนอราคา</span><i>›</i><span>ต่อรอง</span><i>›</i><span>ปิดได้ ✅</span></div>
+      <ol class="do">
+        <li><span class="k">＋ ดีลใหม่</span> ใส่ชื่องาน ลูกค้า มูลค่า ขั้นตอน คาดว่าจะปิดวันไหน ผู้ดูแล</li>
+        <li>คอม: <b>ลากการ์ด</b>ไปคอลัมน์ถัดไป · มือถือ: เลื่อนคอลัมน์ด้วยนิ้ว แล้วกดปุ่ม <span class="k">›</span> บนการ์ด</li>
+        <li>ด้านบนบอก<b>อัตราปิดการขาย</b> และมูลค่ารวมแต่ละขั้น</li>
+      </ol>
+      <div class="tip">ออกใบเสนอราคาจากดีล แล้วลูกค้าตกลง ระบบย้ายดีลเป็น "ปิดได้" ให้อัตโนมัติ</div>
+    </div>
+    <div class="shot two"><div><img src="08-deal.webp?v=1" alt="บอร์ดดีลขาย" loading="lazy"><small>บอร์ดดีลขาย</small></div><div><img src="09-dealdlg.webp?v=1" alt="เพิ่มดีล" loading="lazy"><small>เพิ่มดีล</small></div></div>
+  </section>
+  <section class="step" id="s7">
+    <div>
+      <h2><span class="num">7</span>โปรเจกต์ + งาน</h2>
+      <h3>โปรเจกต์</h3>
+      <ul class="do"><li><span class="k">＋ โปรเจกต์ใหม่</span> ใส่ลูกค้า วันเริ่ม-จบ งบประมาณ</li><li>เห็น % ความคืบหน้า (จากงานที่เสร็จ) และงบที่ใช้จริง</li><li>กรองตามสถานะ: กำลังดำเนินการ / วางแผน / กำลังทำ / พักไว้ / เสร็จแล้ว</li></ul>
+      <h3>งาน</h3>
+      <div class="flow"><span>รอทำ</span><i>›</i><span>กำลังทำ</span><i>›</i><span>รอตรวจ</span><i>›</i><span>เสร็จ</span></div>
+      <ul class="do"><li><span class="k">＋ งานใหม่</span> ใส่ชื่องาน โปรเจกต์ ผู้รับผิดชอบ กำหนดส่ง ความสำคัญ</li><li>ลากการ์ด หรือกด <span class="k">›</span> เพื่อเลื่อนสถานะ</li><li>งานเลยกำหนดขึ้นเตือนที่หน้าแรก</li></ul>
+    </div>
+    <div class="shot two"><div><img src="10-proj.webp?v=1" alt="โปรเจกต์" loading="lazy"><small>โปรเจกต์</small></div><div><img src="11-task.webp?v=1" alt="บอร์ดงาน" loading="lazy"><small>บอร์ดงาน</small></div></div>
+  </section>
+  <section class="step r" id="s8">
+    <div>
+      <h2><span class="num">8</span>ปฏิทินนัดหมาย</h2>
+      <ol class="do">
+        <li>เมนู <span class="k">ปฏิทินนัดหมาย</span> › <span class="k">＋ นัดหมาย</span></li>
+        <li>ใส่เรื่อง วันที่ เวลา ประเภท (นัดพบลูกค้า / โทรติดตาม / ออกหน้างาน / อื่น ๆ) ลูกค้า</li>
+        <li>แตะวันที่ในปฏิทินเพื่อดูนัดของวันนั้น · กด <span class="k">‹ วันนี้ ›</span> เปลี่ยนเดือน</li>
+      </ol>
+      <div class="tip">นัดของวันนี้ขึ้นที่การ์ด 🔔 วันนี้ต้องทำ ในหน้าแรก</div>
+    </div>
+    <div class="shot"><img src="12-cal.webp?v=1" alt="ปฏิทินนัดหมาย" loading="lazy"><small>ปฏิทินนัดหมาย</small></div>
+  </section>
+  <section class="step" id="s9">
+    <div>
+      <h2><span class="num">9</span>ใบเสนอราคา → ใบแจ้งหนี้</h2>
+      <div class="flow"><span>🧾 ใบเสนอราคา</span><i>›</i><span>📄 ใบแจ้งหนี้</span><i>›</i><span>💰 รับชำระ</span><i>›</i><span>✅ ใบเสร็จ + รายรับ</span></div>
+      <ol class="do">
+        <li>เมนู <span class="k">ใบเสนอราคา / บิล</span> › <span class="k">＋ ใบเสนอราคา</span> หรือ <span class="k">＋ ใบแจ้งหนี้</span></li>
+        <li>เลือกลูกค้า (ข้อมูลเติมให้เอง) · <b>ชื่อหัวเอกสาร</b> เช่น ใบส่งของ / ใบวางบิล / ใบกำกับภาษี หรือพิมพ์เอง</li>
+        <li>ใส่รายการ จำนวน หน่วย ราคา · VAT แยก/รวม · ส่วนลด · หัก ณ ที่จ่าย · หมายเหตุ</li>
+        <li>กด <span class="k">บันทึก</span> ระบบออกเลขที่ให้ (เช่น QT6911-0001) แล้วถาม <b>"ทำอะไรต่อ?"</b></li>
+        <li>ลูกค้าตกลงราคาแล้ว กด <span class="k">➡️ ลูกค้าตกลงแล้ว · ออกใบแจ้งหนี้</span> ไม่ต้องพิมพ์ใหม่</li>
+      </ol>
+      <div class="warn">ใบกำกับภาษี: ต้องใส่เลขผู้เสียภาษีของกิจการในหน้าตั้งค่า และเลือก VAT ในใบนั้น · ธุรกิจบริการ ใบกำกับภาษีออกเมื่อได้รับเงิน (ใช้ "ใบเสร็จรับเงิน/ใบกำกับภาษี")</div>
+    </div>
+    <div class="shot two"><div><img src="13-doc.webp?v=1" alt="รายการเอกสาร" loading="lazy"><small>รายการเอกสาร</small></div><div><img src="14b-ttl.webp?v=1" alt="เลือกหัวเอกสาร" loading="lazy"><small>เลือกหัวเอกสาร</small></div></div>
+  </section>
+  <section class="step r" id="s10">
+    <div>
+      <h2><span class="num">10</span>ส่งบิลทาง LINE + QR พร้อมเพย์</h2>
+      <ol class="do">
+        <li>เปิดเอกสาร › กด <span class="k">📤 ส่ง / พิมพ์</span></li>
+        <li>มือถือ: กด <span class="k">ส่ง LINE / แชร์ PDF</span> แล้วเลือกแชตลูกค้า · คอม: <span class="k">บันทึกเป็น PDF</span> หรือ <span class="k">พิมพ์</span></li>
+      </ol>
+      <ul class="do"><li>เอกสาร A4 มีโลโก้ ต้นฉบับ + สำเนา ตัวหนังสือบาท ช่องลงนาม 2 ฝั่ง</li><li>ใบแจ้งหนี้ที่ใส่พร้อมเพย์ไว้ มี <b>QR พร้อมยอดค้าง</b> ลูกค้าสแกนจ่ายได้ทันที</li></ul>
+    </div>
+    <div class="shot two"><div><img src="15b-share.webp?v=1" alt="หน้าต่างส่ง / พิมพ์" loading="lazy"><small>หน้าต่างส่ง / พิมพ์</small></div><div><img src="15c-invoice.webp?v=1" alt="ใบแจ้งหนี้ A4 + QR" loading="lazy"><small>ใบแจ้งหนี้ A4 + QR</small></div></div>
+  </section>
+  <section class="step" id="s11">
+    <div>
+      <h2><span class="num">11</span>รับชำระเงิน + ใบเสร็จ</h2>
+      <ol class="do">
+        <li>เปิดใบแจ้งหนี้ › กด <span class="k">💰 รับชำระ</span></li>
+        <li>ใส่วันที่รับเงิน ยอดที่ชำระ (จ่ายบางส่วนได้) ยอดที่ลูกค้าหัก ณ ที่จ่าย วิธีชำระ</li>
+        <li>เลือกชื่อหัวใบเสร็จ (อัตโนมัติตาม VAT หรือเลือกเอง) › <span class="k">บันทึก</span></li>
+      </ol>
+      <ul class="do"><li>ระบบออก<b>ใบเสร็จ</b> (RC…) ให้ทันที พิมพ์ / ส่ง LINE ได้</li><li><b>ลงรายรับให้อัตโนมัติ</b> ไม่ต้องจดซ้ำ</li><li>สถานะบิลเปลี่ยนเป็น "ชำระแล้ว" หรือ "ชำระบางส่วน"</li></ul>
+    </div>
+    <div class="shot two"><div><img src="15-ivdlg.webp?v=1" alt="หน้าต่างใบแจ้งหนี้" loading="lazy"><small>หน้าต่างใบแจ้งหนี้</small></div><div><img src="17-pay.webp?v=1" alt="รับชำระ" loading="lazy"><small>รับชำระ</small></div></div>
+  </section>
+  <section class="step r" id="s12">
+    <div>
+      <h2><span class="num">12</span>ทวงเงินลูกค้าแบบสุภาพ</h2>
+      <ol class="do">
+        <li>หน้าแรกการ์ด 🔔 กด <span class="k">💬 ทวง</span> หรือเปิดใบแจ้งหนี้ › <span class="k">💬 ข้อความทวง</span></li>
+        <li>เลือกแบบข้อความ: <b>📄 ส่งบิล · ⏰ เตือนก่อนครบ · 💬 ทวงสุภาพ · ❗ ทวงครั้งที่ 2</b></li>
+        <li>แก้ข้อความได้ แล้วกด <span class="k">📋 คัดลอกข้อความ</span> หรือ <span class="k">💚 เปิด LINE พร้อมข้อความ</span></li>
+      </ol>
+      <div class="tip">ข้อความใส่เลขบิล ยอด วันครบกำหนด พร้อมเพย์ และบัญชีรับเงินให้ครบ · ระบบจำว่าทวงไปแล้วกี่ครั้ง</div>
+    </div>
+    <div class="shot"><img src="16-dun.webp?v=1" alt="ข้อความถึงลูกค้า" loading="lazy"><small>ข้อความถึงลูกค้า</small></div>
+  </section>
+  <section class="step" id="s13">
+    <div>
+      <h2><span class="num">13</span>รายรับ-รายจ่าย</h2>
+      <ol class="do">
+        <li>เมนู <span class="k">รายรับ-รายจ่าย</span> › <span class="k">＋ รายรับ</span> หรือ <span class="k">＋ รายจ่าย</span></li>
+        <li>ใส่จำนวนเงิน วันที่ หมวด ชำระโดย รายละเอียด (ผูกกับลูกค้า/โปรเจกต์ได้)</li>
+        <li>กด <span class="k">‹ ›</span> เปลี่ยนเดือน</li>
+      </ol>
+      <ul class="do"><li>แท็บ <b>รายการ</b> · <b>แยกหมวด</b> · <b>งบประมาณรายจ่าย</b> (ตั้งงบต่อหมวด เห็นว่าใช้เกินไหม)</li><li>รายรับจากบิลลงให้อัตโนมัติตอนรับชำระ</li></ul>
+    </div>
+    <div class="shot two"><div><img src="18-fin.webp?v=1" alt="รายรับ-รายจ่าย" loading="lazy"><small>รายรับ-รายจ่าย</small></div><div><img src="19-txdlg.webp?v=1" alt="บันทึกรายจ่าย" loading="lazy"><small>บันทึกรายจ่าย</small></div></div>
+  </section>
+  <section class="step r" id="s14">
+    <div>
+      <h2><span class="num">14</span>รายงาน</h2>
+      <ul class="do">
+        <li>เลือกปี ดูรายรับ รายจ่าย <b>กำไรสุทธิ อัตรากำไร</b> ยอดออกบิล อัตราปิดการขาย</li>
+        <li>กราฟรายรับ-รายจ่ายรายเดือน + ตารางรายเดือน</li>
+        <li><span class="k">⬇️ ส่งออก Excel (CSV)</span> ส่งนักบัญชีได้ · <span class="k">🖨️ พิมพ์</span></li>
+      </ul>
+    </div>
+    <div class="shot"><img src="20-rep.webp?v=1" alt="รายงานทั้งปี" loading="lazy"><small>รายงานทั้งปี</small></div>
+  </section>
+  <section class="step" id="s15">
+    <div>
+      <h2><span class="num">15</span>ทีมงาน</h2>
+      <ul class="do">
+        <li><span class="k">＋ เพิ่มคน</span> ใส่ชื่อ ตำแหน่ง/หน้าที่ เบอร์โทร สีประจำตัว</li>
+        <li>มอบหมายดีล งาน นัดหมายให้แต่ละคน · เห็นงานค้างและดีลที่ดูแล</li>
+      </ul>
+      <div class="tip">ใช้หลายเครื่อง/หลายคน: เข้าระบบด้วยอีเมลเดียวกัน ข้อมูลตามไปทุกเครื่อง (ใช้พร้อมกันได้ 2 เครื่อง)</div>
+    </div>
+    <div class="shot"><img src="21-team.webp?v=1" alt="ทีมงาน" loading="lazy"><small>ทีมงาน</small></div>
+  </section>
+  <section class="step r" id="s16">
+    <div>
+      <h2><span class="num">16</span>สำรองข้อมูล</h2>
+      <ul class="do">
+        <li>เข้าสู่ระบบสมาชิก = <b>สำรองขึ้นระบบอัตโนมัติ</b> ระหว่างใช้งาน + เก็บย้อนหลัง 14 วัน</li>
+        <li>หน้าตั้งค่า การ์ด <b>💾 สำรอง / กู้คืนข้อมูล</b> บอกเวลาสำรองล่าสุด</li>
+        <li><span class="k">⬇️ สำรองเป็นไฟล์</span> เก็บไว้ในเครื่อง/Drive ของคุณเอง · <span class="k">⬆️ กู้จากไฟล์</span> เมื่อต้องการ</li>
+      </ul>
+      <div class="warn">ลบข้อมูลผิด แก้ผิด ทัก LINE ร้านภายใน 14 วัน ร้านกู้ย้อนหลังให้ได้</div>
+    </div>
+    <div class="shot"><img src="22-backup.webp?v=1" alt="สำรอง / กู้คืน" loading="lazy"><small>สำรอง / กู้คืน</small></div>
+  </section>
+
+  <h2 id="faq" style="margin-top:26px;scroll-margin-top:72px">❓ คำถามที่พบบ่อย</h2>
+  <details><summary>ใช้บนมือถือได้ครบเหมือนคอมไหม</summary><p>ได้ครบทุกเมนูค่ะ บนมือถือตารางจะเปลี่ยนเป็นการ์ดให้อ่านง่าย และมีแท็บล่างแบบแอป</p></details>
+  <details><summary>เปลี่ยนมือถือ / เครื่องใหม่ ข้อมูลหายไหม</summary><p>ไม่หายค่ะ เข้าสู่ระบบด้วยอีเมลเดิม ข้อมูลจะดึงกลับมาให้เอง</p></details>
+  <details><summary>ออกใบกำกับภาษีเต็มรูปได้ไหม</summary><p>ได้ค่ะ ใส่เลขผู้เสียภาษีของกิจการในตั้งค่า เลือก VAT ในใบ และเลือกหัวที่มีคำว่า "ใบกำกับภาษี" ควรใส่เลขผู้เสียภาษีและสาขาของลูกค้าด้วย</p></details>
+  <details><summary>ลูกค้าจ่ายไม่ครบ / ผ่อนจ่ายทำยังไง</summary><p>กดรับชำระทีละครั้งตามยอดที่ได้รับ ระบบคำนวณยอดค้างและออกใบเสร็จให้ทุกครั้ง</p></details>
+  <details><summary>พิมพ์ผิด แก้เอกสารได้ไหม</summary><p>แตะเอกสารเพื่อแก้ไขได้ หรือกด "ยกเลิกเอกสาร" แล้วออกใบใหม่</p></details>
+  <details><summary>ส่งข้อมูลให้นักบัญชียังไง</summary><p>หน้ารายงาน กด "ส่งออก Excel (CSV)" แล้วส่งไฟล์ให้นักบัญชี</p></details>
+  <details><summary>ครบ 7 วันแล้วต้องทำยังไง</summary><p>ถ้าถูกใจ กดสั่งซื้อในระบบหรือทัก LINE ร้าน · 299 บาท/เดือน หรือ 2,990 บาท/ปี ข้อมูลที่ใส่ไว้ใช้ต่อได้ทันที</p></details>
+
+  <div class="end">
+    <h2 style="justify-content:center">ติดตรงไหน ทักร้านได้เลยค่ะ 💚</h2>
+    <p class="lead">ตอบทุกวัน 8:00–22:00</p>
+    <div class="cta"><a class="btn line" href="https://line.me/R/ti/p/@856tvnxs" target="_blank" rel="noopener">💬 LINE @856tvnxs</a><a class="btn main" href="/biz/">📊 เข้าระบบ</a></div>
+  </div>
+</main>
+<footer>© Excel Data Master · <a href="/">exceldatamaster.com</a></footer>
+<script src="/assets/track.js?v=6" defer></script>
+</body>
+</html>
