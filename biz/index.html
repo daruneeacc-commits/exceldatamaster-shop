@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="ระบบบริหารธุรกิจออนไลน์ ลูกค้า ดีลขาย โปรเจกต์ งาน ปฏิทินนัดหมาย ใบเสนอราคา ใบแจ้งหนี้ ใบเสร็จ รายรับ-รายจ่าย รายงาน ใช้ได้ทั้งคอมและมือถือ ทดลองฟรี 7 วัน">
+<meta property="og:title" content="ระบบบริหารธุรกิจ · Excel Data Master">
+<meta property="og:description" content="ลูกค้า · ขาย · งาน · บิล · การเงิน จบในที่เดียว ทดลองฟรี 7 วัน">
+<meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-biz.jpg">
 <title>ระบบบริหารธุรกิจ · Excel Data Master</title>
 <link rel="icon" type="image/png" href="../plan/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,6 +128,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9fd3b4;border-color:v
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1e2a24;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:92vw}
 #toast.on{opacity:1}
 dialog #toast{position:fixed}
+header.top{background:#fff;border-bottom:1px solid var(--ln);position:relative;z-index:31}header.top .in{display:flex;align-items:center;gap:10px;padding:4px 14px;min-height:40px}header.top .brand{white-space:nowrap;font-weight:700;text-decoration:none;color:var(--g);font-size:14px}header.top .brand small{color:var(--mu);font-weight:500}header.top .nav{margin-left:auto;display:flex;gap:8px;align-items:center}
 #tabbar{display:none}.mtop{display:none}.mcards{display:none}
 .ic{display:inline-grid;place-items:center;flex:none}.ic svg{display:block}
 nav.side button .ib{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;place-items:center;color:var(--g);box-shadow:0 1px 2px rgba(0,0,0,.05)}
@@ -176,6 +180,7 @@ nav.side button.on .ib{background:rgba(255,255,255,.25);color:#fff;box-shadow:no
 </style>
 </head>
 <body>
+<header class="top"><div class="in"><a class="brand" href="/">📊 Excel Data Master <small>· ระบบบริหารธุรกิจ</small></a><nav class="nav"></nav></div></header>
 <header class="mtop"><span id="mlogo" class="ic"></span><b id="mtitle"></b><button class="x2" data-a="theme" aria-label="ธีม" style="background:var(--gl);color:var(--g);font-size:18px">🎨</button><button class="x2" data-a="quick" aria-label="เพิ่ม">＋</button></header>
 <div class="wrap">
 <aside>
@@ -718,9 +723,11 @@ var THEMES=[["","มินต์พาสเทล","#2e9e7b","#e8f7f1"],["pink"
 function applyTh(){document.documentElement.setAttribute("data-th",UI.th||"")}
 load();applyTh();
 if(DEMO){var b=document.createElement("div");b.className="demo";b.innerHTML='⚠️ ข้อมูลตัวอย่าง · ที่คีย์จะไม่ถูกบันทึก · <a href="./">ไปหน้าข้อมูลจริงของฉัน →</a>';document.body.insertBefore(b,document.body.firstChild)}
+if(!DEMO){var ms=document.createElement("script");ms.src="../assets/member.js?v=117";document.head.appendChild(ms)}else{var ht=document.querySelector("header.top");if(ht)ht.style.display="none"}
 $("#logo").innerHTML=mascot("",46);$("#mlogo").innerHTML=mascot("",40);
 render();
 })();
 </script>
+<script src="../assets/track.js?v=6" defer></script>
 </body>
 </html>
