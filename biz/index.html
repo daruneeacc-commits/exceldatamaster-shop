@@ -18,6 +18,7 @@ html,body{margin:0;height:100%}
 body{font-family:"IBM Plex Sans Thai",system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14.5px;display:flex;flex-direction:column}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--g)}
+.demo.smp{background:#fff4d6;color:#7a4b00}.demo.smp button{margin-left:8px;border:0;background:var(--g);color:#fff;border-radius:99px;padding:4px 12px;font:inherit;font-weight:600;cursor:pointer}
 .demo{background:#dc2626;color:#fff;text-align:center;padding:6px 10px;font-size:13px;position:sticky;top:0;z-index:30}
 .demo a{color:#fff;font-weight:700}
 .wrap{flex:1;display:flex;min-height:0}
@@ -403,6 +404,7 @@ function render(){
  $("#side").innerHTML=MENU.map(function(m){return'<button data-a="go" data-id="'+m[0]+'" class="'+(UI.v===m[0]?"on":"")+'"><span class="ib">'+ico(m[1],19)+'</span>'+m[2]+badge(m[0])+'</button>'}).join("");
  $("#tabbar").innerHTML=TABS.map(function(m){return'<button data-a="go" data-id="'+m[0]+'" class="'+(UI.v===m[0]?"on":"")+'"><i>'+ico(m[1],22)+'</i>'+m[2]+'</button>'}).join("");
  var cm=MENU.filter(function(x){return x[0]===UI.v})[0];$("#mtitle").textContent=cm?cm[2]:"";
+ var sb=$("#smpBar");if(!DEMO&&D.cfg.demo){if(!sb){sb=document.createElement("div");sb.id="smpBar";sb.className="demo smp";document.body.insertBefore(sb,document.body.firstChild)}sb.innerHTML='👀 กำลังดูข้อมูลตัวอย่าง · ลองกดเล่นได้ทุกเมนู <button data-a="clrSample">🧹 ลบตัวอย่าง เริ่มใช้จริง</button>'}else if(sb)sb.remove();
  var mn=$("#main"),sc=mn.scrollTop;mn.innerHTML=V[UI.v]();if(UI._keep)mn.scrollTop=sc;UI._keep=0;
 }
 function head(t,sub,btns){return'<div class="top"><h1>'+t+(sub?'<small>'+sub+'</small>':"")+'</h1>'+(btns||"")+'</div>'}
@@ -417,7 +419,7 @@ V.dash=function(){
  var empty=!D.cust.length&&!D.tx.length&&!D.docs.length&&!D.tasks.length;
  var h=head("ภาพรวม",fdl(TODAY),'<button class="btn" data-a="quick">＋ เพิ่มด่วน</button>');
  if(empty&&!DEMO)h+='<div class="welcome">'+hero(190)+'<div><h2 style="margin:0 0 6px">👋 สวัสดีค่ะ น้องมิ้นพร้อมช่วยแล้ว!</h2><div>รวมลูกค้า ดีลขาย โปรเจกต์ งาน นัดหมาย ใบเสนอราคา บิล และรายรับ-รายจ่าย ไว้ในที่เดียว</div>'+
-  '<button class="btn" data-a="go" data-id="set">1. ใส่ข้อมูลกิจการ</button><button class="btn" data-a="new" data-id="cust">2. เพิ่มลูกค้าคนแรก</button></div></div>';
+  '<button class="btn" data-a="go" data-id="set">1. ใส่ข้อมูลกิจการ</button><button class="btn" data-a="new" data-id="cust">2. เพิ่มลูกค้าคนแรก</button><button class="btn" data-a="loadSample">👀 ลองดูข้อมูลตัวอย่างก่อน</button></div></div>';
  else h+='<div class="welcome wel-s" style="padding:12px 16px">'+mascot("chart",84)+'<div><b style="font-size:16px">'+greet()+'</b><div class="mu" style="font-size:13.5px">'+tip()+'</div></div></div>';
  h+='<div class="kpis">'+kpi("💵","#16a34a","รายรับเดือนนี้",f0(inc),pinc?((inc>=pinc?"▲ ":"▼ ")+Math.abs(Math.round((inc-pinc)*100/pinc))+"% จากเดือนก่อน"):"","fin")+
   kpi("💸","#dc2626","รายจ่ายเดือนนี้",f0(exp),"","fin")+kpi("📊","#1d7a46","กำไรสุทธิเดือนนี้",'<span class="'+(inc-exp<0?"red":"")+'">'+f0(inc-exp)+'</span>',"","rep")+
@@ -774,6 +776,8 @@ var ACT={
   ["icats","ecats","src"].forEach(function(k){var v=g(k);if(v!=null){var a=v.split("\n").map(function(s){return s.trim()}).filter(Boolean);if(a.length)c[k]=a}});save();render();toast("บันทึกแล้ว")},
  logoDel:function(){delete D.cfg.logo;save();render()},
  bk:function(){dl("สำรอง-ระบบบริหารธุรกิจ-"+TODAY+".json",JSON.stringify({app:"edm-biz",v:1,at:new Date().toISOString(),data:D}),"application/json")},
+ loadSample:function(){D=sample();D.cfg.demo=1;UI.v="dash";save();render();toast("ใส่ข้อมูลตัวอย่างแล้ว · ลองกดดูได้ทุกเมนู")},
+ clrSample:function(){if(!confirm("ลบข้อมูลตัวอย่างทั้งหมด แล้วเริ่มใช้ข้อมูลจริง?"))return;D=blank();UI.v="dash";save();render();toast("พร้อมใช้งานจริงแล้ว เริ่มจากใส่ข้อมูลกิจการได้เลย")},
  wipe:function(){var a=prompt('ล้างข้อมูลทั้งหมดในเครื่องนี้ (ย้อนกลับไม่ได้)\nแนะนำให้สำรองเป็นไฟล์ก่อน\n\nพิมพ์คำว่า  ลบ  เพื่อยืนยัน');if(a!=="ลบ")return;D=blank();save();render();toast("ล้างข้อมูลแล้ว")}
 };
 document.addEventListener("click",function(e){if(document.body.classList.contains("menu")&&!e.target.closest("aside")&&!e.target.closest("#tabbar")){document.body.classList.remove("menu");return}
