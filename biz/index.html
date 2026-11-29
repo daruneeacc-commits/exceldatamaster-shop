@@ -28,6 +28,9 @@ nav.side button:hover{background:#d4f0e5}
 nav.side button.on{background:var(--g);color:#fff;font-weight:600}
 nav.side .n{margin-left:auto;background:#f28b9b;color:#fff;border-radius:99px;font-size:11px;padding:0 7px}
 .side-f{padding:10px 16px 16px;font-size:12px;opacity:.65}
+html[data-th="pink"]{--g:#d9668f;--g2:#c2507a;--side:#fdedf3;--bg:#fff8fb;--gl:#fde3ed;--ln:#f5dde6}html[data-th="sky"]{--g:#3a8bd6;--g2:#2a74bb;--side:#e9f3fd;--bg:#f6faff;--gl:#e0eefc;--ln:#dce8f4}html[data-th="lav"]{--g:#8a6bd4;--g2:#7455bf;--side:#f2edfd;--bg:#faf8ff;--gl:#ece5fd;--ln:#e6dff6}html[data-th="peach"]{--g:#e07b4f;--g2:#c9653b;--side:#fdf0e8;--bg:#fffaf6;--gl:#fde6d8;--ln:#f3e1d5}html[data-th="cream"]{--g:#a8814a;--g2:#8f6b3a;--side:#f7f0e4;--bg:#fdfaf3;--gl:#f3e8d4;--ln:#ebe1cf}html[data-th="navy"]{--g:#2f4f86;--g2:#233d6b;--side:#e8edf6;--bg:#f6f8fc;--gl:#e1e8f5;--ln:#dbe2ee}
+.thb{margin:0 14px 6px;border:1px dashed var(--g);background:#fff;color:var(--g);border-radius:10px;padding:8px;cursor:pointer;font-weight:600}
+.thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.thc{border:2px solid var(--ln);border-radius:14px;padding:10px;cursor:pointer;background:#fff;text-align:left}.thc.on{border-color:var(--g);box-shadow:0 0 0 3px var(--gl)}.thc i{display:flex;height:46px;border-radius:9px;overflow:hidden;margin-bottom:6px}.thc i span{flex:1}
 main{flex:1;overflow:auto;padding:20px 24px 90px;min-width:0}
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 .top h1{font-size:21px;margin:0;flex:1;min-width:180px}
@@ -173,11 +176,12 @@ nav.side button.on .ib{background:rgba(255,255,255,.25);color:#fff;box-shadow:no
 </style>
 </head>
 <body>
-<header class="mtop"><span id="mlogo" class="ic"></span><b id="mtitle"></b><button class="x2" data-a="quick" aria-label="เพิ่ม">＋</button></header>
+<header class="mtop"><span id="mlogo" class="ic"></span><b id="mtitle"></b><button class="x2" data-a="theme" aria-label="ธีม" style="background:var(--gl);color:var(--g);font-size:18px">🎨</button><button class="x2" data-a="quick" aria-label="เพิ่ม">＋</button></header>
 <div class="wrap">
 <aside>
  <div class="brand"><i id="logo"></i><div><b>ระบบบริหารธุรกิจ</b><small>Excel Data Master</small></div></div>
  <nav class="side" id="side"></nav>
+ <button class="thb" data-a="theme">🎨 เปลี่ยนธีม</button>
  <div class="side-f">ข้อมูลเก็บในเครื่องนี้ · สำรองได้ที่ ตั้งค่า</div>
 </aside>
 <main id="main"></main>
@@ -655,6 +659,8 @@ var ACT={
  toiv:function(id){toIV(byId(D.docs,id))},
  pay:function(id){payDlg(byId(D.docs,id))},
  payDel:function(id){var p=byId(D.pays,id);if(!confirm("ยกเลิกใบเสร็จ "+p.no+"? รายรับที่บันทึกไว้จะถูกลบด้วย"))return;D.pays=D.pays.filter(function(x){return x.id!==id});D.tx=D.tx.filter(function(x){return x.pay!==id});save();render();toast("ยกเลิกใบเสร็จแล้ว")},
+ theme:function(){dlg({t:"🎨 เลือกธีม",b:'<p class="mu" style="margin:0 0 10px">เปลี่ยนสีได้ตลอด ข้อมูลไม่หาย · จำไว้ในเครื่องนี้</p><div class="thg">'+THEMES.map(function(t){return'<button class="thc'+((UI.th||"")===t[0]?" on":"")+'" data-a="setth" data-id="'+t[0]+'"><i><span style="background:'+t[3]+'"></span><span style="background:'+t[2]+'"></span><span style="background:#fff"></span></i><b>'+t[1]+'</b></button>'}).join("")+'</div>'})},
+ setth:function(id){UI.th=id;applyTh();save(1);ACT.theme();toast("เปลี่ยนธีมแล้ว")},
  quick:function(){dlg({t:"＋ เพิ่มด่วน",b:'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+[["new","cust","👥 ลูกค้า"],["new","deal","🎯 ดีลขาย"],["new","task","✅ งาน"],["new","ev","📅 นัดหมาย"],["newdoc","qt","🧾 ใบเสนอราคา"],["newdoc","iv","🧾 ใบแจ้งหนี้"],["newtx","in","💵 รายรับ"],["newtx","out","💸 รายจ่าย"]].map(function(x){return'<button class="btn" style="padding:14px" data-a="'+x[0]+'" data-id="'+x[1]+'">'+x[2]+'</button>'}).join("")+'</div>'})},
  csv:function(id){csv(id)},
  prep:function(){doPrint('<div class="ph">'+coHead()+'<h1>รายงานสรุป</h1></div>'+$("#main").innerHTML.replace(/<button[^>]*>.*?<\/button>|<select[\s\S]*?<\/select>/g,""))},
@@ -708,7 +714,9 @@ function sample(){var S=blank(),T=TODAY,m=function(n){return addD(T,n)};
  S.bud={"การตลาด/โฆษณา":5000,"อุปกรณ์สำนักงาน":2000,"ค่าน้ำ-ไฟ-เน็ต":3500};
  return S}
 
-load();
+var THEMES=[["","มินต์พาสเทล","#2e9e7b","#e8f7f1"],["pink","ชมพูหวาน","#d9668f","#fdedf3"],["sky","ฟ้าใส","#3a8bd6","#e9f3fd"],["lav","ม่วงลาเวนเดอร์","#8a6bd4","#f2edfd"],["peach","พีชส้มอ่อน","#e07b4f","#fdf0e8"],["cream","ครีมมินิมอล","#a8814a","#f7f0e4"],["navy","กรมท่าสุภาพ","#2f4f86","#e8edf6"]];
+function applyTh(){document.documentElement.setAttribute("data-th",UI.th||"")}
+load();applyTh();
 if(DEMO){var b=document.createElement("div");b.className="demo";b.innerHTML='⚠️ ข้อมูลตัวอย่าง · ที่คีย์จะไม่ถูกบันทึก · <a href="./">ไปหน้าข้อมูลจริงของฉัน →</a>';document.body.insertBefore(b,document.body.firstChild)}
 $("#logo").innerHTML=mascot("",46);$("#mlogo").innerHTML=mascot("",40);
 render();
