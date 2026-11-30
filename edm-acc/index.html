@@ -536,9 +536,63 @@ function pCos() {
       '<button class="ib" title="แก้ไข" onclick="coForm(\'' + c.id + '\')">' + ic('edit') + '</button>' +
       '<button class="ib" title="' + (c.status === 'ACTIVE' ? 'ปิดใช้งาน' : 'เปิดใช้งาน') + '" onclick="coStatus(\'' + c.id + '\',\'' + (c.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE') + '\')">' + ic(c.status === 'ACTIVE' ? 'off' : 'on') + '</button></td></tr>';
   }).join('');
-  $('main').innerHTML = head(t('companies'), 'แต่ละบริษัทมีโฟลเดอร์และไฟล์ข้อมูลของตัวเองใน Google Drive (โฟลเดอร์ใหญ่ EDM-Accounting)', '<button class="btn" onclick="coForm()">+ เพิ่มบริษัท</button>') +
+  $('main').innerHTML = head(t('companies'), 'แต่ละบริษัทมีโฟลเดอร์และไฟล์ข้อมูลของตัวเองใน Google Drive (โฟลเดอร์ใหญ่ EDM-Accounting)', '<button class="btn" onclick="coForm()">+ เพิ่มบริษัท</button> <button class="btn ghost" onclick="migOpen()">📦 ย้ายข้อมูลจาก Express</button>') +
     '<div class="note warn">ระบบทดลอง: ห้ามใช้ข้อมูลลูกค้าจริง ให้ตั้งชื่อบริษัทสมมติ</div>' +
     (S.cos.length ? '<div class="tw"><table class="t"><thead><tr><th>รหัส</th><th>ชื่อบริษัท</th><th>เลขผู้เสียภาษี</th><th>สาขา</th><th>เริ่มรอบบัญชี</th><th>ไฟล์ข้อมูล</th><th>' + t('status') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="card empty">ยังไม่มีบริษัท กด "+ เพิ่มบริษัท" เพื่อเริ่มต้น</div>');
+}
+/* ---------- ย้ายข้อมูลหลักจาก Express (v0.24.0) : ไฟล์ .json ที่แปลงจากไฟล์สำรอง Express ---------- */
+var MIG = null;
+function migOpen() {
+  MIG = null;
+  openM('📦 ย้ายข้อมูลจาก Express', '<div class="note">เลือกไฟล์ <b>.json</b> ที่ได้จากการแปลงไฟล์สำรอง Express (1 ไฟล์ = 1 บริษัท) · ระบบจะสร้างบริษัทใหม่ + ผังบัญชีรหัสเดิมของ Express + ลูกค้า/ผู้ขาย/สินค้า/พนักงานขาย · ยังไม่ลงยอดยกมา</div>' +
+    '<input type="file" id="mg_f" accept=".json,application/json" onchange="migFile(this)"><div id="mg_b" style="margin-top:10px"></div>', '<button class="btn ghost" onclick="closeM()">ปิด</button>', true);
+}
+function migFile(el) {
+  var f = el.files && el.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    try { MIG = JSON.parse(rd.result); } catch (e) { MIG = null; }
+    if (!MIG || MIG.app !== 'edm-express') { $('mg_b').innerHTML = '<div class="note err">ไฟล์ไม่ถูกต้อง</div>'; MIG = null; return; }
+    var c = MIG.company, dup = S.cos.filter(function (x) { return x.code === c.code || (c.tax_id && x.tax_id === c.tax_id); })[0];
+    $('mg_b').innerHTML = '<table class="t"><tbody>' +
+      '<tr><td>ชื่อบริษัท</td><td><input id="mg_n" value="' + esc(c.name_th) + '" style="width:100%"></td></tr>' +
+      '<tr><td>รหัสบริษัท</td><td><input id="mg_c" value="' + esc(c.code) + '"></td></tr>' +
+      '<tr><td>เลขผู้เสียภาษี</td><td>' + esc(c.tax_id || '-') + '</td></tr>' +
+      '<tr><td>ผังบัญชี</td><td>' + MIG.accounts.length + ' บัญชี (รหัสแบบ Express 1112-01)</td></tr>' +
+      '<tr><td>ลูกค้า / ผู้ขาย</td><td>' + MIG.customers.length + ' / ' + MIG.vendors.length + '</td></tr>' +
+      '<tr><td>สินค้า</td><td>' + MIG.products.length + ' (สินค้าคงเหลือ ' + esc(MIG.prodAcc.inv) + ' · ต้นทุนขาย ' + esc(MIG.prodAcc.cogs) + ' · รายได้ ' + esc(MIG.prodAcc.sales) + ')</td></tr>' +
+      '<tr><td>พนักงานขาย</td><td>' + MIG.reps.length + '</td></tr></tbody></table>' +
+      (dup ? '<div class="note warn">มีบริษัท ' + esc(dup.code + ' ' + dup.name_th) + ' อยู่แล้ว · ถ้าจะเติมข้อมูลเข้าบริษัทนี้ (ข้ามรายการที่มีแล้ว) กด "เติมเข้าบริษัทเดิม"</div>' : '') +
+      '<div id="mg_log" class="note" style="white-space:pre-line;display:none"></div>';
+    $('mF').innerHTML = '<button class="btn ghost" onclick="closeM()">ปิด</button>' + (dup ? '<button class="btn ghost" onclick="migRun(\'' + dup.id + '\')">เติมเข้าบริษัทเดิม</button>' : '') + '<button class="btn" id="mg_go" onclick="migRun()">เริ่มย้ายข้อมูล</button>';
+  };
+  rd.readAsText(f);
+}
+function migRun(cid) {
+  if (!MIG) return;
+  var P = MIG, log = $('mg_log'), say = function (m) { log.style.display = ''; log.textContent += m + '\n'; };
+  Array.prototype.forEach.call($('mF').querySelectorAll('button'), function (b) { b.disabled = true; });
+  var chunks = function (action, arr, extra, lbl) {
+    var tot = { ok: 0, skip: 0, role: 0, err: [] }, i = 0;
+    var next = function () {
+      if (i >= arr.length) { say('✓ ' + lbl + ' เพิ่ม ' + tot.ok + (tot.role ? ' · เพิ่มบทบาท ' + tot.role : '') + ' · ข้าม(มีแล้ว) ' + tot.skip + (tot.err.length ? ' · ผิดพลาด ' + tot.err.length : '')); return Promise.resolve(); }
+      var p = { company_id: cid, items: arr.slice(i, i + 500) }; for (var k in extra) p[k] = extra[k]; i += 500;
+      return call(action, p).then(function (r) { tot.ok += r.ok; tot.skip += r.skip; tot.role += r.role || 0; tot.err = tot.err.concat(r.err || []); return next(); });
+    };
+    say('… ' + lbl + ' ' + arr.length + ' รายการ'); return next();
+  };
+  var STR = { levels: [{ digits: 1, sep: false }, { digits: 3, sep: false }, { digits: 2, sep: true }], separator: '-', pad: true };
+  var st = cid ? call('structure.save', { company_id: cid, structure: STR }).catch(function () {}) : call('company.save', { code: $('mg_c').value.trim(), name_th: $('mg_n').value.trim(), tax_id: P.company.tax_id, branch: P.company.branch, address: P.company.address, fiscal_start_month: 1 })
+    .then(function (c) { cid = c.id; say('✓ สร้างบริษัท ' + c.code); return call('structure.save', { company_id: cid, structure: STR }); });
+  st.then(function () { return call('account.import', { company_id: cid, table: [['code', 'name_th', 'name_en', 'acc_type']].concat(P.accounts) }); })
+    .then(function (r) { if (r.errors && r.errors.length) throw new Error('ผังบัญชี: ' + r.errors.slice(0, 3).map(function (e) { return e.msg; }).join(' · ')); say('✓ ผังบัญชี เพิ่ม ' + r.count + ' บัญชี'); })
+    .then(function () { return chunks('mig.parties', P.customers, { role: 'C' }, 'ลูกค้า'); })
+    .then(function () { return chunks('mig.parties', P.vendors, { role: 'V' }, 'ผู้ขาย'); })
+    .then(function () { return chunks('mig.products', P.products, { inv_code: P.prodAcc.inv, cogs_code: P.prodAcc.cogs, sales_code: P.prodAcc.sales }, 'สินค้า'); })
+    .then(function () { return chunks('mig.reps', P.reps, {}, 'พนักงานขาย'); })
+    .then(function () { say('เสร็จแล้ว ✅ (ยอดยกมายังไม่ได้ลง)'); S.cid = cid; return loadCos(); })
+    .then(function () { $('mF').innerHTML = '<button class="btn" onclick="closeM();go(\'companies\')">ปิด</button>'; })
+    .catch(function (e) { say('❌ ' + (e.message || e)); fail(e); $('mF').innerHTML = '<button class="btn ghost" onclick="closeM();loadCos().then(function(){go(\'companies\')})">ปิด</button>' + (cid ? '<button class="btn" onclick="migRun(\'' + cid + '\')">ทำต่อในบริษัทนี้</button>' : ''); });
 }
 function coForm(id) {
   var c = id ? S.cos.filter(function (x) { return x.id === id; })[0] : { fiscal_start_month: 1, currency: 'THB', branch: 'สำนักงานใหญ่' };
