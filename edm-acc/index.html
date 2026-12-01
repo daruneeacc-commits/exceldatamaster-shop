@@ -2254,13 +2254,13 @@ function slDraw() {
           (cr && (r.status === 'OPEN' || r.status === 'PARTIAL') && !ro ? '<button class="btn ghost sm" onclick="rcForm(S.slRows[\'' + r.id + '\'].customer_name)">รับชำระ</button> ' : '') +
           '<button class="ib" title="ดูการบันทึกบัญชี" onclick="jView(\'' + r.journal_id + '\')">' + ic('journal') + '</button>' +
           '<button class="ib" title="สำเนา" ' + (ro ? 'disabled' : '') + ' onclick="saleForm(\'' + r.kind + '\',\'' + r.id + '\',1)">' + ic('copy') + '</button>' +
-          (edit || ro ? '<button class="ib" title="' + (edit ? 'แก้ไข' : 'แก้ไขไม่ได้ (Post แล้ว / รับชำระแล้ว)') + '" ' + (edit ? '' : 'disabled') + ' onclick="saleForm(\'' + r.kind + '\',\'' + r.id + '\')">' + ic('edit') + '</button>' : fixBtn('SALE', r.id)) +
+          (edit || ro ? '<button class="ib" title="' + (edit ? 'แก้ไข' : 'แก้ไขไม่ได้ (Post แล้ว / รับชำระแล้ว)') + '" ' + (edit ? '' : 'disabled') + ' onclick="saleForm(\'' + r.kind + '\',\'' + r.id + '\')">' + ic('edit') + '</button>' : fixBtn('SALE', r.id) + epBtn('saleForm', r)) +
           '<button class="ib" title="พิมพ์" onclick="salePrint(\'' + r.id + '\')">' + ic('print') + '</button>' +
           '<button class="ib red" title="ลบ" ' + (edit ? '' : 'disabled') + ' onclick="saleDel(\'' + r.id + '\')">' + ic('del') + '</button></td></tr>';
       }).join('') + '</tbody></table></div>' + (all.length > rows.length ? '<div style="text-align:center;margin:10px"><button class="btn ghost" onclick="S.sl.lim+=200;slDraw()">แสดงเพิ่ม (เหลืออีก ' + (all.length - rows.length) + ' ใบ)</button></div>' : '');
 }
 function revOpts(cur) { return S.slDef.revenue.map(function (a) { return '<option value="' + a.id + '"' + (a.id === cur ? ' selected' : '') + '>' + esc(a.label) + '</option>'; }).join(''); }
-function saleForm(kind, id, copy) {
+function saleForm(kind, id, copy, ep) {
   S.slWm = 0; S.slW = 0;
   var src = id ? S.slRows[id] : null, d = S.slDef, cr = kind === 'CREDIT';
   var x = src ? JSON.parse(JSON.stringify(src)) : { doc_date: today(), due_date: addDays(today(), 30), customer_name: '', customer_tax_id: '', customer_branch: '', customer_address: '', vat_mode: d.has_vat_out ? 'EXCL' : 'NONE', vat_rate: '7', cash_account_id: (d.cash[0] || {}).id, ar_account_id: d.ar_default, lines: [], note: '' };
@@ -2268,8 +2268,9 @@ function saleForm(kind, id, copy) {
   if (copy) { x.doc_date = today(); x.due_date = addDays(today(), 30); }
   S.slEdit = { wh: x.warehouse_id || 'MAIN', id: id && !copy ? id : '', kind: kind, lines: (x.lines.length ? x.lines : [{}, {}, {}]).map(function (l) { return { discount: l.discount || '', description: l.description || '', qty: l.qty || '', unit_price: l.unit_price ? money(l.unit_price) : '', account_id: l.account_id || d.revenue_default, product_id: l.product_id || '' }; }) };
   var vatR = ratesFor('VAT', x.doc_date).filter(function (r) { return Number(r.rate) > 0; });
-  openM((S.slEdit.id ? 'แก้ไข' : copy ? 'สำเนา – ' : '') + (cr ? 'ขายเชื่อ (ใบแจ้งหนี้ / ใบกำกับภาษี)' : 'ขายสด (ใบกำกับภาษี / ใบเสร็จรับเงิน)'),
-    partyDl('C') +
+  S.slEdit.ep = ep && S.slEdit.id ? 1 : 0;
+  openM((S.slEdit.ep ? '✏️ แก้ไขบิลที่ Post แล้ว – ' : S.slEdit.id ? 'แก้ไข' : copy ? 'สำเนา – ' : '') + (cr ? 'ขายเชื่อ (ใบแจ้งหนี้ / ใบกำกับภาษี)' : 'ขายสด (ใบกำกับภาษี / ใบเสร็จรับเงิน)'),
+    partyDl('C') + epBox(S.slEdit.ep, 'sl_rsn') +
     '<div class="f3"><div class="fr"><label class="f req">เลขที่เอกสาร</label><input class="in code" id="sl_no" value="' + (S.slEdit.id ? esc(x.doc_no) : '') + '" placeholder="รันอัตโนมัติ" style="font-weight:600"></div>' +
     '<div class="fr"><label class="f req">วันที่</label><input class="in" type="date" id="sl_date" value="' + x.doc_date + '"></div>' +
     ((S.whs || []).length > 1 ? '<div class="fr"><label class="f req">ขายจากคลัง</label><select class="in" id="sl_wh" onchange="S.slEdit.wh=this.value;slRender()">' + whOpts(x.warehouse_id || 'MAIN') + '</select></div>' : '') +
@@ -2381,7 +2382,9 @@ function slSave(print, force) {
     vat_mode: v('sl_vm'), vat_rate: v('sl_rate'), bill_discount: v('sl_bd'), wht_amount: $('sl_hw') && $('sl_hw').checked ? String(v('sl_wa')).replace(/,/g, '') : '', wht_rate: $('sl_hw') && $('sl_hw').checked ? v('sl_wr') : '', wht_base: $('sl_hw') && $('sl_hw').checked ? (String(v('sl_wb')).replace(/,/g, '') || '') : '', wht_cert_no: $('sl_hw') && $('sl_hw').checked ? v('sl_wn') : '', warehouse_id: $('sl_wh') ? v('sl_wh') : (e.wh || 'MAIN'), salesperson_code: v('sl_spc'), salesperson_name: spName(), cash_account_id: e.kind === 'CASH' ? v('sl_cash') : '', ar_account_id: e.kind === 'CREDIT' ? v('sl_ar') : '', note: v('sl_note'),
     lines: e.lines.filter(function (l) { return l.description || l.unit_price; }).map(function (l) { return { description: l.description, qty: l.qty || '1', unit_price: l.unit_price, discount: l.discount || '', account_id: l.account_id, product_id: l.product_id || '' }; }) };
   p.branch_id = $('sl_bch') ? v('sl_bch') : ''; if (S.fromDoc && !e.id) p.from_doc_id = S.fromDoc.id; if (S.slOver) p.over_limit = true;
-  call('sales.save', p).then(function (r) {
+  if (e.ep) { p.reason = v('sl_rsn'); if (!p.reason) { toast('กรุณาระบุเหตุผลการแก้ไข', 'err'); if ($('sl_rsn')) $('sl_rsn').focus(); return; } }
+  call(e.ep ? 'sales.editPosted' : 'sales.save', p).then(function (r) {
+    if (r.post_error) toast(r.post_error, 'err');
     S.slOver = 0; S.fromDoc = null; S.custs = null;
     S.parties = null; S.prodsCid = ''; ensureProds().catch(function () {}); call('sales.people', { company_id: S.cid }).then(function (h) { S.slPeople = h; }).catch(function () {}); call('sales.items', { company_id: S.cid }).then(function (h) { S.slItems = h; }).catch(function () {}); closeM(); if (r.stock_warning && r.stock_warning.length) toast('⚠ ขายเกินสต็อก สต็อกติดลบ: ' + r.stock_warning.join(', ') + ' — บันทึกรับสินค้าเข้าเพื่อให้ต้นทุนถูกต้อง', 'err'); toast('บันทึก ' + r.doc_no + ' แล้ว · ลงบัญชีและภาษีขายให้อัตโนมัติ', 'ok'); S.parties = null; S.slRows[r.id] = r;
     if (pr) pr.show(r.doc_no, saleDocHtml(r), SALE_CSS);
@@ -2495,6 +2498,9 @@ var FIXF = {
   RECEIPT: [['doc_date', 'วันที่รับเงิน', 'date'], ['note', 'หมายเหตุ', 'ta']],
   PAY: [['pay_date', 'วันที่จ่าย', 'date'], ['note', 'หมายเหตุ', 'ta']]
 };
+/* v0.26.0 แก้ไขบิลที่ Post แล้ว (เฉพาะเจ้าของ) */
+function epBtn(fn, r) { return r.journal_status === 'POSTED' && r.journal_id && isTop() && co().status === 'ACTIVE' ? '<button class="ib" title="แก้ไขรายการสินค้า/ราคา (Post แล้ว · เฉพาะเจ้าของ)" onclick="' + fn + '(\'' + r.kind + '\',\'' + r.id + '\',0,1)">✏️</button>' : ''; }
+function epBox(on, id) { return on ? '<div class="note warn">เอกสารนี้ Post แล้ว · บันทึกแล้วระบบจะลงบัญชี ภาษี และสต็อกใหม่ตามรายการที่แก้ แล้ว Post กลับให้ (บันทึกประวัติการแก้ไข)</div><div class="fr"><label class="f req">เหตุผลการแก้ไข</label><input class="in" id="' + id + '" maxlength="200" placeholder="เช่น แก้จำนวนสินค้าให้ตรงบิลจริง"></div>' : ''; }
 function fixBtn(type, id) { return '<button class="ib" title="แก้วันที่/ข้อมูล (เอกสารที่ใช้ต่อแล้ว · ยอดเงินไม่เปลี่ยน)" onclick="fixForm(\'' + type + '\',\'' + id + '\')">' + ic('edit') + '</button>'; }
 function fixRow(type, id) { return ({ SALE: S.slRows, RECEIPT: S.rcRows, PURCH: S.puRows, PAY: S.ppRows, BIZ: S.bdRows }[type] || {})[id]; }
 function fixForm(type, id) {
@@ -3502,20 +3508,21 @@ function puDraw() {
         '<td class="num hide-m">' + money(r.subtotal) + (Number(r.bill_discount_amount) ? '<span class="sub2">ส่วนลดท้ายบิล ' + money(r.bill_discount_amount) + '</span>' : '') + '</td><td class="num hide-m">' + money(r.vat_amount) + (r.vat_claim === 'N' && Number(r.vat_amount) ? '<span class="sub2">ขอคืนไม่ได้</span>' : '') + '</td><td class="num"><b>' + money(r.total) + '</b></td><td class="num">' + (Number(r.balance) ? money(r.balance) : '–') + '</td><td>' + badge('s', r.status) + '</td><td class="act">' +
         (r.pay_type === 'CREDIT' && Number(r.balance) > 0 && !ro ? '<button class="btn ghost sm" onclick="ppForm(S.puRows[\'' + r.id + '\'].party_name)">จ่ายชำระ</button> ' : '') +
         '<button class="ib" title="ดูการบันทึกบัญชี" onclick="jView(\'' + r.journal_id + '\')">' + ic('journal') + '</button><button class="ib" title="สำเนา" ' + (ro ? 'disabled' : '') + ' onclick="puForm(\'' + r.kind + '\',\'' + r.id + '\',1)">' + ic('copy') + '</button>' +
-        (ed || ro ? '<button class="ib" title="' + (ed ? 'แก้ไข' : 'แก้ไขไม่ได้ (Post แล้ว / จ่ายแล้ว)') + '" ' + (ed ? '' : 'disabled') + ' onclick="puForm(\'' + r.kind + '\',\'' + r.id + '\')">' + ic('edit') + '</button>' : fixBtn('PURCH', r.id)) +
+        (ed || ro ? '<button class="ib" title="' + (ed ? 'แก้ไข' : 'แก้ไขไม่ได้ (Post แล้ว / จ่ายแล้ว)') + '" ' + (ed ? '' : 'disabled') + ' onclick="puForm(\'' + r.kind + '\',\'' + r.id + '\')">' + ic('edit') + '</button>' : fixBtn('PURCH', r.id) + epBtn('puForm', r)) +
         '<button class="ib red" title="ลบ" ' + (ed ? '' : 'disabled') + ' onclick="puDel(\'' + r.id + '\')">' + ic('del') + '</button></td></tr>';
     }).join('') + '</tbody></table></div>' + (all.length > rows.length ? '<div style="text-align:center;margin:10px"><button class="btn ghost" onclick="S.pu.lim+=200;puDraw()">แสดงเพิ่ม (เหลืออีก ' + (all.length - rows.length) + ' ใบ)</button></div>' : '');
 }
 function puDel(id) { var r = S.puRows[id]; confirmM('ลบบิลซื้อ', 'ลบ ' + r.doc_no + ' ' + r.party_name + ' ยอด ' + money(r.total) + '\nรายการบัญชี ภาษีซื้อ และสต็อกที่รับเข้าจะถูกลบด้วย', 'ลบ', function () { call('purch.delete', { company_id: S.cid, id: id }).then(function () { toast('ลบแล้ว', 'ok'); S.prodsCid = ''; ensureProds().catch(function () {}); renderPurch(); }).catch(fail); }, true); }
 function puOpts(list, cur) { return list.map(function (a) { return '<option value="' + a.id + '"' + (a.id === cur ? ' selected' : '') + '>' + esc(a.label) + '</option>'; }).join(''); }
-function puForm(kind, id, copy) {
+function puForm(kind, id, copy, ep) {
   var src = id ? S.puRows[id] : null, d = S.puDef, st = kind === 'STOCK';
   var x = src ? JSON.parse(JSON.stringify(src)) : { pay_type: 'CREDIT', doc_date: today(), due_date: addDays(today(), 30), party_name: '', party_tax_id: '', party_branch: 'สำนักงานใหญ่', party_address: '', inv_no: '', inv_date: '', tax_month: '', vat_mode: 'EXCL', vat_rate: '7', vat_claim: 'Y', ap_account_id: d.ap_default, pay_account_id: (d.cash[0] || {}).id, lines: [], note: '', warehouse_id: 'MAIN', wht_pnd: '', wht_code: '', wht_rate: '', wht_amount: '' };
   if (copy) { x.doc_date = today(); x.due_date = addDays(today(), 30); x.inv_no = ''; x.inv_date = ''; x.tax_month = ''; }
   S.puEdit = { id: id && !copy ? id : '', kind: kind, lines: (x.lines.length ? x.lines : [{}, {}, {}]).map(function (l) { return { description: l.description || '', qty: l.qty || (st ? '' : '1'), unit_price: l.unit_price ? money(l.unit_price) : '', discount: l.discount || '', account_id: l.account_id || '', product_id: l.product_id || '' }; }) };
   var vatR = ratesFor('VAT', x.doc_date).filter(function (r) { return Number(r.rate) > 0; }), whOn = Number(x.wht_amount) > 0;
-  openM((S.puEdit.id ? 'แก้ไข' : copy ? 'สำเนา – ' : '') + (st ? 'ซื้อสินค้าเข้าสต็อก' : 'ซื้อ / ค่าใช้จ่าย'),
-    partyDl('V') + (st ? prodDl(false) : '') +
+  S.puEdit.ep = ep && S.puEdit.id ? 1 : 0;
+  openM((S.puEdit.ep ? '✏️ แก้ไขบิลที่ Post แล้ว – ' : S.puEdit.id ? 'แก้ไข' : copy ? 'สำเนา – ' : '') + (st ? 'ซื้อสินค้าเข้าสต็อก' : 'ซื้อ / ค่าใช้จ่าย'),
+    partyDl('V') + epBox(S.puEdit.ep, 'pu_rsn') + (st ? prodDl(false) : '') +
     '<div class="f3"><div class="fr"><label class="f req">วันที่</label><input class="in" type="date" id="pu_date" value="' + x.doc_date + '"></div>' +
     '<div class="fr"><label class="f req">การชำระ</label><select class="in" id="pu_pt" onchange="puPt()"><option value="CREDIT"' + (x.pay_type === 'CREDIT' ? ' selected' : '') + '>เงินเชื่อ (ตั้งเจ้าหนี้)</option><option value="CASH"' + (x.pay_type === 'CASH' ? ' selected' : '') + '>เงินสด / โอนทันที</option></select></div>' +
     '<div class="fr" id="pu_duew"><label class="f req">ครบกำหนดชำระ</label><input class="in" type="date" id="pu_due" value="' + (x.due_date || x.doc_date) + '"></div></div>' +
@@ -3540,11 +3547,12 @@ function puForm(kind, id, copy) {
   $('pu_ok').onclick = function () {
     puSync(); var b = this, pt = v('pu_pt'), hw = pt === 'CASH' && $('pu_hw').checked;
     var lines = S.puEdit.lines.filter(function (l) { return l.description || l.unit_price || l.product_id; }).map(function (l) { return { product_id: l.product_id, description: l.description, qty: l.qty || '1', unit_price: String(l.unit_price).replace(/,/g, ''), discount: l.discount, account_id: l.account_id }; });
+    if (S.puEdit.ep && !v('pu_rsn')) { toast('กรุณาระบุเหตุผลการแก้ไข', 'err'); $('pu_rsn').focus(); return; }
     b.disabled = true;
-    call('purch.save', { company_id: S.cid, id: S.puEdit.id, kind: kind, pay_type: pt, doc_date: v('pu_date'), due_date: v('pu_due'), ap_account_id: v('pu_ap'), pay_account_id: v('pu_pay'), warehouse_id: $('pu_wh') ? v('pu_wh') : 'MAIN',
+    call(S.puEdit.ep ? 'purch.editPosted' : 'purch.save', { company_id: S.cid, id: S.puEdit.id, reason: S.puEdit.ep ? v('pu_rsn') : '', kind: kind, pay_type: pt, doc_date: v('pu_date'), due_date: v('pu_due'), ap_account_id: v('pu_ap'), pay_account_id: v('pu_pay'), warehouse_id: $('pu_wh') ? v('pu_wh') : 'MAIN',
       party_name: v('pu_name'), party_tax_id: v('pu_tid'), party_branch: v('pu_br'), party_address: v('pu_addr'), inv_no: v('pu_inv'), inv_date: v('pu_invd'), tax_month: v('pu_tm'), vat_mode: v('pu_vm'), vat_rate: v('pu_vr'), vat_claim: $('pu_nc').checked ? 'N' : 'Y', bill_discount: String(v('pu_bd')).replace(/,/g, '').trim(),
       branch_id: $('pu_bch') ? v('pu_bch') : '', from_doc_id: S.fromDoc && !S.puEdit.id ? S.fromDoc.id : '', wht_pnd: hw ? v('pu_pnd') : '', wht_code: hw ? v('pu_wc') : '', wht_rate: hw ? v('pu_wr') : '', wht_amount: hw ? String(v('pu_wa')).replace(/,/g, '') : '', note: v('pu_note'), lines: lines })
-      .then(function (r) { closeM(); toast('บันทึก ' + r.doc_no + ' แล้ว · ลงบัญชีและภาษีซื้อให้อัตโนมัติ' + (kind === 'STOCK' ? ' · รับสินค้าเข้าสต็อกแล้ว' : ''), 'ok'); S.parties = null; S.prodsCid = ''; ensureProds().catch(function () {}); ensureTaxData().catch(function () {}); renderPurch(); })
+      .then(function (r) { closeM(); if (r.post_error) toast(r.post_error, 'err'); else toast('บันทึก ' + r.doc_no + ' แล้ว · ลงบัญชีและภาษีซื้อให้อัตโนมัติ' + (kind === 'STOCK' ? ' · รับสินค้าเข้าสต็อกแล้ว' : ''), 'ok'); S.parties = null; S.prodsCid = ''; ensureProds().catch(function () {}); ensureTaxData().catch(function () {}); renderPurch(); })
       .catch(function (e) { b.disabled = false; fail(e); });
   };
 }
