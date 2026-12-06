@@ -62,7 +62,6 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}f
 <main><div class="w" id="root"><div class="wait">กำลังโหลด…</div></div></main>
 <footer><a href="/">← ไปหน้าร้าน Excel Data Master</a></footer>
 
-<script src="/my/art.js?v=2"></script>
 <script src="/assets/icons.js?v=10"></script>
 <script>
 /* หน้า "ระบบของฉัน" (24 พ.ย.) · แสดงเฉพาะระบบที่สมาชิกมีสิทธิ์ (อ่านจาก EDM_MEMBER เดิม ไม่แก้ member.js / หลังบ้าน) */
@@ -93,7 +92,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}f
   // ภาพหน้าจอจริงของแต่ละระบบ (ชุดเดียวกับหน้าร้าน) ให้ลูกค้าเห็นแล้วจำได้ทันทีว่าระบบไหน · ไม่มีภาพ = ภาพวาด MY_ART
   var UI={shop:"app",book:"booking",dorm:"bk-dorm",hotel:"bk-hotel",resort:"bk-resort",meet:"bk-meet",salon:"bk-salon",tech:"bk-tech"};
   var HAS="account app att bill biz booking bk-dorm bk-hotel bk-meet bk-resort bk-salon bk-tech cafe due edmacc finance form goals hr lifeplan loan orders payroll pet petbook plan pos sales spend stock time todo".split(" ");
-  function artOf(k){var u=UI[k]||k,h=SYS[k][1];
+  function artOf(k){return "";/* 6 ธ.ค. เจ้าของไม่เอาภาพบนการ์ด */var u=UI[k]||k,h=SYS[k][1];
     if(HAS.indexOf(u)>=0)return '<a class="art" href="'+h+'" tabindex="-1"><img src="/assets/shop/ui-'+u+'.webp?v=3" alt="" loading="lazy"></a>';
     return window.MY_ART?'<a class="art" href="'+h+'" tabindex="-1">'+MY_ART(k)+'</a>':'';}
   function card(me,k){
