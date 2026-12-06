@@ -1,5 +1,5 @@
 /* ภาพวาดน่ารักประจำแต่ละระบบ (หน้า ระบบของฉัน) · วาดเป็น SVG ในไฟล์ ไม่โหลดรูป
-   MY_ART(k) → svg string · ตัวละคร "น้องมิ้น" ถือของตามระบบ บนพื้นพาสเทล */
+   MY_ART(k) → svg string · ตุ๊กตาเด็กผู้หญิงประจำร้าน (ผมยาวน้ำตาล แว่นกลม ชุดเอี๊ยมชมพู ตามโลโก้) ท่าทางตามระบบ บนพื้นพาสเทล */
 (function () {
   // [พื้นหลัง, สีตัว, สีแก้ม/เน้น, ของที่ถือ]
   var T = {
@@ -52,31 +52,66 @@
     wallet: function (c) { return '<rect x="3" y="10" width="34" height="26" rx="5" fill="' + c + '" stroke="' + K + '" stroke-width="2"/><path d="M8 10l18-7 3 7" fill="#7CCFA4" stroke="' + K + '" stroke-width="2" stroke-linejoin="round"/><rect x="24" y="18" width="13" height="10" rx="3" fill="' + W + '" stroke="' + K + '" stroke-width="2"/><circle cx="29" cy="23" r="2" fill="' + K + '"/>'; },
     trophy: function (c) { return '<path d="M11 4h18v10a9 9 0 01-18 0z" fill="#FFD25E" stroke="' + K + '" stroke-width="2"/><path d="M11 7H5c0 6 3 8 6 8M29 7h6c0 6-3 8-6 8" fill="none" stroke="' + K + '" stroke-width="2"/><path d="M20 23v6M13 36h14l-2-7H15z" fill="' + c + '" stroke="' + K + '" stroke-width="2" stroke-linejoin="round"/><path d="M20 8l1.5 3 3 .5-2 2 .5 3-3-1.5-3 1.5.5-3-2-2 3-.5z" fill="' + W + '"/>'; }
   };
-  // ตัวละคร "น้องมิ้น" ก้อนกลม ตาโต แก้มชมพู
-  function hero(b, c) {
-    return '<g transform="translate(150 18)">' +
-      '<ellipse cx="40" cy="92" rx="34" ry="6" fill="#000" opacity=".07"/>' +
-      '<path d="M8 56C8 30 22 14 40 14s32 16 32 42c0 22-14 32-32 32S8 78 8 56z" fill="' + b + '" stroke="' + K + '" stroke-width="2.4"/>' +
-      '<path d="M40 14c-2-6 2-11 8-12-1 5-3 9-8 12z" fill="#6FC3A0" stroke="' + K + '" stroke-width="2" stroke-linejoin="round"/>' +
-      '<ellipse cx="29" cy="50" rx="4.2" ry="5.2" fill="' + K + '"/><ellipse cx="51" cy="50" rx="4.2" ry="5.2" fill="' + K + '"/>' +
-      '<circle cx="30.5" cy="48" r="1.6" fill="#fff"/><circle cx="52.5" cy="48" r="1.6" fill="#fff"/>' +
-      '<ellipse cx="21" cy="61" rx="5" ry="3" fill="#FF8FA3" opacity=".6"/><ellipse cx="59" cy="61" rx="5" ry="3" fill="#FF8FA3" opacity=".6"/>' +
-      '<path d="M35 60q5 5 10 0" stroke="' + K + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-      '<path d="M10 66c-6 2-9 6-8 10" stroke="' + K + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
-      '<path d="M27 86v4M53 86v4" stroke="' + K + '" stroke-width="2.6" stroke-linecap="round"/>' +
-      '</g>';
+  // ท่าทางของน้องแอดมิน (ตุ๊กตาเด็กผู้หญิงประจำร้าน) ต่อระบบ: hold = ถือไว้หน้าอก · up = ชูขึ้น · side = ยืนชี้ของข้างตัว โบกมือ
+  var POSE = {
+    bill: "hold", account: "hold", form: "hold", todo: "hold", att: "hold", loan: "side", due: "up", cafe: "hold", petbook: "hold",
+    lifeplan: "hold", edmacc: "hold", spend: "hold", payroll: "up", goals: "up", sales: "up", salon: "up", tech: "up", book: "up",
+    dorm: "up", pos: "up", exam: "up", time: "up", shop: "side", stock: "side", hotel: "side", resort: "side", meet: "side",
+    orders: "side", plan: "side", biz: "side", hr: "side", finance: "side", pet: "side"
+  };
+  var HAIR = "#9B5A3C", HAIR2 = "#7A4029", SKIN = "#FDE6D8", EYE = "#5A321F";
+  function arm(x, y, a, sl) { // a องศา จากแนวดิ่ง (+ = ไปทางขวา)
+    var r = a * Math.PI / 180, hx = x + 21 * Math.sin(r), hy = y + 21 * Math.cos(r);
+    return { hx: hx, hy: hy, svg: '<path d="M' + x + ' ' + y + 'L' + hx.toFixed(1) + ' ' + hy.toFixed(1) + '" stroke="' + SKIN + '" stroke-width="6.5" stroke-linecap="round"/>' +
+      '<path d="M' + x + ' ' + y + 'L' + (x + 8 * Math.sin(r)).toFixed(1) + ' ' + (y + 8 * Math.cos(r)).toFixed(1) + '" stroke="' + sl + '" stroke-width="11" stroke-linecap="round"/>',
+      hand: '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="4.2" fill="' + SKIN + '" stroke="#E7B9A2" stroke-width="1"/>' };
+  }
+  function girl(pose, dress, sleeve, prop) {
+    var la = pose === "hold" ? 55 : pose === "up" ? -18 : -150, ra = pose === "hold" ? -55 : pose === "up" ? 150 : 45;
+    var L = arm(36, 70, la, sleeve), R = arm(64, 70, ra, sleeve), pr = "";
+    if (pose === "hold") pr = '<g transform="translate(35 69) scale(.75)">' + prop + '</g>';
+    else if (pose === "up") pr = '<g transform="translate(' + (R.hx - 13).toFixed(1) + ' ' + (R.hy - 31).toFixed(1) + ') rotate(-8 15 15) scale(.78)">' + prop + '</g>';
+    else pr = '<g transform="translate(86 62) scale(1.05)">' + prop + '</g>';
+    var g = '';
+    g += '<ellipse cx="50" cy="117" rx="26" ry="4" fill="#000" opacity=".08"/>';
+    // ผมด้านหลัง ยาวลอน
+    g += '<path d="M22 40C18 60 20 80 16 98c6 3 12 1 15-3 2 5 9 6 13 2l12 0c4 4 11 3 13-2 3 4 9 6 15 3-4-18-2-38-6-58C80 18 66 8 50 8S20 18 22 40z" fill="' + HAIR + '"/>';
+    // ขา + รองเท้า
+    g += '<path d="M44 102v10M56 102v10" stroke="' + SKIN + '" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="43" cy="114" rx="5" ry="3" fill="#8A5A44"/><ellipse cx="57" cy="114" rx="5" ry="3" fill="#8A5A44"/>';
+    // ชุด: เสื้อขาว + เอี๊ยมกระโปรงชมพู
+    g += '<path d="M38 66h24l9 38H29z" fill="' + dress + '" stroke="#D88FA6" stroke-width="1.2" stroke-linejoin="round"/>';
+    g += '<path d="M38 66c3 5 21 5 24 0v10H38z" fill="#fff"/><path d="M41 66v12M59 66v12" stroke="' + dress + '" stroke-width="2.6"/>';
+    g += '<circle cx="50" cy="84" r="1.6" fill="#C9607F"/><circle cx="50" cy="91" r="1.6" fill="#C9607F"/><path d="M50 67l-2 4h4z" fill="#C9607F"/>';
+    // หน้า
+    g += '<ellipse cx="50" cy="42" rx="23" ry="22" fill="' + SKIN + '"/>';
+    // หน้าม้า แสกกลาง
+    g += '<path d="M27 42C25 22 37 12 50 12s25 10 23 30c-3-9-9-15-17-18 0 6-3 10-6 12 0-6-2-10-4-12-8 3-15 9-19 18z" fill="' + HAIR + '"/>';
+    g += '<path d="M50 14c-2 6-2 11 0 16" stroke="' + HAIR2 + '" stroke-width="1.2" fill="none"/>';
+    // ตา + แว่นกลม
+    g += '<ellipse cx="41" cy="45" rx="4.6" ry="5.6" fill="' + EYE + '"/><ellipse cx="59" cy="45" rx="4.6" ry="5.6" fill="' + EYE + '"/>';
+    g += '<circle cx="42.6" cy="43" r="1.8" fill="#fff"/><circle cx="60.6" cy="43" r="1.8" fill="#fff"/><circle cx="39.8" cy="47.5" r=".9" fill="#fff"/><circle cx="57.8" cy="47.5" r=".9" fill="#fff"/>';
+    g += '<circle cx="41" cy="45" r="8.6" fill="none" stroke="#3B2A24" stroke-width="1.5"/><circle cx="59" cy="45" r="8.6" fill="none" stroke="#3B2A24" stroke-width="1.5"/><path d="M49.6 44.5q.4-1.2.8 0" stroke="#3B2A24" stroke-width="1.5" fill="none"/>';
+    g += '<ellipse cx="34" cy="54" rx="4" ry="2.4" fill="#F7A1B0" opacity=".55"/><ellipse cx="66" cy="54" rx="4" ry="2.4" fill="#F7A1B0" opacity=".55"/>';
+    g += '<path d="M47.5 55q2.5 2.2 5 0" stroke="#B5644E" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+    // ปอยผมด้านข้าง
+    g += '<path d="M27 40c-3 12 1 20-3 30q-2 5 1 8M73 40c3 12-1 20 3 30q2 5-1 8" stroke="' + HAIR + '" stroke-width="6" fill="none" stroke-linecap="round"/>';
+    // กิ๊บโบว์ชมพู + ไฮไลต์ผม
+    g += '<path d="M64 17l7-5 1 8zM64 17l9 3-6 5z" fill="#F38BA8" stroke="#D4607F" stroke-width=".8"/><circle cx="65" cy="18" r="2" fill="#D4607F"/>';
+    g += '<path d="M33 22q6-6 13-7" stroke="#C07A55" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>';
+    g += L.svg + R.svg + pr + L.hand + R.hand;
+    return g;
   }
   function deco(c) {
-    return '<g opacity=".55"><circle cx="28" cy="26" r="5" fill="#fff"/><circle cx="300" cy="24" r="7" fill="#fff"/><circle cx="318" cy="96" r="4" fill="#fff"/>' +
-      '<path d="M56 92l3-7 3 7-7-3 7 0z" fill="' + c + '" opacity=".5"/><path d="M270 50l2.5-6 2.5 6-6-2.5 6 0z" fill="' + c + '" opacity=".5"/>' +
-      '<path d="M0 112c40-14 80-14 120-4s90 12 130 0 70-10 90-2v14H0z" fill="#fff" opacity=".7"/></g>';
+    return '<g><circle cx="24" cy="24" r="6" fill="#fff" opacity=".7"/><circle cx="306" cy="22" r="8" fill="#fff" opacity=".7"/><circle cx="318" cy="92" r="4" fill="#fff" opacity=".7"/>' +
+      '<path d="M60 30l2.4-6 2.4 6-6-2.4 6 0z" fill="' + c + '" opacity=".45"/><path d="M276 44l2.4-6 2.4 6-6-2.4 6 0z" fill="' + c + '" opacity=".45"/>' +
+      '<path d="M44 86c-2-3-6-1-4 2l4 4 4-4c2-3-2-5-4-2z" fill="#F7A1B0" opacity=".7"/><path d="M292 66c-1.6-2.4-5-.8-3.2 1.6l3.2 3.2 3.2-3.2c1.8-2.4-1.6-4-3.2-1.6z" fill="#F7A1B0" opacity=".7"/>' +
+      '<path d="M0 108c40-12 80-12 120-4s90 10 130 0 70-8 90-2v18H0z" fill="#fff" opacity=".75"/></g>';
   }
   window.MY_ART = function (k) {
     var t = T[k] || ["#EEF1F4", "#C9D3DC", "#5B6B7A", "check"];
     var prop = (P[t[3]] || P.check)(t[2]);
     return '<svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">' +
-      '<rect width="340" height="120" fill="' + t[0] + '"/>' + deco(t[2]) + hero(t[1], t[2]) +
-      '<g transform="translate(224 44) rotate(8 20 20) scale(1.25)">' + prop + '</g>' +
-            '</svg>';
+      '<rect width="340" height="120" fill="' + t[0] + '"/>' + deco(t[2]) +
+      '<g transform="translate(118 0)">' + girl(POSE[k] || "hold", "#F6B8C8", t[1], prop) + '</g></svg>';
   };
 })();
