@@ -358,7 +358,7 @@ function vCal(){
 var THEMES=[["mint", "มินต์", "#0F8A7E", "#E3F4F1", "#BFE6DD"], ["sky", "ฟ้า", "#2F78C4", "#E4EFFA", "#C3DCF3"], ["lav", "ม่วงลาเวนเดอร์", "#7B5CC4", "#EEE8FA", "#D9CDF3"], ["pink", "ชมพู", "#D2557A", "#FBE7EE", "#F5C7D6"], ["orange", "ส้มพีช", "#E07032", "#FCEBDF", "#F7CDB2"], ["gold", "น้ำตาลทอง", "#A8772A", "#F6EEDC", "#E9D6AE"], ["navy", "กรมท่า", "#2C3E6B", "#E4E8F2", "#C5CDE2"]];
 function setTh(k){if(k&&k!=="mint")document.documentElement.dataset.th=k;else delete document.documentElement.dataset.th;try{localStorage.setItem("edm_daily_th",k||"mint")}catch(e){}}
 function curTh(){try{return localStorage.getItem("edm_daily_th")||"mint"}catch(e){return"mint"}}
-function thDlg(){var c=curTh();dlg('<div class="dh">🎨 เลือกธีมสี<button class="x" data-cl>×</button></div><div class="db"><div class="sw">'+THEMES.map(function(t){return'<button data-th="'+t[0]+'"'+(t[0]===c?' class="on"':'')+'><span class="dots"><i style="background:'+t[2]+'"></i><i style="background:'+t[4]+'"></i><i style="background:'+t[3]+'"></i></span>'+t[1]+'</button>'}).join("")+'</div><div class="mut" style="font-size:12.5px;margin-top:10px">ธีมจำไว้ในเครื่องนี้ · ข้อมูลไม่เปลี่ยน</div></div>')}
+function thDlg(){var c=curTh();dlg('<div class="dh">🎨 เลือกธีมสี<button class="x" data-cl>×</button></div><div class="db"><div class="sw">'+THEMES.map(function(t){return'<button data-thp="'+t[0]+'"'+(t[0]===c?' class="on"':'')+'><span class="dots"><i style="background:'+t[2]+'"></i><i style="background:'+t[4]+'"></i><i style="background:'+t[3]+'"></i></span>'+t[1]+'</button>'}).join("")+'</div><div class="mut" style="font-size:12.5px;margin-top:10px">ธีมจำไว้ในเครื่องนี้ · ข้อมูลไม่เปลี่ยน</div></div>')}
 function vLate(){
   var at=prevDay(today()),rows=active().map(function(L){return{L:L,s:stat(L,at),c:cust(L.cid)}}).filter(function(x){return x.s.due>0}).sort(function(a,b){return b.s.due-a.s.due});
   var tot=rows.reduce(function(a,x){return a+x.s.due},0);
@@ -447,7 +447,7 @@ function render(){
 document.addEventListener("click",function(e){
   var t;
   if(e.target.closest("#thBtn")){thDlg();return}
-  if((t=e.target.closest("[data-th]"))){setTh(t.dataset.th);thDlg();return}
+  if((t=e.target.closest("button[data-thp]"))){setTh(t.dataset.thp);thDlg();return}
   if((t=e.target.closest("[data-cd]"))){UI.d=t.dataset.cd;UI.v="today";UI.q="";render();window.scrollTo(0,0);return}
   if((t=e.target.closest("[data-cm]"))){var k=+t.dataset.cm,b=k?parse(UI.m+"-01"):new Date();if(k)b.setMonth(b.getMonth()+k);UI.m=iso(b).slice(0,7);render();return}
   if((t=e.target.closest("[data-wk]"))){UI.d=t.dataset.wk;render();return}
