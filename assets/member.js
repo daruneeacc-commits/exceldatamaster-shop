@@ -34,7 +34,7 @@
     return out;
   }
   function allowed(u, k) { var L = sysList(u); return !k || !L || L.indexOf(k) >= 0; }
-  var PRICE = 199, DAYS = 30, TRIAL = 7, KEY = "edm_member";
+  var PRICE = 199, DAYS = 30, TRIAL = 7, KEY = "edm_member", RMK = "edm_member_rm";
   // ราคาต่อ 30 วัน (ตรงกับ PLANS หน้าร้าน) · รายปี = ×10 · แสดงในแถบทดลองใช้/หน้าหมดอายุ
   var PRM = { shop: 249, edmacc: 499, todo: 49, goals: 49, finance: 199, sales: 199, spend: 79, plan: 79, loan: 79, due: 79, att: 79, petbook: 49, lifeplan: 79, exam: 149, biz: 299, daily: 149, tamsang: 149 };
   function priceTxt() { var k = curSys(); if (!k) return ""; var m = PRM[k] || 149; return m.toLocaleString() + " บาท / 30 วัน หรือ " + (m * 10).toLocaleString() + " บาท / ปี"; }
@@ -43,8 +43,12 @@
 
   var LS = {
     // เก็บการเข้าสู่ระบบไว้แค่ระหว่างเปิดเบราว์เซอร์ ปิดแล้วต้องใส่อีเมล+รหัสผ่านใหม่ทุกครั้ง (เครื่องไม่จำ)
-    get: function () { try { return JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { return null; } },
-    set: function (v) { try { v ? sessionStorage.setItem(KEY, JSON.stringify(v)) : sessionStorage.removeItem(KEY); } catch (e) {} }
+    // 6 ธ.ค. ลูกค้าที่ซื้อแล้ว (me.paid) จำการเข้าสู่ระบบไว้ในเครื่อง 30 วัน (edm_member_rm) ไม่ต้องล็อกอินทุกครั้งที่เปิดเบราว์เซอร์ · ทดลองใช้ = เหมือนเดิม · ออกจากระบบ = ลบ
+    get: function () { try { var v = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (v) return v;
+      var r = JSON.parse(localStorage.getItem(RMK) || "null"); if (r && r.u && r.u.paid && r.u.token && Date.now() - (r.t || 0) < 30 * 864e5) { sessionStorage.setItem(KEY, JSON.stringify(r.u)); return r.u; }
+      if (r) localStorage.removeItem(RMK); } catch (e) {} return null; },
+    set: function (v) { try { v ? sessionStorage.setItem(KEY, JSON.stringify(v)) : sessionStorage.removeItem(KEY); } catch (e) {}
+      try { if (v && v.paid && v.token) localStorage.setItem(RMK, JSON.stringify({ t: Date.now(), u: v })); else localStorage.removeItem(RMK); } catch (e) {} }
   };
   try { localStorage.removeItem(KEY); localStorage.removeItem("edm_known"); } catch (e) {} // ล้างค่าที่เวอร์ชันก่อนเคยจำไว้
   var me = LS.get();
