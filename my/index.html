@@ -32,6 +32,7 @@ h1,h2,h3{font-family:var(--fh);line-height:1.3;margin:0}
 .sec{font:600 15px var(--fh);color:var(--mut);margin:26px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card .art{display:block;margin:-16px -16px 0;height:112px;border-radius:14px 14px 0 0;overflow:hidden}.card .art svg{display:block;width:100%;height:100%}
 .card .top{display:flex;gap:12px;align-items:flex-start}
 .card .ic{width:44px;height:44px;flex:none;display:grid;place-items:center}.card .ic svg{width:44px;height:44px}
 .card h3{font-size:16.5px}
@@ -61,6 +62,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}f
 <main><div class="w" id="root"><div class="wait">กำลังโหลด…</div></div></main>
 <footer><a href="/">← ไปหน้าร้าน Excel Data Master</a></footer>
 
+<script src="/my/art.js?v=1"></script>
 <script src="/assets/icons.js?v=10"></script>
 <script>
 /* หน้า "ระบบของฉัน" (24 พ.ย.) · แสดงเฉพาะระบบที่สมาชิกมีสิทธิ์ (อ่านจาก EDM_MEMBER เดิม ไม่แก้ member.js / หลังบ้าน) */
@@ -94,7 +96,7 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}f
     var st=ex?(e?"หมดอายุเมื่อ "+thD(e):"ยังไม่เปิดสิทธิ์"):"ใช้ได้ถึง "+thD(e)+" · เหลือ "+left+" วัน";
     var buy="";try{buy=EDM_MEMBER.buyUrl(k)}catch(x){}
     var renew=(ex||tr||left<=7)&&buy?'<a class="btn bs" href="'+esc(buy)+'" target="_blank" rel="noopener">'+(tr?"ซื้อเลย":"ต่ออายุ")+'</a>':"";
-    return '<div class="card"><div class="top"><span class="ic">'+icon(k)+'</span><div><h3>'+esc(SYS[k][0])+'</h3><div class="st '+(ex?"bad":left<=3?"warn":"")+'">'+tag+esc(st)+'</div></div></div>'+
+    return '<div class="card">'+(window.MY_ART?'<a class="art" href="'+SYS[k][1]+'" tabindex="-1">'+MY_ART(k)+'</a>':'')+'<div class="top"><span class="ic">'+icon(k)+'</span><div><h3>'+esc(SYS[k][0])+'</h3><div class="st '+(ex?"bad":left<=3?"warn":"")+'">'+tag+esc(st)+'</div></div></div>'+
       '<div class="acts"><a class="btn bp" href="'+SYS[k][1]+'">เปิดใช้งาน →</a>'+renew+'</div></div>';
   }
   var last="";
