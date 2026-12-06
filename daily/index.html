@@ -10,8 +10,9 @@
 <title>ติดตามยอดเก็บรายวัน · Excel Data Master</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var _t=localStorage.getItem("edm_daily_th");if(_t&&_t!=="mint")document.documentElement.dataset.th=_t}catch(e){}</script>
 <style>
-:root{--g:#0F8A7E;--g2:#0B6E64;--gl:#E3F4F1;--bg:#F5F7F6;--tx:#1C2624;--mut:#66726F;--bd:#DCE4E1;--red:#C8412F;--redl:#FCEBE7;--amb:#B7791F;--ambl:#FFF4DE;--ok:#2E8B57;--okl:#E5F5EC}
+:root{--h1:#E1F2EE;--h2:#EEF7F4;--lg:#BFE6DD;--g:#0F8A7E;--g2:#0B6E64;--gl:#E3F4F1;--bg:#F5F7F6;--tx:#1C2624;--mut:#66726F;--bd:#DCE4E1;--red:#C8412F;--redl:#FCEBE7;--amb:#B7791F;--ambl:#FFF4DE;--ok:#2E8B57;--okl:#E5F5EC}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:10px 16px}
@@ -44,20 +45,31 @@ label.f{display:block;font-size:13px;color:var(--mut);margin-bottom:8px}label.f>
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid #EEF2F0;text-align:left}th{color:var(--mut);font-weight:600;font-size:12.5px}td.n,th.n{text-align:right}
 .cal{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.cal span{font-size:11px;text-align:center;padding:4px 0;border-radius:6px;background:#EEF1F0;color:var(--mut)}
 .cal span.p{background:var(--okl);color:var(--ok);font-weight:600}.cal span.h{background:linear-gradient(90deg,var(--okl) 50%,var(--ambl) 50%);color:var(--amb)}.cal span.m{background:var(--redl);color:var(--red);font-weight:600}.cal span.t{outline:2px solid var(--g)}
-.bars{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:6px}.bars div{flex:1;background:linear-gradient(180deg,#2BB3A3,#0F8A7E);border-radius:6px 6px 2px 2px;min-height:2px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:6px}.bars div{flex:1;background:linear-gradient(180deg,var(--g),var(--g2));border-radius:6px 6px 2px 2px;min-height:2px}
 dialog{border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(20,30,28,.45)}
 .dh{padding:14px 16px;border-bottom:1px solid var(--bd);font-weight:700;display:flex;align-items:center}.dh .x{margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mut)}
 .db{padding:14px 16px;max-height:70vh;overflow:auto}.df{padding:12px 16px;border-top:1px solid var(--bd);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#1C2624;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;z-index:99;opacity:0;transition:.2s;pointer-events:none}.toast.on{opacity:1}
-.fab{position:fixed;right:18px;bottom:84px;width:56px;height:56px;border-radius:50%;background:var(--g);color:#fff;border:0;font-size:28px;box-shadow:0 6px 18px rgba(15,138,126,.4);cursor:pointer;z-index:4}
+.fab{position:fixed;right:18px;bottom:84px;width:56px;height:56px;border-radius:50%;background:var(--g);color:#fff;border:0;font-size:28px;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer;z-index:4}
 .note{font-size:12.5px;color:var(--mut);background:#fff;border:1px dashed var(--bd);border-radius:10px;padding:8px 12px;margin-top:14px}
+/* ธีมสี (6 ธ.ค.) html[data-th] · localStorage edm_daily_th (ในเครื่อง) */
+:root[data-th="sky"]{--g:#2F78C4;--g2:#225E9E;--gl:#E4EFFA;--bg:#F4F7FB;--h1:#DDEBF8;--h2:#EEF4FB;--lg:#C3DCF3}
+:root[data-th="lav"]{--g:#7B5CC4;--g2:#5F44A3;--gl:#EEE8FA;--bg:#F7F5FB;--h1:#E9E2F8;--h2:#F4F0FB;--lg:#D9CDF3}
+:root[data-th="pink"]{--g:#D2557A;--g2:#B03E62;--gl:#FBE7EE;--bg:#FCF6F8;--h1:#F9E0E8;--h2:#FCF0F4;--lg:#F5C7D6}
+:root[data-th="orange"]{--g:#E07032;--g2:#BF5520;--gl:#FCEBDF;--bg:#FCF8F5;--h1:#FBE3D3;--h2:#FDF1E8;--lg:#F7CDB2}
+:root[data-th="gold"]{--g:#A8772A;--g2:#86591A;--gl:#F6EEDC;--bg:#FAF8F3;--h1:#F3E8D0;--h2:#F9F4E8;--lg:#E9D6AE}
+:root[data-th="navy"]{--g:#2C3E6B;--g2:#1E2C50;--gl:#E4E8F2;--bg:#F4F5F8;--h1:#DFE4F0;--h2:#EEF0F6;--lg:#C5CDE2}
+.thb{border:1px solid var(--bd);background:#fff;border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sw button{border:2px solid var(--bd);background:#fff;border-radius:14px;padding:10px;cursor:pointer;text-align:left;font-weight:600}
+.sw button.on{border-color:var(--g)}.sw .dots{display:flex;gap:4px;margin-bottom:6px}.sw .dots i{width:22px;height:22px;border-radius:50%;display:block}
 #prt{display:none}
 /* ===== เค้าโครงแบบแพลนเนอร์ (6 ธ.ค.) ===== */
 header.top{padding:10px 18px;gap:12px}
 .logo{width:40px;height:40px;border-radius:12px;background:none;padding:0}.logo svg{width:40px;height:40px;display:block}
 .brand b{font-size:17px}
-header.top .nav{margin-left:auto}
+header.top .thb{margin-left:auto}
 .lay{display:grid;grid-template-columns:240px minmax(0,1fr);background:linear-gradient(90deg,#fff 240px,var(--bg) 240px);min-height:calc(100vh - 61px)}
 nav.tabs{flex-direction:column;gap:2px;margin:0;padding:14px 10px;background:#fff;border-right:1px solid var(--bd);position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto}
 nav.tabs .sec{font-size:12px;color:var(--mut);padding:12px 12px 4px}
@@ -68,7 +80,7 @@ nav.tabs .ic{width:24px;height:24px;flex:none}
 nav.tabs .sh{display:none}
 nav.tabs .cnt{margin-left:auto;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;border-radius:99px;padding:0 7px;line-height:19px}
 main{max-width:1000px;width:100%;padding:22px 26px 100px}
-.hero{background:linear-gradient(135deg,#E1F2EE,#EEF7F4);border-radius:20px;padding:20px 22px;display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));border-radius:20px;padding:20px 22px;display:flex;gap:18px;align-items:center;margin-bottom:14px}
 .hero .t{flex:1;min-width:0}.hero small{color:var(--mut);font-size:13px}.hero h1{margin:2px 0 6px;font-size:30px;line-height:1.2}
 .hero p{margin:0 0 12px;color:#3D4B48}.hero .row .btn{height:42px}
 .ring{position:relative;width:132px;height:132px;flex:none}.ring svg{width:132px;height:132px;transform:rotate(-90deg)}
@@ -119,9 +131,9 @@ main{max-width:1000px;width:100%;padding:22px 26px 100px}
 </head>
 <body>
 <header class="top">
-  <div class="logo"><svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="12" fill="#BFE6DD"/><circle cx="20" cy="21" r="12.5" fill="#F7C95C" stroke="#1C2624" stroke-width="1.6"/><circle cx="20" cy="21" r="9" fill="none" stroke="#E2A93B" stroke-width="1.4"/><circle cx="16.3" cy="20" r="1.4" fill="#1C2624"/><circle cx="23.7" cy="20" r="1.4" fill="#1C2624"/><path d="M17 24q3 2.6 6 0" fill="none" stroke="#1C2624" stroke-width="1.5" stroke-linecap="round"/><circle cx="13.6" cy="23" r="1.6" fill="#F3A0A0" opacity=".8"/><circle cx="26.4" cy="23" r="1.6" fill="#F3A0A0" opacity=".8"/><path d="M20 6.5v3" stroke="#1C2624" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+  <div class="logo"><svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="12" style="fill:var(--lg)"/><circle cx="20" cy="21" r="12.5" fill="#F7C95C" stroke="#1C2624" stroke-width="1.6"/><circle cx="20" cy="21" r="9" fill="none" stroke="#E2A93B" stroke-width="1.4"/><circle cx="16.3" cy="20" r="1.4" fill="#1C2624"/><circle cx="23.7" cy="20" r="1.4" fill="#1C2624"/><path d="M17 24q3 2.6 6 0" fill="none" stroke="#1C2624" stroke-width="1.5" stroke-linecap="round"/><circle cx="13.6" cy="23" r="1.6" fill="#F3A0A0" opacity=".8"/><circle cx="26.4" cy="23" r="1.6" fill="#F3A0A0" opacity=".8"/><path d="M20 6.5v3" stroke="#1C2624" stroke-width="1.6" stroke-linecap="round"/></svg></div>
   <div class="brand"><b id="shopName">ติดตามยอดเก็บรายวัน</b><span>เก็บเงินรายวัน · ยอดค้าง · ทวง LINE</span></div>
-  <div class="nav"></div>
+  <button class="thb" id="thBtn" title="เลือกธีมสี">🎨</button><div class="nav"></div>
 </header>
 <div class="lay">
   <nav class="tabs" id="tabs"></nav>
@@ -230,7 +242,7 @@ function vToday(){
     '<h1>'+(isT?(hr<12?"สวัสดีตอนเช้า ☀️":hr<17?"สวัสดีตอนบ่าย 🌤️":"สวัสดีตอนเย็น 🌙"):"เก็บเงินวันที่ "+thd(at))+'</h1>'+
     '<p>'+(off?"วันนี้เป็นวันหยุดเก็บเงิน · ยังรับเงินคนที่ค้างได้":cnt?"ต้องเก็บ <b>"+cnt+"</b> คน · จ่ายแล้ว <b>"+done+"</b> คน · ขาดอีก <b>"+fm(Math.max(0,need-got))+"</b> บาท":"ไม่มีรายการต้องเก็บวันนี้")+'</p>'+
     '<div class="row"><button class="btn p" data-new>＋ สัญญาใหม่</button>'+(nl?'<button class="btn" data-go="late">💬 ทวงค้าง '+nl+' คน</button>':'')+'</div></div>'+
-    '<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#0F8A7E" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(C*pct/100).toFixed(1)+' '+C.toFixed(1)+'"'+(pct?'':' stroke-opacity="0"')+'/></svg><div class="in"><div>'+(cnt?'<b>'+pct+'%</b><br><span>เก็บแล้ววันนี้</span>':'<b>'+fm(got)+'</b><br><span>'+(off?'วันหยุด · รับแล้ว':'รับแล้ววันนี้')+'</span>')+'</div></div></div></div>';
+    '<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" style="stroke:var(--g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(C*pct/100).toFixed(1)+' '+C.toFixed(1)+'"'+(pct?'':' stroke-opacity="0"')+'/></svg><div class="in"><div>'+(cnt?'<b>'+pct+'%</b><br><span>เก็บแล้ววันนี้</span>':'<b>'+fm(got)+'</b><br><span>'+(off?'วันหยุด · รับแล้ว':'รับแล้ววันนี้')+'</span>')+'</div></div></div></div>';
   var ws=parse(at);ws.setDate(ws.getDate()-((ws.getDay()+6)%7));h+='<div class="week">';
   for(var i=0;i<7;i++){var ds=iso(ws),sm=D.pay.filter(function(p){return p.d===ds}).reduce(function(a,p){return a+(+p.a)},0),of=isOff(ds);
     h+='<button data-wk="'+ds+'" class="'+(ds===at?"on":of?"off":"")+'"><small>'+WD[ws.getDay()]+'</small><b>'+ws.getDate()+'</b><i>'+(sm?fm(sm):of?"หยุด":ds===today()?"วันนี้":"")+'</i></button>';ws.setDate(ws.getDate()+1)}
@@ -343,6 +355,10 @@ function vCal(){
   h+='<div class="card"><div class="mcal">'+cells+'</div><div class="lgd"><span><i class="full"></i>เก็บครบ</span><span><i class="part"></i>เก็บบางส่วน</span><span><i class="none"></i>ยังไม่ได้เก็บ</span><span><i class="fut"></i>ต้องเก็บ (ยังไม่ถึง)</span><span><i class="off"></i>วันหยุด</span></div><div class="mut" style="font-size:12.5px;margin-top:6px">ตัวเลขหนา = เก็บได้ · ตัวเล็ก = ยอดที่ต้องเก็บ · แตะวันที่เพื่อดูรายชื่อ/รับเงินวันนั้น</div></div>';
   return h;
 }
+var THEMES=[["mint", "มินต์", "#0F8A7E", "#E3F4F1", "#BFE6DD"], ["sky", "ฟ้า", "#2F78C4", "#E4EFFA", "#C3DCF3"], ["lav", "ม่วงลาเวนเดอร์", "#7B5CC4", "#EEE8FA", "#D9CDF3"], ["pink", "ชมพู", "#D2557A", "#FBE7EE", "#F5C7D6"], ["orange", "ส้มพีช", "#E07032", "#FCEBDF", "#F7CDB2"], ["gold", "น้ำตาลทอง", "#A8772A", "#F6EEDC", "#E9D6AE"], ["navy", "กรมท่า", "#2C3E6B", "#E4E8F2", "#C5CDE2"]];
+function setTh(k){if(k&&k!=="mint")document.documentElement.dataset.th=k;else delete document.documentElement.dataset.th;try{localStorage.setItem("edm_daily_th",k||"mint")}catch(e){}}
+function curTh(){try{return localStorage.getItem("edm_daily_th")||"mint"}catch(e){return"mint"}}
+function thDlg(){var c=curTh();dlg('<div class="dh">🎨 เลือกธีมสี<button class="x" data-cl>×</button></div><div class="db"><div class="sw">'+THEMES.map(function(t){return'<button data-th="'+t[0]+'"'+(t[0]===c?' class="on"':'')+'><span class="dots"><i style="background:'+t[2]+'"></i><i style="background:'+t[4]+'"></i><i style="background:'+t[3]+'"></i></span>'+t[1]+'</button>'}).join("")+'</div><div class="mut" style="font-size:12.5px;margin-top:10px">ธีมจำไว้ในเครื่องนี้ · ข้อมูลไม่เปลี่ยน</div></div>')}
 function vLate(){
   var at=prevDay(today()),rows=active().map(function(L){return{L:L,s:stat(L,at),c:cust(L.cid)}}).filter(function(x){return x.s.due>0}).sort(function(a,b){return b.s.due-a.s.due});
   var tot=rows.reduce(function(a,x){return a+x.s.due},0);
@@ -430,6 +446,8 @@ function render(){
 }
 document.addEventListener("click",function(e){
   var t;
+  if(e.target.closest("#thBtn")){thDlg();return}
+  if((t=e.target.closest("[data-th]"))){setTh(t.dataset.th);thDlg();return}
   if((t=e.target.closest("[data-cd]"))){UI.d=t.dataset.cd;UI.v="today";UI.q="";render();window.scrollTo(0,0);return}
   if((t=e.target.closest("[data-cm]"))){var k=+t.dataset.cm,b=k?parse(UI.m+"-01"):new Date();if(k)b.setMonth(b.getMonth()+k);UI.m=iso(b).slice(0,7);render();return}
   if((t=e.target.closest("[data-wk]"))){UI.d=t.dataset.wk;render();return}
