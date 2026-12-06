@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือใช้งาน ติดตามยอดเก็บรายวัน | Excel Data Master</title>
+<meta name="description" content="คู่มือใช้งานระบบติดตามยอดเก็บเงินรายวัน ทีละขั้นพร้อมรูป เปิดสัญญา เก็บเงินรายวัน ดอกเบี้ย ค่าปรับ ทวง LINE ปฏิทิน สรุปยอด">
+<link rel="canonical" href="https://exceldatamaster.com/daily/guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="คู่มือใช้งาน · ติดตามยอดเก็บรายวัน">
+<meta property="og:description" content="ทีละขั้นพร้อมรูป เริ่มใช้ได้ใน 5 นาที">
+<meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-daily.jpg">
+<meta property="og:url" content="https://exceldatamaster.com/daily/guide/">
+<link rel="icon" type="image/png" href="../favicon.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#1C2624;--sub:#55695f;--line:#d3ebe6;--bg:#f3faf8;--c:#0F8A7E;--c2:#E3F4F1;--green:#0B6E64;--f:"IBM Plex Sans Thai",sans-serif;--h:"Anuphan","IBM Plex Sans Thai",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--h);font-weight:700}
+.brand img{width:36px;height:36px;border-radius:50%}
+.homeb{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.hero{text-align:center;padding:32px 0 10px}
+.tag{display:inline-block;background:var(--c);color:#fff;font-weight:700;font-size:14px;padding:5px 14px;border-radius:999px}
+h1{font-family:var(--h);font-size:clamp(26px,5vw,40px);line-height:1.25;margin:12px 0 8px}
+.lead{color:var(--sub);font-size:clamp(15px,2.2vw,18px)}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 20px}
+.btn.main{background:var(--c);color:#fff}.btn.line{background:#06C755;color:#fff}.btn.ghost{background:#fff;border:1.5px solid var(--line)}
+.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:22px 0 6px}
+.toc b{font-family:var(--h)}
+.toc ol{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:8px 0 0 20px}
+.toc a{text-decoration:none;color:var(--c);font-weight:600}
+section.step{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;scroll-margin-top:72px}
+section.step.r{grid-template-columns:280px 1fr}section.step.r .shot{order:-1}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;margin-right:8px;font-family:var(--h)}
+h2{font-family:var(--h);font-size:clamp(20px,3vw,26px);display:flex;align-items:center;margin-bottom:8px}
+h3{font-size:16px;margin:12px 0 4px}
+ol.do,ul.do{margin:6px 0 0 22px;display:grid;gap:6px}
+.do b{color:var(--c)}
+.tip{background:var(--c2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14.5px}
+.warn{background:#fdecec;color:#9b2c2c;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14.5px}
+.shot{display:grid;gap:10px}
+.shot img{width:100%;height:auto;border-radius:22px;border:7px solid #1f2a25;background:#fff;box-shadow:0 14px 30px -14px rgba(20,60,45,.4)}
+.shot.two{grid-template-columns:1fr 1fr}
+section.step.w{grid-template-columns:1fr 440px}
+.shot.two img{border-width:5px;border-radius:16px}
+.shot small{display:block;text-align:center;color:var(--sub);font-size:13px}
+.k{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font-weight:700;font-size:14px;white-space:nowrap}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--sub)}
+.end{text-align:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin:22px 0}
+footer{text-align:center;color:var(--sub);font-size:14px;padding:20px 0 40px}
+@media(max-width:720px){
+ section.step,section.step.r,section.step.w{grid-template-columns:1fr}
+ section.step.r .shot{order:0}
+ .shot{max-width:300px;margin:0 auto;width:100%}
+ .shot.two{max-width:none}
+ .toc ol{grid-template-columns:1fr}
+ .homeb{font-size:13px;padding:8px 12px}
+}
+@media print{header,.cta,.end .btn{display:none}section.step{break-inside:avoid}}
+.shot.wide img{border:1px solid var(--line);border-radius:12px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.flow span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}.flow i{font-style:normal;color:var(--c);font-weight:900}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.jpg" alt="">Excel Data Master</a><a class="homeb" href="/daily/">🪙 เปิดระบบ</a></div></header>
+<main class="wrap">
+<div class="hero">
+<span class="tag">คู่มือใช้งาน</span>
+<h1>ติดตามยอดเก็บรายวัน</h1>
+<p class="lead">เปิดสัญญา · เก็บเงินรายวัน · ดอกเบี้ย · ค่าปรับ · ทวง LINE · สรุปยอด<br>ทีละขั้นพร้อมรูป ใช้ได้ทั้งมือถือและคอม</p>
+<div class="cta"><a class="btn main" href="/daily/">🪙 เข้าระบบ</a><a class="btn line" href="https://line.me/R/ti/p/@856tvnxs" target="_blank" rel="noopener">💬 ถามร้านทาง LINE</a></div>
+</div>
+<div class="flow"><span>เปิดสัญญา</span><i>→</i><span>เก็บเงินทุกวัน</span><i>→</i><span>ทวงคนค้าง</span><i>→</i><span>ปิดสัญญา 🎉</span></div>
+<nav class="toc"><b>สารบัญ</b><ol><li><a href="#s1">สมัคร / เข้าสู่ระบบ</a></li><li><a href="#s2">ตั้งค่าร้าน + วันหยุด</a></li><li><a href="#s3">เปิดสัญญาใหม่</a></li><li><a href="#s4">ดอกเบี้ย + ค่าปรับ</a></li><li><a href="#s5">เก็บเงินทุกวัน</a></li><li><a href="#s6">รับเงินยอดอื่น / ล่วงหน้า</a></li><li><a href="#s7">ดูสัญญา + ใบรับเงิน</a></li><li><a href="#s8">รับ / ยกเว้นค่าปรับ</a></li><li><a href="#s9">ค้างจ่าย + ทวง LINE</a></li><li><a href="#s10">ปฏิทินเก็บเงิน</a></li><li><a href="#s11">ลูกค้า & สัญญา</a></li><li><a href="#s12">สรุปยอด + Excel</a></li><li><a href="#s13">สำรองข้อมูล + ธีมสี</a></li></ol></nav>
+<section class="step" id="s1" style="grid-template-columns:1fr">
+<div>
+<h2><span class="num">1</span>สมัคร / เข้าสู่ระบบ</h2>
+<ol class="do">
+<li>เปิด <b>exceldatamaster.com/daily</b></li>
+<li>ครั้งแรก เลือกแท็บ <span class="k">สมัครใหม่</span> ใส่ชื่อร้าน อีเมล ตั้งรหัสผ่าน แล้วกดสมัครทดลองใช้ฟรี 7 วัน</li>
+<li>ครั้งต่อไป เลือกแท็บ <span class="k">เข้าสู่ระบบ</span> ใส่อีเมล + รหัสผ่านเดิม</li>
+</ol>
+<div class="tip">📱 <b>ไว้ที่หน้าจอโฮมเหมือนแอป</b> (ไอคอนเหรียญยิ้ม)<br>iPhone (Safari): กดปุ่มแชร์ ⬆️ › <b>เพิ่มไปยังหน้าจอโฮม</b><br>Android (Chrome): กด ⋮ › <b>เพิ่มลงในหน้าจอหลัก</b></div>
+<div class="tip">👀 อยากลองก่อน: ไปที่ <span class="k">ตั้งค่า</span> › <span class="k">โหลดข้อมูลตัวอย่าง</span> ลองกดได้ทุกปุ่ม พอพร้อมใช้จริงกด <span class="k">ลบข้อมูลตัวอย่าง เริ่มใช้จริง</span></div>
+</div>
+</section>
+<section class="step w" id="s2">
+<div>
+<h2><span class="num">2</span>ตั้งค่าร้าน + วันหยุดเก็บเงิน</h2>
+<ol class="do">
+<li>เมนู <span class="k">ตั้งค่า</span> ใส่ <b>ชื่อร้าน</b> และ <b>เบอร์โทร</b> (ขึ้นบนใบรับเงินและข้อความทวง)</li>
+<li>ติ๊ก <b>วันหยุดประจำสัปดาห์</b> เช่น วันอาทิตย์ วันที่ติ๊กจะไม่นับเป็นวันเก็บเงิน</li>
+<li>วันหยุดพิเศษ (เช่น สงกรานต์) ใส่ทีละบรรทัด รูปแบบ <b>2027-04-13</b></li>
+<li>กด <span class="k">บันทึกการตั้งค่า</span></li>
+</ol>
+<div class="tip">📅 ระบบข้ามวันหยุดให้เอง วันครบสัญญาเลื่อนออกไปตามจำนวนวันหยุด</div>
+</div>
+<div class="shot"><img src="13-set.webp?v=1" alt="ตั้งค่าร้าน" loading="lazy"><small>ตั้งค่าร้าน</small></div>
+</section>
+<section class="step" id="s3">
+<div>
+<h2><span class="num">3</span>เปิดสัญญาใหม่</h2>
+<ol class="do">
+<li>กดปุ่ม <span class="k">＋ สัญญาใหม่</span> หรือปุ่ม ＋ สีเขียวมุมขวาล่าง</li>
+<li>พิมพ์ <b>ชื่อลูกค้า</b> (ลูกค้าเดิมเลือกจากรายการได้ เบอร์/ที่อยู่เติมให้เอง) + เบอร์โทร LINE ID จุดเก็บเงิน</li>
+<li>ใส่ <b>ยอดตั้งต้น</b> (ราคาสินค้า/เงินต้น) · <b>เก็บวันละ</b> · <b>จำนวนวัน</b></li>
+<li><b>ยอดที่ต้องเก็บทั้งหมด</b> เว้นว่าง = เก็บวันละ × จำนวนวัน หรือใส่เองก็ได้</li>
+<li>เลือก <b>วันเริ่มเก็บ</b> แล้วกด <span class="k">บันทึก</span></li>
+</ol>
+<div class="tip">ใต้ช่องจะบอก <b>รวมต้องเก็บ</b> และ <b>วันสุดท้าย</b> ให้ดูก่อนบันทึก</div>
+</div>
+<div class="shot"><img src="03-new.webp?v=1" alt="หน้าต่างสัญญาใหม่" loading="lazy"><small>หน้าต่างสัญญาใหม่</small></div>
+</section>
+<section class="step r" id="s4">
+<div>
+<h2><span class="num">4</span>ดอกเบี้ย + ค่าปรับจ่ายช้า (ไม่บังคับ)</h2>
+<h3>💰 ดอกเบี้ย</h3>
+<ul class="do">
+<li>แตะ <b>💰 ดอกเบี้ย</b> เลือกวิธีคิด: <b>% ทั้งสัญญา</b> · <b>% ต่อเดือน</b> · <b>% ต่อปี</b> · หรือ <b>ใส่เป็นจำนวนเงิน</b></li>
+<li>ติ๊ก "คำนวณอัตโนมัติ" ระบบจะคิด <b>ยอดต้องเก็บ = ยอดตั้งต้น + ดอกเบี้ย</b> และหารเป็น <b>เก็บวันละ</b> ให้ (ปัดขึ้นเป็นบาท)</li>
+<li>บอกอัตรา <b>เทียบเท่า % ต่อปี</b> ทุกครั้ง</li>
+</ul>
+<h3>⏰ ค่าปรับจ่ายช้า</h3>
+<ul class="do">
+<li><b>บาท ต่อวันที่ค้าง</b> เช่น ค้างวันละ 10 บาท</li>
+<li><b>บาท ต่องวดที่ขาด</b> เช่น ขาด 1 งวด ปรับ 20 บาท</li>
+<li><b>% ของยอดค้าง ต่อวัน</b> เช่น 1% ของยอดที่ค้างอยู่</li>
+<li><b>ผ่อนผัน</b> = ค้างไม่เกินกี่วันยังไม่ปรับ · <b>ค่าปรับสูงสุด</b> = เพดาน (0 = ไม่จำกัด)</li>
+</ul>
+<div class="tip">ค่าปรับนับเฉพาะวันเก็บเงิน (วันหยุดไม่ปรับ) และหยุดนับเองเมื่อลูกค้าจ่ายทันยอด · ตั้ง <b>ค่าปรับเริ่มต้น</b> ไว้ในหน้าตั้งค่าได้ สัญญาใหม่จะใช้ค่านั้นเอง</div>
+<div class="warn">⚖️ ดอกเบี้ยเงินกู้ระหว่างบุคคลตามกฎหมายแพ่งไม่เกิน 15% ต่อปี และค่าปรับที่สูงเกินส่วนศาลลดได้ ระบบจะเตือนเมื่อเกิน 15% · ควรตกลงเงื่อนไขเป็นลายลักษณ์อักษรกับลูกค้า</div>
+</div>
+<div class="shot"><img src="04-pen.webp?v=1" alt="ดอกเบี้ย + ค่าปรับ" loading="lazy"><small>ดอกเบี้ย + ค่าปรับ</small></div>
+</section>
+<section class="step" id="s5">
+<div>
+<h2><span class="num">5</span>เก็บเงินทุกวัน (หน้าวันนี้)</h2>
+<ol class="do">
+<li>เปิดระบบ หน้าแรกคือ <span class="k">วันนี้</span> บอกต้องเก็บกี่คน จ่ายแล้วกี่คน วงแหวน % ที่เก็บได้</li>
+<li>เลื่อนลงดู <b>รายชื่อที่ต้องเก็บ</b> คนค้างหลายวันขึ้นก่อน</li>
+<li>ลูกค้าจ่ายครบ กดปุ่มเขียว <span class="k">✓ 100</span> ครั้งเดียวจบ ระบบออกเลขใบรับเงินให้</li>
+<li>จ่ายไม่เท่ายอด กด <span class="k">ยอดอื่น</span> (ข้อ 6)</li>
+<li>กดผิด กด <span class="k">↩︎</span> ยกเลิกรายการวันนี้</li>
+</ol>
+<div class="tip">ป้ายสี: 🟢 จ่ายแล้ว · ⚪ ยังไม่จ่าย · 🔴 ค้าง X วัน · 🟠 ค่าปรับ · แถบ 7 วันด้านบนแตะเพื่อดูวันอื่น</div>
+</div>
+<div class="shot two"><div><img src="01-today.webp?v=1" alt="หน้าวันนี้" loading="lazy"><small>หน้าวันนี้</small></div><div><img src="02-list.webp?v=1" alt="รายชื่อที่ต้องเก็บ" loading="lazy"><small>รายชื่อที่ต้องเก็บ</small></div></div>
+</section>
+<section class="step w" id="s6">
+<div>
+<h2><span class="num">6</span>รับเงินยอดอื่น / จ่ายล่วงหน้า</h2>
+<ol class="do">
+<li>กด <span class="k">ยอดอื่น</span> ที่ชื่อลูกค้า</li>
+<li>เลือกวันที่ ใส่จำนวนเงิน หรือแตะปุ่มลัด (ต่อวัน / ยอดค้าง / ยอดคงเหลือ)</li>
+<li>ใส่หมายเหตุได้ เช่น "จ่ายล่วงหน้า 2 วัน" แล้วกด <span class="k">บันทึกรับเงิน</span></li>
+</ol>
+<div class="tip">จ่ายเกินยอดวันนี้ = นับเป็นล่วงหน้าให้อัตโนมัติ · จ่ายครบทั้งสัญญา ระบบปิดสัญญาให้เอง 🎉</div>
+</div>
+<div class="shot"><img src="05-pay.webp?v=1" alt="รับเงินยอดอื่น" loading="lazy"><small>รับเงินยอดอื่น</small></div>
+</section>
+<section class="step" id="s7">
+<div>
+<h2><span class="num">7</span>ดูสัญญา + พิมพ์ใบรับเงิน</h2>
+<ol class="do">
+<li>แตะ <b>ชื่อลูกค้า</b> ที่ไหนก็ได้ เปิดหน้าสัญญา</li>
+<li>ดู <b>เก็บแล้ว / ค้าง / คงเหลือ / ค่าปรับค้าง</b></li>
+<li><b>ตารางเก็บเงิน</b> รายวัน: เขียว = ครบ · ส้ม = บางส่วน · แดง = ค้าง</li>
+<li>ประวัติรับเงิน กด 🧾 พิมพ์ใบรับเงิน (เครื่องพิมพ์ใบเสร็จ 80 มม.) · 🗑 ลบรายการที่บันทึกผิด</li>
+<li><span class="k">✏️ แก้ไข</span> แก้สัญญา · <span class="k">ยกเลิกสัญญา</span> อยู่ในหน้าแก้ไข (ประวัติรับเงินยังอยู่)</li>
+</ol>
+</div>
+<div class="shot"><img src="06-view.webp?v=1" alt="หน้าสัญญา" loading="lazy"><small>หน้าสัญญา</small></div>
+</section>
+<section class="step r" id="s8">
+<div>
+<h2><span class="num">8</span>รับ / ยกเว้นค่าปรับ</h2>
+<ol class="do">
+<li>ในหน้าสัญญา กด <span class="k">⏰ ค่าปรับ</span> หรือแตะกล่อง "ค่าปรับค้าง"</li>
+<li>ดูค่าปรับสะสม · รับแล้ว · ยกเว้นแล้ว · คงค้าง</li>
+<li>ลูกค้าจ่าย ใส่จำนวนแล้วกด <span class="k">รับค่าปรับ</span> (ออกใบรับเงินแยกจากค่างวด)</li>
+<li>อยากลดให้ ใส่จำนวนแล้วกด <span class="k">ยกเว้น / ลดให้</span> · กดผิดกด <span class="k">คืนยกเว้น</span></li>
+</ol>
+<div class="tip">เงินค่าปรับไม่ไปปนกับค่างวด ยอดคงเหลือของสัญญาจึงไม่เพี้ยน</div>
+</div>
+<div class="shot"><img src="07-pendlg.webp?v=1" alt="ค่าปรับ" loading="lazy"><small>ค่าปรับ</small></div>
+</section>
+<section class="step" id="s9">
+<div>
+<h2><span class="num">9</span>ค้างจ่าย + ทวงทาง LINE</h2>
+<ol class="do">
+<li>เมนู <span class="k">ค้างจ่าย</span> รวมทุกคนที่ค้าง (นับถึงเมื่อวาน) เรียงยอดมากก่อน</li>
+<li>ป้ายสี: เขียว ค้างไม่ถึง 3 วัน · ส้ม 3–6 วัน · แดง 7 วันขึ้นไป</li>
+<li>กด 💬 เลือกข้อความ <b>สุภาพ</b> หรือ <b>จริงจัง</b> (แก้ข้อความได้)</li>
+<li>กด <span class="k">เปิด LINE</span> เลือกแชตลูกค้าแล้วส่ง หรือ <span class="k">📋 คัดลอก</span> ไปวาง</li>
+</ol>
+<div class="tip">ข้อความมียอดค้าง จำนวนวัน และค่าปรับ (ถ้ามี) ให้อัตโนมัติ</div>
+</div>
+<div class="shot two"><div><img src="08-late.webp?v=1" alt="ค้างจ่าย" loading="lazy"><small>ค้างจ่าย</small></div><div><img src="09-line.webp?v=1" alt="ข้อความทวง" loading="lazy"><small>ข้อความทวง</small></div></div>
+</section>
+<section class="step w" id="s10">
+<div>
+<h2><span class="num">10</span>ปฏิทินเก็บเงิน</h2>
+<ul class="do">
+<li>ดูทั้งเดือนว่าแต่ละวัน <b>ต้องเก็บเท่าไร</b> และ <b>เก็บได้เท่าไร</b></li>
+<li>สี: เขียว เก็บครบ · ส้ม บางส่วน · แดง ไม่ได้เก็บ · เทา วันหยุด</li>
+<li>แตะวันไหน = เปิดหน้าเก็บเงินของวันนั้น (บันทึกย้อนหลังได้)</li>
+<li>กด ‹ › เลื่อนเดือน</li>
+</ul>
+</div>
+<div class="shot"><img src="10-cal.webp?v=1" alt="ปฏิทินเก็บเงิน" loading="lazy"><small>ปฏิทินเก็บเงิน</small></div>
+</section>
+<section class="step" id="s11">
+<div>
+<h2><span class="num">11</span>ลูกค้า & สัญญาทั้งหมด</h2>
+<ul class="do">
+<li>เมนู <span class="k">ลูกค้า</span> รายการสัญญาทุกฉบับ พร้อมแถบความคืบหน้า</li>
+<li>ค้นหาด้วยชื่อ / เบอร์ / เลขสัญญา</li>
+<li>ป้าย: ปกติ · ค้าง X วัน · ปิดแล้ว · ยกเลิก</li>
+<li>ลูกค้าคนเดิมเปิดสัญญาใหม่ได้เรื่อย ๆ ข้อมูลลูกค้าไม่ต้องพิมพ์ซ้ำ</li>
+</ul>
+</div>
+<div class="shot"><img src="11-cust.webp?v=1" alt="ลูกค้า & สัญญา" loading="lazy"><small>ลูกค้า & สัญญา</small></div>
+</section>
+<section class="step r" id="s12">
+<div>
+<h2><span class="num">12</span>สรุปยอด + ส่งออก Excel</h2>
+<ul class="do">
+<li>เมนู <span class="k">สรุป</span> เลือกเดือน ดูยอดเก็บได้ สัญญาใหม่ ยอดคงเหลือต้องเก็บ</li>
+<li>กราฟเก็บได้รายวันทั้งเดือน</li>
+<li>ภาพรวม: ยอดตั้งต้น · ยอดต้องเก็บ · ส่วนต่าง · ดอกเบี้ย · ค่าปรับรับแล้ว/คงค้าง/ยกเว้น</li>
+<li>กด <span class="k">⬇️ CSV เดือนนี้</span> เปิดใน Excel ได้ (มีคอลัมน์ ค่างวด / ค่าปรับ)</li>
+</ul>
+</div>
+<div class="shot"><img src="12-rep.webp?v=1" alt="สรุปยอด" loading="lazy"><small>สรุปยอด</small></div>
+</section>
+<section class="step" id="s13">
+<div>
+<h2><span class="num">13</span>สำรองข้อมูล + เปลี่ยนสีธีม</h2>
+<ul class="do">
+<li>ข้อมูลสำรองขึ้นคลาวด์ให้อัตโนมัติเมื่อเข้าสู่ระบบ เปลี่ยนเครื่องใหม่แค่เข้าด้วยอีเมลเดิม</li>
+<li>อยากเก็บไฟล์ไว้เอง: <span class="k">ตั้งค่า</span> › <span class="k">💾 สำรองเป็นไฟล์</span> · กู้คืนด้วย <span class="k">📂 นำเข้าไฟล์</span></li>
+<li>กด 🎨 มุมขวาบน เลือกสีธีม 7 แบบ (จำไว้ในเครื่องนั้น)</li>
+</ul>
+</div>
+<div class="shot two"><div><img src="14-set2.webp?v=1" alt="สำรอง / ค่าปรับเริ่มต้น" loading="lazy"><small>สำรอง / ค่าปรับเริ่มต้น</small></div><div><img src="15-theme.webp?v=1" alt="เลือกธีมสี" loading="lazy"><small>เลือกธีมสี</small></div></div>
+</section>
+
+<h2 id="faq" style="margin-top:26px;scroll-margin-top:72px">❓ คำถามที่พบบ่อย</h2>
+<details><summary>ใช้หลายเครื่องได้ไหม (มือถือ + คอม)</summary><p>ได้ค่ะ เข้าสู่ระบบด้วยอีเมลเดียวกัน ข้อมูลซิงก์ให้ ถ้าสองเครื่องแก้ไม่ตรงกัน ระบบจะถามว่าจะใช้ชุดไหน</p></details><details><summary>ลูกค้าจ่ายล่วงหน้าหลายวัน</summary><p>กด "ยอดอื่น" ใส่ยอดรวมที่ได้รับ ระบบนับเป็นจ่ายล่วงหน้าให้ วันถัดไปจะไม่ขึ้นว่าค้าง</p></details><details><summary>บันทึกเงินผิดวัน / ผิดยอด</summary><p>เปิดหน้าสัญญา › ประวัติรับเงิน กด 🗑 ลบรายการนั้น แล้วบันทึกใหม่</p></details><details><summary>สัญญาเก่าที่ทำไว้แล้ว จะมีดอกเบี้ย/ค่าปรับไหม</summary><p>ไม่มีจนกว่าจะเข้าไปตั้งเองค่ะ กด ✏️ แก้ไข ในสัญญานั้นแล้วตั้งค่าปรับ</p></details><details><summary>เปลี่ยนวันหยุดแล้วเกิดอะไรขึ้น</summary><p>ตารางเก็บของทุกสัญญาคำนวณใหม่ วันครบสัญญาเลื่อนตามวันหยุด ยอดเงินที่รับแล้วไม่เปลี่ยน</p></details><details><summary>ครบ 7 วันแล้วต้องทำยังไง</summary><p>ถ้าถูกใจ กดสั่งซื้อในระบบหรือทัก LINE ร้าน · 149 บาท/เดือน หรือ 1,490 บาท/ปี ข้อมูลที่ใส่ไว้ใช้ต่อได้ทันที</p></details>
+<div class="end">
+<h2 style="justify-content:center">ติดตรงไหน ทักร้านได้เลยค่ะ 💚</h2>
+<p class="lead">ตอบทุกวัน 8:00–22:00</p>
+<div class="cta"><a class="btn line" href="https://line.me/R/ti/p/@856tvnxs" target="_blank" rel="noopener">💬 LINE @856tvnxs</a><a class="btn main" href="/daily/">🪙 เข้าระบบ</a></div>
+</div>
+</main>
+<footer>© Excel Data Master · <a href="/">exceldatamaster.com</a></footer>
+<script src="/assets/track.js?v=6" defer></script>
+</body>
+</html>
