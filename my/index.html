@@ -32,7 +32,7 @@ h1,h2,h3{font-family:var(--fh);line-height:1.3;margin:0}
 .sec{font:600 15px var(--fh);color:var(--mut);margin:26px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.card .art{display:block;margin:-16px -16px 0;height:112px;border-radius:14px 14px 0 0;overflow:hidden}.card .art svg{display:block;width:100%;height:100%}
+.card .art{display:block;margin:-16px -16px 0;height:112px;border-radius:14px 14px 0 0;overflow:hidden}.card .art svg{display:block;width:100%;height:100%}.card .art{height:150px;background:#F3F5F4;border-bottom:1px solid var(--bd)}.card .art img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
 .card .top{display:flex;gap:12px;align-items:flex-start}
 .card .ic{width:44px;height:44px;flex:none;display:grid;place-items:center}.card .ic svg{width:44px;height:44px}
 .card h3{font-size:16.5px}
@@ -90,13 +90,19 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}f
     return mx||Number(me.exp)||0;
   }
   function icon(k){try{return window.EDM_ICON_FOR?EDM_ICON_FOR(ICO[k]||k):""}catch(e){return ""}}
+  // ภาพหน้าจอจริงของแต่ละระบบ (ชุดเดียวกับหน้าร้าน) ให้ลูกค้าเห็นแล้วจำได้ทันทีว่าระบบไหน · ไม่มีภาพ = ภาพวาด MY_ART
+  var UI={shop:"app",book:"booking",dorm:"bk-dorm",hotel:"bk-hotel",resort:"bk-resort",meet:"bk-meet",salon:"bk-salon",tech:"bk-tech"};
+  var HAS="account app att bill biz booking bk-dorm bk-hotel bk-meet bk-resort bk-salon bk-tech cafe due edmacc finance form goals hr lifeplan loan orders payroll pet petbook plan pos sales spend stock time todo".split(" ");
+  function artOf(k){var u=UI[k]||k,h=SYS[k][1];
+    if(HAS.indexOf(u)>=0)return '<a class="art" href="'+h+'" tabindex="-1"><img src="/assets/shop/ui-'+u+'.webp?v=3" alt="" loading="lazy"></a>';
+    return window.MY_ART?'<a class="art" href="'+h+'" tabindex="-1">'+MY_ART(k)+'</a>':'';}
   function card(me,k){
     var e=expOf(me,k),left=e?Math.ceil((e-Date.now())/864e5):0,ex=!e||left<=0,tr=me.status==="ทดลองใช้"&&!me.paid;
     var tag=ex?'<span class="tag ex">หมดอายุ</span>':tr?'<span class="tag tr">ทดลองใช้</span>':'<span class="tag">สมาชิก</span>';
     var st=ex?(e?"หมดอายุเมื่อ "+thD(e):"ยังไม่เปิดสิทธิ์"):"ใช้ได้ถึง "+thD(e)+" · เหลือ "+left+" วัน";
     var buy="";try{buy=EDM_MEMBER.buyUrl(k)}catch(x){}
     var renew=(ex||tr||left<=7)&&buy?'<a class="btn bs" href="'+esc(buy)+'" target="_blank" rel="noopener">'+(tr?"ซื้อเลย":"ต่ออายุ")+'</a>':"";
-    return '<div class="card">'+(window.MY_ART?'<a class="art" href="'+SYS[k][1]+'" tabindex="-1">'+MY_ART(k)+'</a>':'')+'<div class="top"><span class="ic">'+icon(k)+'</span><div><h3>'+esc(SYS[k][0])+'</h3><div class="st '+(ex?"bad":left<=3?"warn":"")+'">'+tag+esc(st)+'</div></div></div>'+
+    return '<div class="card">'+artOf(k)+'<div class="top"><span class="ic">'+icon(k)+'</span><div><h3>'+esc(SYS[k][0])+'</h3><div class="st '+(ex?"bad":left<=3?"warn":"")+'">'+tag+esc(st)+'</div></div></div>'+
       '<div class="acts"><a class="btn bp" href="'+SYS[k][1]+'">เปิดใช้งาน →</a>'+renew+'</div></div>';
   }
   var last="";
