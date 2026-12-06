@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="ระบบติดตามยอดเก็บเงินรายวัน ผ่อนสินค้า ค่าเช่ารายวัน เช็กใครจ่ายแล้ว ยอดค้าง ทวง LINE ใบรับเงิน ใช้บนมือถือ">
+<meta property="og:title" content="ติดตามยอดเก็บรายวัน · Excel Data Master">
+<meta property="og:description" content="เก็บเงินรายวัน ติ๊กใครจ่ายแล้ว ยอดค้าง ทวง LINE ใบรับเงิน ใช้บนมือถือ">
+<meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-daily.jpg">
 <title>ติดตามยอดเก็บรายวัน · Excel Data Master</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,6 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:10px 16px}
 .logo{width:34px;height:34px;border-radius:9px;background:var(--g);display:grid;place-items:center;color:#fff;font-weight:700}
 .brand b{display:block;font-size:15.5px}.brand span{font-size:12px;color:var(--mut)}
+header.top .nav{display:flex;align-items:center;gap:6px}
 nav.tabs{display:flex;gap:4px;margin-left:auto}
 nav.tabs button{border:0;background:none;padding:8px 12px;border-radius:9px;cursor:pointer;color:var(--mut);font-weight:600}
 nav.tabs button.on{background:var(--gl);color:var(--g2)}
@@ -63,6 +67,7 @@ dialog::backdrop{background:rgba(20,30,28,.45)}
 <header class="top">
   <div class="logo">฿</div>
   <div class="brand"><b id="shopName">ติดตามยอดเก็บรายวัน</b><span>เก็บเงินรายวัน · ยอดค้าง · ทวง LINE</span></div>
+  <div class="nav"></div>
   <nav class="tabs" id="tabs">
     <button data-v="today">📋<span>วันนี้</span></button>
     <button data-v="list">👥<span>ลูกค้า</span></button>
@@ -77,7 +82,7 @@ dialog::backdrop{background:rgba(20,30,28,.45)}
 <div class="toast" id="toast"></div>
 <div id="prt"></div>
 <script>
-/* ติดตามยอดเก็บรายวัน (6 ธ.ค. 2569 · ทดลองใช้เอง ยังไม่ขาย · ไม่มี member.js)
+/* ติดตามยอดเก็บรายวัน (6 ธ.ค. 2569 · sys daily 149/1,490 · member.js โหลดเมื่อไม่ใช่ ?demo=1)
    ข้อมูลก้อนเดียว localStorage edm_daily_data {cfg,cs,ln,pay} · ?demo=1 ไม่บันทึก
    cs  = ลูกค้า [{id,code,n,ph,line,addr,note}]
    ln  = สัญญา [{id,no,cid,amt เงินต้น,tot ยอดต้องเก็บทั้งหมด,per ต่อวัน,days,start,st a|d|x,note}]
@@ -139,7 +144,7 @@ document.addEventListener("click",function(e){if(e.target.closest("[data-cl]"))c
 
 /* ---------- วันนี้ ---------- */
 function vToday(){
-  var at=UI.d,list=active().map(function(L){return{L:L,s:stat(L,at),c:cust(L.cid)}}).filter(function(x){return x.s.todayDue||x.s.due>0||x.s.paidToday});
+  var at=UI.d,list=active().map(function(L){var s=stat(L,at),y=stat(L,prevDay(at));s.due=Math.max(0,y.due-s.paidToday);s.miss=L.per?Math.floor(s.due/L.per+1e-9):0;return{L:L,s:s,c:cust(L.cid)}}).filter(function(x){return x.s.todayDue||x.s.due>0||x.s.paidToday});
   var q=(UI.q||"").trim().toLowerCase();if(q)list=list.filter(function(x){return(x.c.n+" "+(x.c.ph||"")+" "+x.L.no).toLowerCase().indexOf(q)>=0});
   list.sort(function(a,b){return(!!a.s.paidToday-!!b.s.paidToday)||(b.s.due-a.s.due)||a.c.n.localeCompare(b.c.n,"th")});
   var need=0,got=0,cnt=0,done=0;list.forEach(function(x){var t=x.s.todayDue?+x.L.per:0;need+=t;got+=x.s.paidToday;if(x.s.todayDue){cnt++;if(x.s.paidToday>=t)done++}});
@@ -181,7 +186,7 @@ function vList(){
   if(q)rows=rows.filter(function(L){var c=cust(L.cid);return(c.n+" "+(c.ph||"")+" "+L.no).toLowerCase().indexOf(q)>=0});
   var h='<div class="h"><h2>ลูกค้า / สัญญา</h2><input id="q" placeholder="🔍 ค้นหาชื่อ/เบอร์/เลขสัญญา" value="'+esc(UI.q||"")+'" style="flex:1;min-width:150px"><button class="btn p" data-new>＋ สัญญาใหม่</button></div>';
   if(!rows.length)return h+'<div class="card empty">ยังไม่มีสัญญา</div>';
-  return h+'<div class="card">'+rows.map(function(L){var s=stat(L),c=cust(L.cid),pct=L.tot?Math.min(100,s.paid/L.tot*100):0;
+  return h+'<div class="card">'+rows.map(function(L){var s=stat(L,prevDay(today())),c=cust(L.cid),pct=L.tot?Math.min(100,s.paid/L.tot*100):0;
     var pill=L.st==="d"?'<span class="pill ok">ปิดแล้ว</span>':L.st==="x"?'<span class="pill gr">ยกเลิก</span>':s.miss>=1?'<span class="pill red">ค้าง '+s.miss+' วัน</span>':'<span class="pill">ปกติ</span>';
     return '<div class="it" data-open="'+L.id+'" style="cursor:pointer"><div class="nm"><b>'+esc(c.n)+' '+pill+'</b><small>'+esc(L.no)+' · เริ่ม '+thd(L.start)+' · '+L.days+' วัน × '+fm(L.per)+' · ครบ '+thd(s.end)+'</small>'+
       '<div style="height:6px;background:#EEF1F0;border-radius:9px;margin-top:5px;overflow:hidden"><div style="height:100%;width:'+pct.toFixed(0)+'%;background:var(--g)"></div></div></div><div class="amt">'+fm(s.paid)+'<div class="mut" style="font-size:12px;font-weight:400">/ '+fm(L.tot)+'</div></div></div>'}).join("")+'</div>';
@@ -212,7 +217,7 @@ function lnDlg(L){ // สร้าง/แก้สัญญา
   if(!nw)$("#lDel").onclick=function(){ask("ยกเลิกสัญญา <b>"+esc(L.no)+"</b>?<br><span class='mut'>ประวัติการรับเงินยังเก็บไว้ ไม่ถูกลบ</span>",function(){L.st="x";save();closeD();render()},"ยกเลิกสัญญา",1)};
 }
 function viewDlg(L){
-  var s=stat(L),c=cust(L.cid),sc=sched(L),t=today(),acc=0,P=paysOf(L).sort(function(a,b){return a.d<b.d?-1:1}),paid=s.paid;
+  var s=stat(L),y0=stat(L,prevDay(today()));s.due=Math.max(0,y0.due-s.paidToday);var c=cust(L.cid),sc=sched(L),t=today(),acc=0,P=paysOf(L).sort(function(a,b){return a.d<b.d?-1:1}),paid=s.paid;
   var cal=sc.map(function(d,i){var need=(i+1)*L.per,cls=paid>=need-0.001?"p":paid>i*L.per+0.001?"h":d<t?"m":"";return'<span class="'+cls+(d===t?" t":"")+'" title="'+thd(d)+'">'+parse(d).getDate()+'</span>'}).join("");
   dlg('<div class="dh">'+esc(c.n)+' · '+esc(L.no)+'<button class="x" data-cl>×</button></div><div class="db">'+
    '<div class="kpi" style="grid-template-columns:repeat(3,1fr)"><div class="k ok"><small>เก็บแล้ว</small><b>'+fm(s.paid)+'</b></div><div class="k red"><small>ค้าง</small><b>'+fm(s.due)+'</b></div><div class="k"><small>คงเหลือ</small><b>'+fm(s.left)+'</b></div></div>'+
@@ -331,7 +336,9 @@ document.addEventListener("click",function(e){
   if(e.target.closest("[data-new]")||e.target.closest("#fab")){lnDlg();return}
 });
 render();
+if(!DEMO){var ms=document.createElement("script");ms.src="../assets/member.js?v=118";document.head.appendChild(ms)}
 })();
 </script>
+<script src="../assets/track.js?v=6" defer></script>
 </body>
 </html>
