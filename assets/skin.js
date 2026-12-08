@@ -20,6 +20,7 @@
     if (m) { if (!m.dataset.orig) m.dataset.orig = m.content; m.content = v === "cute" ? "#0F8A7E" : v === "minimal" ? "#1C1C1C" : v === "cream" ? "#7A6450" : v === "navy" ? "#1F3A5F" : m.dataset.orig; }
   }
   apply(get());
+  try { if (window.top !== window.self) document.documentElement.classList.add("edm-emb"); } catch (e) { document.documentElement.classList.add("edm-emb"); }
   addEventListener("storage", function (e) { if (e.key === K || e.key === null) apply(get()); });
   var embedded = false; try { embedded = window.top !== window.self; } catch (e) { embedded = true; }
   function set(v) {

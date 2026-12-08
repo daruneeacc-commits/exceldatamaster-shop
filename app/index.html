@@ -335,7 +335,7 @@ body>.tabbar{order:2}
 <script src="../assets/suggest.js?v=50"></script>
 <script>
 /* ตรวจเวอร์ชันใหม่: ถ้าเว็บอัปเดตแล้วแต่เบราว์เซอร์ยังจำหน้าเก่า ให้โหลดหน้าใหม่ให้เอง */
-(function(){var APP_V = '20261208-0815';window.EDM_APP_V=APP_V;
+(function(){var APP_V = '20261208-0830';window.EDM_APP_V=APP_V;
   function check(auto){fetch("/app/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===APP_V)return;
     var k="edm_upd_"+j.v;var done=false;try{done=sessionStorage.getItem(k)}catch(e){}
     if(auto&&!done){try{sessionStorage.setItem(k,"1")}catch(e){}var sp=new URLSearchParams(location.search);sp.set("u",j.v);location.replace("/app/?"+sp+location.hash);return}
@@ -344,8 +344,8 @@ body>.tabbar{order:2}
 </script>
 <link rel="stylesheet" href="../assets/pastel.css?v=9">
 <script src="../assets/pastel.js?v=2" defer></script>
-<link rel="stylesheet" href="../assets/skin.css?v=2">
-<script src="../assets/skin.js?v=2"></script>
+<link rel="stylesheet" href="../assets/skin.css?v=3">
+<script src="../assets/skin.js?v=3"></script>
 <meta name="theme-color" content="#2E9468">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ระบบร้านค้า">
 <script>/* รุ่นแยก (?ed=): ไอคอน/ชื่อแอปตอนเพิ่มลงหน้าจอโฮม ตามระบบที่เปิด */(function(){var e=(new URLSearchParams(location.search).get("ed")||"").toLowerCase(),D={bill:"bill",stock:"stock",cafe:"cafe",book:"booking",booking:"booking",hotel:"booking",resort:"booking",dorm:"booking",meet:"booking",salon:"booking",tech:"booking"}[e],N={bill:"เปิดบิล",stock:"สต๊อกสินค้า",cafe:"ร้านคาเฟ่",booking:"จอง / ให้เช่า"},C={bill:"#2E9468",stock:"#C08A0E",cafe:"#BF6E2C",booking:"#6E55C0"};if(!D)return;var q=function(x){return document.querySelector(x)};q('link[rel="manifest"]').href="/"+D+"/manifest.webmanifest";q('link[rel="icon"]').href="/"+D+"/icon-192.png";q('link[rel="apple-touch-icon"]').href="/"+D+"/icon-192.png";q('meta[name="apple-mobile-web-app-title"]').content=N[D];q('meta[name="theme-color"]').content=C[D]})()</script>
@@ -397,6 +397,18 @@ html[data-look=cute] .kpi:nth-child(2) .cki{background:#EEE8FA}html[data-look=cu
 html[data-look=cute] .kpi span{padding-right:40px}
 html[data-look=cute] .bd-h h2{background:none;border:0;box-shadow:none;padding:0;font-size:1.15rem}
 @media(max-width:760px){
+  html[data-look=cute] #cuHero{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"t r" "b b";padding:16px 16px 14px;gap:10px 8px;align-items:start}
+  html[data-look=cute] #cuHero .t{display:contents}html[data-look=cute] #cuHero .t>small,html[data-look=cute] #cuHero .t>h1,html[data-look=cute] #cuHero .t>p{grid-column:1}
+  html[data-look=cute] #cuHero .t>small{grid-row:1}html[data-look=cute] #cuHero .t>h1{grid-row:2;font-size:20px!important;margin:0}html[data-look=cute] #cuHero .t>p{grid-row:3;margin:0;font-size:13.5px}
+  html[data-look=cute] #cuHero .ring{grid-column:2;grid-row:1/4;align-self:center}
+  html[data-look=cute] #cuHero .row{grid-column:1/3;grid-row:4;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px}
+  html[data-look=cute] #cuHero .row .btn{min-height:44px;padding:8px 6px;justify-content:center;font-size:13.5px;white-space:nowrap}
+  html[data-look=cute] aside>a.on,html[data-look=cute] aside .mg.has-on>.mg-h{background:var(--accent-soft)!important;color:var(--accent-d)!important}
+  html[data-look=cute] aside{background:#fff!important}
+  html[data-look=cute] .burger,html[data-look=cute] .sbtn{background:var(--accent-soft)!important;color:var(--accent-d)}
+  html[data-look=cute] .burger .cu-ic,html[data-look=cute] .sbtn .cu-ic{width:22px;height:22px}
+  html[data-look=cute] .kpis{gap:8px}html[data-look=cute] .kpi{padding:12px 12px!important}html[data-look=cute] .kpi b{font-size:1.15rem!important}
+  html[data-look=cute] .tabbar{height:calc(64px + env(safe-area-inset-bottom,0px))!important}
   html[data-look=cute] #cuHero{padding:16px;gap:12px;flex-wrap:wrap}html[data-look=cute] #cuHero h1{font-size:22px}
   html[data-look=cute] #cuHero .ring{width:96px;height:96px}html[data-look=cute] #cuHero .ring svg{width:96px;height:96px}html[data-look=cute] #cuHero .ring .rin b{font-size:22px}
   html[data-look=cute] #cuHero .mas{display:none}
@@ -647,7 +659,7 @@ const MS=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.�
 const thD=s=>{if(!s)return"";const[y,m,d]=s.split("-");return +d+" "+MS[+m-1]+" "+String(+y+543).slice(2)};
 
 /* ---------- เส้นทาง: หน้าไหนเปิดระบบไหน ---------- */
-const ROUTES={bill:{src:"/bill/?v=68"},stock:{src:"/stock/?v=61",sv:"home"},stockrep:{src:"/stock/?v=61",sv:"report"},stkdash:{src:"/stock/?v=61",sv:"dash"},stkitems:{src:"/stock/?v=61",sv:"items"},stkin:{src:"/stock/?v=61",sv:"in"},stkout:{src:"/stock/?v=61",sv:"out"},stkadj:{src:"/stock/?v=61",sv:"adj"},stkhist:{src:"/stock/?v=61",sv:"hist"},stkre:{src:"/stock/?v=61",sv:"reorder"},
+const ROUTES={bill:{src:"/bill/?v=69"},stock:{src:"/stock/?v=61",sv:"home"},stockrep:{src:"/stock/?v=61",sv:"report"},stkdash:{src:"/stock/?v=61",sv:"dash"},stkitems:{src:"/stock/?v=61",sv:"items"},stkin:{src:"/stock/?v=61",sv:"in"},stkout:{src:"/stock/?v=61",sv:"out"},stkadj:{src:"/stock/?v=61",sv:"adj"},stkhist:{src:"/stock/?v=61",sv:"hist"},stkre:{src:"/stock/?v=61",sv:"reorder"},
   ar:{src:"/account/?v=62",v:"ar"},tax:{src:"/account/?v=62",v:"tax"},buy:{src:"/account/?v=62",v:"buy"},cash:{src:"/account/?v=62",v:"cash"},pnl:{src:"/account/?v=62",v:"home"},
   cf:{src:"/cafe/?v=14",cv:"home"},cfpos:{src:"/cafe/?v=14",cv:"pos"},cfbar:{src:"/cafe/?v=14",cv:"bar"},cford:{src:"/cafe/?v=14",cv:"orders"},cfmenu:{src:"/cafe/?v=14",cv:"menu"},cfinv:{src:"/cafe/?v=14",cv:"inv"},cfshift:{src:"/cafe/?v=14",cv:"shift"},cfrpt:{src:"/cafe/?v=14",cv:"rpt"},cfset:{src:"/cafe/?v=14",cv:"set"},
   bk:{src:"/booking/?v=25",bv:"home"},bkcal:{src:"/booking/?v=25",bv:"cal"},bklist:{src:"/booking/?v=25",bv:"list"},bkres:{src:"/booking/?v=25",bv:"res"},bkrpt:{src:"/booking/?v=25",bv:"rpt"},bklease:{src:"/booking/?v=25",bv:"lease"},bkset:{src:"/booking/?v=25",bv:"set"},
@@ -754,7 +766,8 @@ $$(".mg-h").forEach(h=>h.onclick=()=>{const g=h.parentNode,links=[...g.querySele
 /* ไอคอนประจำร้าน (ทรงกระดาษพับมุม) แทนอีโมจิในเมนู */
 /* ไอคอนน่ารัก (ธีม cute · 8 ธ.ค.) ชุดเดียวกับ biz/lifeplan: เส้นมน + แต้มสีพาสเทล */
 const CU_IC={
-home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" fill="#b5ead7"/><path d="M3 11.5l9-8 9 8M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/>',
+search:'<circle cx="10.5" cy="10.5" r="6.5" fill="#c4e1fb"/><path d="M15.5 15.5l5 5"/>',
+burger:'<path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="1.6" fill="#ffc9d6" stroke="none"/>',home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" fill="#b5ead7"/><path d="M3 11.5l9-8 9 8M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/>',
 bill:'<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z" fill="#c4e1fb"/><path d="M9 8h6M9 12h6M9 16h3"/>',
 pen:'<path d="M5 3h10l4 4v14H5z" fill="#ffc9d6"/><path d="M15 3v4h4M8 12h8M8 16h5"/><path d="M14.5 18.5l5-5 1.8 1.8-5 5H14.5z" fill="#ffe7a8"/>',
 folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#ffe7a8"/><path d="M3 10h18"/>',
@@ -776,7 +789,9 @@ const CU_MAP={home:"home",g_inc:"bill",g_exp:"cart",g_stk:"box",g_fin:"wallet",g
 const cuOn=()=>document.documentElement.getAttribute("data-look")==="cute";
 const cuIc=(k,sz)=>'<svg class="edm-ic cu-ic" viewBox="0 0 24 24" width="'+(sz||26)+'" height="'+(sz||26)+'" fill="none" stroke="#2d3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CU_IC[k]+'</svg>';
 const icFor=k=>cuOn()&&CU_MAP[k]?cuIc(CU_MAP[k]):(window.EDM_ICON_FOR?EDM_ICON_FOR(k):"");
-function applyIcons(){if(!window.EDM_ICON_FOR&&!cuOn())return;
+function cuHead(){const bu=$("#burger"),sb=$("#sbtn");if(!bu||!sb)return;if(!bu.dataset.o){bu.dataset.o=bu.innerHTML;sb.dataset.o=sb.innerHTML}
+  if(cuOn()){bu.innerHTML=cuIc("burger",22);sb.innerHTML=cuIc("search",22)}else{bu.innerHTML=bu.dataset.o;sb.innerHTML=sb.dataset.o}}
+function applyIcons(){if(!window.EDM_ICON_FOR&&!cuOn())return;cuHead();
   $$("aside > a[data-r] .step").forEach(x=>x.innerHTML=icFor(x.parentNode.dataset.r));
   $$("aside .mg").forEach(g=>{const x=g.querySelector(".mg-h .step");if(x)x.innerHTML=icFor("g_"+g.dataset.g)});
   $$("#tabbar button").forEach(b=>{const i=b.querySelector("i");if(i)i.innerHTML=icFor(b.dataset.go)})}

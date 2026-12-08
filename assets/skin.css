@@ -48,6 +48,12 @@ html[data-look=cute] .btn,html[data-look=cute] button.btn{border-radius:12px}
 html[data-look=cute] .btn.main,html[data-look=cute] .btn.p{background:var(--accent);box-shadow:0 2px 0 var(--accent-d)}
 html[data-look=cute] .in,html[data-look=cute] input.in,html[data-look=cute] select.in,html[data-look=cute] textarea.in{border-radius:12px}
 html[data-look=cute] table th{background:var(--accent-soft)}
+/* มือถือ/ใน iframe (8 ธ.ค.) */
+html[data-look=cute].edm-emb body:has(#openList)>header.top{display:none}
+html[data-look=cute] .mtabs{background:var(--accent-soft);padding:5px;border-radius:999px;margin:12px 16px 0;max-width:none}
+html[data-look=cute] .mtabs button{background:transparent;box-shadow:none;color:var(--accent-d)}
+html[data-look=cute] .mtabs button.on{background:#fff!important;color:var(--accent-d)!important;box-shadow:0 1px 4px rgba(15,138,126,.18)!important}
+html[data-look=cute] .seg button.on,html[data-look=cute] .seg .on{background:var(--accent)!important;color:#fff!important}
 
 /* ปุ่มเลือกธีม */
 .edm-skin-btn{border:0;border-radius:10px;min-height:36px;padding:6px 11px;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;background:var(--soft,var(--a2,#F1F1F1));color:var(--ink,#222);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
