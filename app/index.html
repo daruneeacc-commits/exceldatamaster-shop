@@ -335,7 +335,7 @@ body>.tabbar{order:2}
 <script src="../assets/suggest.js?v=50"></script>
 <script>
 /* ตรวจเวอร์ชันใหม่: ถ้าเว็บอัปเดตแล้วแต่เบราว์เซอร์ยังจำหน้าเก่า ให้โหลดหน้าใหม่ให้เอง */
-(function(){var APP_V = '20261208-0830';window.EDM_APP_V=APP_V;
+(function(){var APP_V = '20261208-0815';window.EDM_APP_V=APP_V;
   function check(auto){fetch("/app/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===APP_V)return;
     var k="edm_upd_"+j.v;var done=false;try{done=sessionStorage.getItem(k)}catch(e){}
     if(auto&&!done){try{sessionStorage.setItem(k,"1")}catch(e){}var sp=new URLSearchParams(location.search);sp.set("u",j.v);location.replace("/app/?"+sp+location.hash);return}
@@ -384,7 +384,10 @@ html[data-look=cute] #home .hello{display:none}
 #cuHero .row .btn.ghost{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 #cuHero .ring{position:relative;width:128px;height:128px;flex:none}#cuHero .ring svg{width:128px;height:128px;transform:rotate(-90deg)}
 #cuHero .ring .rin{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.15}#cuHero .ring .rin b{font-size:28px;color:var(--accent-d);display:block}#cuHero .ring .rin span{font-size:12px;color:var(--muted)}
-#cuHero .mas{width:92px;height:92px;flex:none}
+#cuHero .mas{width:118px;height:104px;flex:none;margin-right:-6px}#cuHero .row .btn{display:inline-flex;align-items:center;gap:6px}#cuHero .row .btn .cu-ic{width:20px;height:20px}
+html[data-look=cute] aside .step{width:30px!important;height:30px!important;border-radius:10px;display:grid!important;place-items:center}
+html[data-look=cute] aside>a.on .step,html[data-look=cute] aside .mg.has-on>.mg-h .step{background:#fff!important;box-shadow:0 1px 3px rgba(15,138,126,.18)}
+html[data-look=cute] #tabbar button i .cu-ic{width:26px;height:26px}
 #cuWeek button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 2px;cursor:pointer;line-height:1.25;text-align:center;font:inherit;color:inherit}
 #cuWeek button small{display:block;font-size:12px;color:var(--muted)}#cuWeek button b{display:block;font-size:17px}#cuWeek button i{display:block;font-style:normal;font-size:11.5px;color:var(--cu-ok);font-weight:600;min-height:16px}
 #cuWeek button.td{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}#cuWeek button.td small{color:var(--accent-d);font-weight:700}
@@ -749,10 +752,35 @@ $$(".mg-h").forEach(h=>h.onclick=()=>{const g=h.parentNode,links=[...g.querySele
   if(!to||!links.some(a=>a.getAttribute("href")===to))to=links[0].getAttribute("href");
   document.body.classList.remove("menu");if(location.hash===to)route();else location.hash=to});
 /* ไอคอนประจำร้าน (ทรงกระดาษพับมุม) แทนอีโมจิในเมนู */
-function applyIcons(){if(!window.EDM_ICON_FOR)return;
-  $$("aside > a[data-r] .step").forEach(x=>x.innerHTML=EDM_ICON_FOR(x.parentNode.dataset.r));
-  $$("aside .mg").forEach(g=>{const x=g.querySelector(".mg-h .step");if(x)x.innerHTML=EDM_ICON_FOR("g_"+g.dataset.g)});
-  $$("#tabbar button").forEach(b=>{const i=b.querySelector("i");if(i)i.innerHTML=EDM_ICON_FOR(b.dataset.go)})}
+/* ไอคอนน่ารัก (ธีม cute · 8 ธ.ค.) ชุดเดียวกับ biz/lifeplan: เส้นมน + แต้มสีพาสเทล */
+const CU_IC={
+home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" fill="#b5ead7"/><path d="M3 11.5l9-8 9 8M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/>',
+bill:'<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z" fill="#c4e1fb"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+pen:'<path d="M5 3h10l4 4v14H5z" fill="#ffc9d6"/><path d="M15 3v4h4M8 12h8M8 16h5"/><path d="M14.5 18.5l5-5 1.8 1.8-5 5H14.5z" fill="#ffe7a8"/>',
+folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#ffe7a8"/><path d="M3 10h18"/>',
+wallet:'<rect x="3" y="6" width="18" height="14" rx="4" fill="#b5ead7"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.4" fill="currentColor"/><path d="M6 6l9-3 1.5 3"/>',
+chart:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="#dccdf8"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+gear:'<circle cx="12" cy="12" r="3" fill="#ffe7a8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/><circle cx="12" cy="12" r="6.5"/>',
+menu:'<rect x="3.5" y="3.5" width="7" height="7" rx="2.5" fill="#ffc9d6"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.5" fill="#c4e1fb"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.5" fill="#ffe7a8"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.5" fill="#b5ead7"/>',
+cashin:'<rect x="2.5" y="6" width="19" height="12" rx="3" fill="#b5ead7"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
+cashout:'<rect x="2.5" y="6" width="19" height="12" rx="3" fill="#ffc9d6"/><path d="M9 12h6M6 9.5v5M18 9.5v5"/>',
+box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="#ffd8a8"/><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',
+cart:'<path d="M3 4h2.5l2 11h10l2-8H7" fill="none"/><path d="M7.2 7h12.3l-2 8h-8.8z" fill="#ffd8a8" stroke="none"/><circle cx="9.5" cy="19" r="1.6" fill="#ffc9d6"/><circle cx="16.5" cy="19" r="1.6" fill="#ffc9d6"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15" rx="4" fill="#fff"/><rect x="3.5" y="5" width="17" height="4.5" rx="2" fill="#ffc9d6" stroke="none"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="#f6a5b0" stroke="none"/>',
+cup:'<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" fill="#ffd8a8"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.5 1 1.5 1 3M12 3.5c0 1.5 1 1.5 1 3"/>',
+users:'<circle cx="9" cy="8" r="3.5" fill="#ffc9d6"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6" fill="#c4e1fb"/><path d="M16.5 14.5c2.6 0 4.6 1.6 5 4.5"/>',
+check:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="#b5ead7"/><path d="M8 12.5l3 3 5.5-6"/>'};
+const CU_MAP={home:"home",g_inc:"bill",g_exp:"cart",g_stk:"box",g_fin:"wallet",g_rep:"chart",g_set:"gear",g_cf:"cup",g_bk:"cal",
+  bill:"pen",bills:"folder",rpt:"chart",more:"menu",stock:"box",stkitems:"box",stkin:"cashin",stkout:"cashout",stkdash:"chart",ar:"cashin",ap:"cashout",exp:"cashout",cost:"cart",
+  cust:"users",setup:"gear",quotes:"pen",invoices:"bill",receipts:"check",cf:"cup",cfpos:"cup",bk:"cal",bkcal:"cal",bklist:"folder",bklease:"home",pnl:"chart",tax:"bill"};
+const cuOn=()=>document.documentElement.getAttribute("data-look")==="cute";
+const cuIc=(k,sz)=>'<svg class="edm-ic cu-ic" viewBox="0 0 24 24" width="'+(sz||26)+'" height="'+(sz||26)+'" fill="none" stroke="#2d3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CU_IC[k]+'</svg>';
+const icFor=k=>cuOn()&&CU_MAP[k]?cuIc(CU_MAP[k]):(window.EDM_ICON_FOR?EDM_ICON_FOR(k):"");
+function applyIcons(){if(!window.EDM_ICON_FOR&&!cuOn())return;
+  $$("aside > a[data-r] .step").forEach(x=>x.innerHTML=icFor(x.parentNode.dataset.r));
+  $$("aside .mg").forEach(g=>{const x=g.querySelector(".mg-h .step");if(x)x.innerHTML=icFor("g_"+g.dataset.g)});
+  $$("#tabbar button").forEach(b=>{const i=b.querySelector("i");if(i)i.innerHTML=icFor(b.dataset.go)})}
+addEventListener("edm-skin",applyIcons);
 applyIcons();
 /* ระบบร้านค้าไม่มีคาเฟ่ / จอง (แยกเป็นระบบของตัวเอง) */
 if(!window.EDM_ED)$$('aside .mg[data-g="cf"],aside .mg[data-g="bk"]').forEach(x=>x.remove());
@@ -819,6 +847,9 @@ function renderHome(){
 $("#demoBtn").onclick=()=>{if(confirm("ใส่ข้อมูลตัวอย่างร้านค้าย้อนหลัง 3 เดือน ให้ทุกระบบ?\n(เปิดบิล · ภาษี · สต๊อก · ซื้อสินค้า · ค่าใช้จ่าย · บัญชี)\n\nข้อมูลเดิมในเครื่องนี้จะถูกแทนที่ ถ้ามีข้อมูลจริง ให้สำรองก่อน"))location.href="/account/?v=62#demo&back=/app/"+(window.EDM_ED?"&ed="+EDM_ED.key:"")};
 window.addEventListener("storage",()=>{if(cur==="home")renderHome();else renderBadges()});
 
+
+/* มาสคอตน้องมิ้นถือบิล (ชุดเดียวกับ biz) */
+const CU_MAS='<svg class="mas" viewBox="0 0 160 140" aria-hidden="true"><ellipse cx="78" cy="128" rx="46" ry="7" fill="#cfeadf"/><path d="M12 40l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#ffd6e0"/><path d="M140 22l2-5 2 5 5 2-5 2-2 5-2-5-5-2z" fill="#c9b8f5"/><path d="M36 112C24 62 50 32 78 32s54 30 42 80q-42 14-84 0z" fill="#b5ead7" stroke="#6cc3a1" stroke-width="3"/><path d="M78 33c-2-12 6-21 17-21 0 12-8 19-17 21z" fill="#86d6b4" stroke="#6cc3a1" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 98q-12-6-8-16" stroke="#6cc3a1" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M116 96q6-4 6-10" stroke="#6cc3a1" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="64" cy="72" rx="5" ry="6" fill="#2d3b36"/><ellipse cx="92" cy="72" rx="5" ry="6" fill="#2d3b36"/><circle cx="66" cy="69.5" r="1.8" fill="#fff"/><circle cx="94" cy="69.5" r="1.8" fill="#fff"/><ellipse cx="54" cy="84" rx="7.5" ry="4.5" fill="#ffb7c5" opacity=".85"/><ellipse cx="102" cy="84" rx="7.5" ry="4.5" fill="#ffb7c5" opacity=".85"/><path d="M71 83q7 8 14 0" fill="#f58ea3" stroke="#2d3b36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(-8 128 86)"><path d="M112 62h24l10 10v34h-34z" fill="#fff" stroke="#8ec5f5" stroke-width="2.5" stroke-linejoin="round"/><path d="M136 62v10h10" fill="#d6ecff" stroke="#8ec5f5" stroke-width="2.5" stroke-linejoin="round"/><path d="M118 80h20M118 88h20M118 96h12" stroke="#8ec5f5" stroke-width="2.5" stroke-linecap="round"/></g></svg>';
 /* ---------- หน้าตาน่ารัก (data-look=cute): การ์ดต้อนรับ วงแหวนรับเงินเดือนนี้ + ยอดขาย 7 วัน + ไอคอน KPI · อ่านข้อมูลอย่างเดียว ---------- */
 function cuteHome(o){const H=$("#cuHero"),W=$("#cuWeek");if(!H||!W)return;
   if(document.documentElement.getAttribute("data-look")!=="cute"){H.innerHTML="";W.innerHTML="";return}
@@ -829,20 +860,16 @@ function cuteHome(o){const H=$("#cuHero"),W=$("#cuWeek");if(!H||!W)return;
   const ed=window.EDM_ED&&EDM_ED.key,nm=o.seller.name||"";
   H.innerHTML=`<div class="t"><small>วัน${DW[d.getDay()]}ที่ ${thD(t0)}</small><h1>${hi}${nm?" "+esc(nm):""} 🌿</h1>
     <p>${o.n?`เดือนนี้เปิดบิลแล้ว <b>${o.n}</b> ใบ · ยอดขาย <b>฿${fmt0(o.s)}</b>`:"เริ่มเปิดบิลใบแรกได้เลย ใช้เวลาไม่ถึง 1 นาที"}${o.arN?` · ลูกค้าค้างจ่าย <b style="color:var(--cu-red)">${o.arN}</b> ใบ`:""}</p>
-    <div class="row"><button class="btn main" data-go="bill">＋ เปิดบิล</button><button class="btn ghost" data-go="ar">💳 รับเงิน</button>${ed==="bill"?`<button class="btn ghost" data-go="quotes">📝 ใบเสนอราคา</button>`:`<button class="btn ghost" data-go="rpt">📊 รายงาน</button>`}</div></div>
-    <div class="ring" title="รับเงินแล้วเทียบยอดขายเดือนนี้"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*pc/100).toFixed(1)} ${C.toFixed(1)}" stroke-opacity="${pc?1:0}"/></svg><div class="rin"><div><b>${pc}%</b><span>รับเงินแล้ว<br>เดือนนี้</span></div></div></div>`;
+    <div class="row"><button class="btn main" data-go="bill">＋ เปิดบิล</button><button class="btn ghost" data-go="ar">${cuIc("cashin",20)} รับเงิน</button>${ed==="bill"?`<button class="btn ghost" data-go="quotes">${cuIc("pen",20)} ใบเสนอราคา</button>`:`<button class="btn ghost" data-go="rpt">${cuIc("chart",20)} รายงาน</button>`}</div></div>
+    ${CU_MAS}<div class="ring" title="รับเงินแล้วเทียบยอดขายเดือนนี้"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*pc/100).toFixed(1)} ${C.toFixed(1)}" stroke-opacity="${pc?1:0}"/></svg><div class="rin"><div><b>${pc}%</b><span>รับเงินแล้ว<br>เดือนนี้</span></div></div></div>`;
   // ยอดขาย 7 วัน (วันนี้อยู่ขวาสุด)
   const by={};o.sales.forEach(x=>{const k=String(x.date).slice(0,10);by[k]=(by[k]||0)+o.sgn(x)*o.calc(x).total});
   let h="";for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"),v=r2(by[k]||0);
     h+=`<button type="button" class="${i?"":"td"}" data-go="bills" title="ยอดขาย ${thD(k)} ฿${fmt(v)}"><small>${i?DS[x.getDay()]:"วันนี้"}</small><b>${x.getDate()}</b><i>${v?(v>=1e4?(v/1e3).toFixed(v>=1e5?0:1).replace(/\.0$/,"")+"k":fmt0(v)):""}</i></button>`}
   W.innerHTML=h;
   // ไอคอน KPI วาดเอง
-  const SK='fill="none" stroke="#1C2624" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"',IC=[
-    `<svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z" fill="#BFE6DD"/><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4" ${SK}/></svg>`,
-    `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#D9CDF3"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01" ${SK}/><circle cx="12" cy="12" r="8" ${SK}/></svg>`,
-    `<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3" fill="#FBD3B9"/><rect x="3" y="6" width="18" height="12" rx="3" ${SK}/><path d="M3 10h18M7 15h3" ${SK}/></svg>`,
-    `<svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="#FBE29A"/><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8" ${SK}/></svg>`];
-  $$("#kpis .kpi").forEach((k,i)=>{if(!k.querySelector(".cki")){const s=document.createElement("i");s.className="cki";s.innerHTML=IC[i%4];k.appendChild(s)}});
+  const IC=[cuIc('bill',20),cuIc('chart',20),cuIc('wallet',20),cuIc('box',20)];
+  $$("#kpis .kpi").forEach((k,i)=>{if(!k.querySelector(".cki")){const s=document.createElement("i");s.className="cki";s.innerHTML=IC[i%4];k.appendChild(s)}else k.querySelector(".cki").innerHTML=IC[i%4]});
 }
 addEventListener("storage",e=>{if(e.key==="edm_skin"&&cur==="home")renderHome()});addEventListener("edm-skin",()=>{if(cur==="home")renderHome()});
 /* ---------- แดชบอร์ดบิล: ยอดขาย · รับเงิน · ลูกหนี้ (ใช้ docStatus / calcDoc เดียวกับหน้าลูกหนี้) ---------- */
