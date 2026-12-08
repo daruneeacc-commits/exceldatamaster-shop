@@ -10,7 +10,8 @@
     ["navy", "มินิมอล กรมท่า", "สุภาพ ดูเป็นทางการ", ["#FFFFFF", "#E6ECF4", "#8EA3BF", "#1F3A5F"]]
   ];
   /* รุ่นเปิดบิล (/app/?ed=bill) ค่าเริ่มต้น = น่ารัก มินต์ (8 ธ.ค.) · เลือกพาสเทลเอง = เก็บ "pastel" */
-  function edBill() { try { return /[?&]ed=bill(&|$)/i.test(window.top.location.search); } catch (e) { return false; } }
+  /* ค่าเริ่มต้นน่ารัก มินต์: /app/ รุ่นเปิดบิล (ed=bill) + ระบบร้านค้าตัวเต็ม (ไม่มี ed) · 8 ธ.ค. */
+  function edBill() { try { var L = window.top.location, m = /[?&]ed=([a-z]+)/i.exec(L.search); return /^\/app\//.test(L.pathname) && (!m || m[1].toLowerCase() === "bill"); } catch (e) { return false; } }
   function raw() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
   function get() { var v = raw(); if (v === "pastel") return ""; return v || (edBill() ? "cute" : ""); }
   function apply(v, doc) {
