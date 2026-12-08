@@ -335,7 +335,7 @@ body>.tabbar{order:2}
 <script src="../assets/suggest.js?v=50"></script>
 <script>
 /* ตรวจเวอร์ชันใหม่: ถ้าเว็บอัปเดตแล้วแต่เบราว์เซอร์ยังจำหน้าเก่า ให้โหลดหน้าใหม่ให้เอง */
-(function(){var APP_V = '20261206-2030';window.EDM_APP_V=APP_V;
+(function(){var APP_V = '20261208-0830';window.EDM_APP_V=APP_V;
   function check(auto){fetch("/app/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===APP_V)return;
     var k="edm_upd_"+j.v;var done=false;try{done=sessionStorage.getItem(k)}catch(e){}
     if(auto&&!done){try{sessionStorage.setItem(k,"1")}catch(e){}var sp=new URLSearchParams(location.search);sp.set("u",j.v);location.replace("/app/?"+sp+location.hash);return}
@@ -344,11 +344,63 @@ body>.tabbar{order:2}
 </script>
 <link rel="stylesheet" href="../assets/pastel.css?v=9">
 <script src="../assets/pastel.js?v=2" defer></script>
-<link rel="stylesheet" href="../assets/skin.css?v=1">
-<script src="../assets/skin.js?v=1"></script>
+<link rel="stylesheet" href="../assets/skin.css?v=2">
+<script src="../assets/skin.js?v=2"></script>
 <meta name="theme-color" content="#2E9468">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ระบบร้านค้า">
 <script>/* รุ่นแยก (?ed=): ไอคอน/ชื่อแอปตอนเพิ่มลงหน้าจอโฮม ตามระบบที่เปิด */(function(){var e=(new URLSearchParams(location.search).get("ed")||"").toLowerCase(),D={bill:"bill",stock:"stock",cafe:"cafe",book:"booking",booking:"booking",hotel:"booking",resort:"booking",dorm:"booking",meet:"booking",salon:"booking",tech:"booking"}[e],N={bill:"เปิดบิล",stock:"สต๊อกสินค้า",cafe:"ร้านคาเฟ่",booking:"จอง / ให้เช่า"},C={bill:"#2E9468",stock:"#C08A0E",cafe:"#BF6E2C",booking:"#6E55C0"};if(!D)return;var q=function(x){return document.querySelector(x)};q('link[rel="manifest"]').href="/"+D+"/manifest.webmanifest";q('link[rel="icon"]').href="/"+D+"/icon-192.png";q('link[rel="apple-touch-icon"]').href="/"+D+"/icon-192.png";q('meta[name="apple-mobile-web-app-title"]').content=N[D];q('meta[name="theme-color"]').content=C[D]})()</script>
+<style id="cuteShell">/* ===== หน้าตาแบบน่ารัก (html[data-look=cute] · 8 ธ.ค.) เหมือนระบบเก็บเงินรายวัน · ไม่แตะข้อมูล */
+html[data-look=cute] header.top{background:#fff!important;border-bottom:1px solid var(--line)!important;color:var(--ink)!important}
+html[data-look=cute] header.top .brand{color:var(--ink)!important}html[data-look=cute] header.top .brand small{color:var(--muted)!important}
+html[data-look=cute] header.top .brand-logo{box-shadow:0 0 0 2px var(--accent-soft)!important}
+html[data-look=cute] header.top .search input{background:var(--soft)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html[data-look=cute] header.top .search input::placeholder{color:var(--muted)!important}html[data-look=cute] header.top .search kbd{color:var(--muted)!important;border-color:var(--line)!important}
+html[data-look=cute] .subnav a{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}html[data-look=cute] .subnav a.on{background:var(--accent-soft);color:var(--accent-d);box-shadow:inset 0 0 0 1.5px var(--tag)}
+@media(min-width:761px){
+  html[data-look=cute] .shell{display:grid!important;grid-template-columns:228px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  html[data-look=cute] .shell>aside{grid-column:1;grid-row:1/3}html[data-look=cute] .shell>.subnav{grid-column:2;grid-row:1}html[data-look=cute] .shell>.stage{grid-column:2;grid-row:2;min-height:0}
+  html[data-look=cute] .shell>.scrim{display:none}
+  html[data-look=cute] aside{width:auto!important;flex:none!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;overflow-y:auto!important;padding:14px 10px 18px!important;gap:2px!important;background:#fff!important;border-right:1px solid var(--line);box-shadow:none!important}
+  html[data-look=cute] aside>a,html[data-look=cute] aside .mg-h{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;min-height:44px!important;padding:9px 12px!important;border-radius:12px!important;font-size:15px!important;font-weight:500!important;color:var(--ink)!important;background:none!important;box-shadow:none!important;text-align:left!important;white-space:nowrap}
+  html[data-look=cute] aside>a,html[data-look=cute] aside>.mg{flex:none!important}
+  html[data-look=cute] aside>a:hover,html[data-look=cute] aside .mg-h:hover{background:#F2F6F5!important}
+  html[data-look=cute] aside>a.on,html[data-look=cute] aside .mg.has-on>.mg-h{background:var(--accent-soft)!important;color:var(--accent-d)!important;font-weight:700!important}
+  html[data-look=cute] aside .step .edm-ic{width:26px!important;height:26px!important;filter:none!important}
+  html[data-look=cute] aside>a .n,html[data-look=cute] aside .mg-h .n{position:static!important;margin-left:auto!important}
+  html[data-look=cute] aside .foot{margin:auto 0 0!important;padding:14px 2px 0!important;display:block!important;align-self:stretch!important}
+  html[data-look=cute] aside .foot .side-links{display:flex!important}
+  html[data-look=cute] aside .foot .ed-up{display:block;padding:10px 12px!important;border-radius:14px!important;white-space:normal!important;text-align:center;max-width:none!important}
+  html[data-look=cute] aside .foot .ed-up b{font-size:.84rem!important}
+}
+html[data-look=cute] .tabbar{background:#fff!important;border-top:1px solid var(--line)!important}
+html[data-look=cute] .tabbar button.on{background:var(--accent-soft)!important;color:var(--accent-d)!important;border-radius:14px;margin:6px 3px}
+/* การ์ดต้อนรับ + 7 วัน (สร้างใน cuteHome) */
+#cuHero,#cuWeek{display:none}
+html[data-look=cute] #cuHero{display:flex;background:linear-gradient(135deg,var(--cu-h1),var(--cu-h2));border-radius:22px;padding:20px 22px;gap:18px;align-items:center}
+html[data-look=cute] #cuWeek{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+html[data-look=cute] #home .hello{display:none}
+#cuHero .t{flex:1;min-width:0}#cuHero small{color:var(--muted);font-size:13px}#cuHero h1{margin:2px 0 6px;font-size:28px;line-height:1.25}
+#cuHero p{margin:0 0 12px;color:#3D4B48}#cuHero .row{display:flex;gap:8px;flex-wrap:wrap}#cuHero .row .btn{min-height:42px;padding:9px 16px;font-weight:600}
+#cuHero .row .btn.ghost{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+#cuHero .ring{position:relative;width:128px;height:128px;flex:none}#cuHero .ring svg{width:128px;height:128px;transform:rotate(-90deg)}
+#cuHero .ring .rin{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.15}#cuHero .ring .rin b{font-size:28px;color:var(--accent-d);display:block}#cuHero .ring .rin span{font-size:12px;color:var(--muted)}
+#cuHero .mas{width:92px;height:92px;flex:none}
+#cuWeek button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 2px;cursor:pointer;line-height:1.25;text-align:center;font:inherit;color:inherit}
+#cuWeek button small{display:block;font-size:12px;color:var(--muted)}#cuWeek button b{display:block;font-size:17px}#cuWeek button i{display:block;font-style:normal;font-size:11.5px;color:var(--cu-ok);font-weight:600;min-height:16px}
+#cuWeek button.td{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}#cuWeek button.td small{color:var(--accent-d);font-weight:700}
+html[data-look=cute] .kpi .cki{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft)}
+html[data-look=cute] .kpi .cki svg{width:20px;height:20px}
+html[data-look=cute] .kpi:nth-child(2) .cki{background:#EEE8FA}html[data-look=cute] .kpi:nth-child(3) .cki{background:#FFF1E6}html[data-look=cute] .kpi:nth-child(4) .cki{background:#FFF6DA}
+html[data-look=cute] .kpi span{padding-right:40px}
+html[data-look=cute] .bd-h h2{background:none;border:0;box-shadow:none;padding:0;font-size:1.15rem}
+@media(max-width:760px){
+  html[data-look=cute] #cuHero{padding:16px;gap:12px;flex-wrap:wrap}html[data-look=cute] #cuHero h1{font-size:22px}
+  html[data-look=cute] #cuHero .ring{width:96px;height:96px}html[data-look=cute] #cuHero .ring svg{width:96px;height:96px}html[data-look=cute] #cuHero .ring .rin b{font-size:22px}
+  html[data-look=cute] #cuHero .mas{display:none}
+  html[data-look=cute] #cuWeek{gap:4px}html[data-look=cute] #cuWeek button{padding:6px 0;border-radius:11px}html[data-look=cute] #cuWeek button b{font-size:15px}html[data-look=cute] #cuWeek button i{font-size:10px}
+  html[data-look=cute] .kpi .cki{width:28px;height:28px;top:10px;right:10px}html[data-look=cute] .kpi .cki svg{width:17px;height:17px}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -521,6 +573,7 @@ body>.tabbar{order:2}
         </div></div>
     </div></section>
     <section id="home" class="pane"><div class="wrap">
+      <div id="cuHero"></div><div id="cuWeek"></div>
       <div class="hello"><h1 id="hi">สวัสดีค่ะ</h1><p id="hiSub">ระบบร้านค้าครบในที่เดียว เปิดบิล → ภาษี → สต๊อก → บัญชี ข้อมูลเชื่อมกันอัตโนมัติ</p></div>
 
       <div class="kpis" id="kpis"></div>
@@ -591,7 +644,7 @@ const MS=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.�
 const thD=s=>{if(!s)return"";const[y,m,d]=s.split("-");return +d+" "+MS[+m-1]+" "+String(+y+543).slice(2)};
 
 /* ---------- เส้นทาง: หน้าไหนเปิดระบบไหน ---------- */
-const ROUTES={bill:{src:"/bill/?v=67"},stock:{src:"/stock/?v=61",sv:"home"},stockrep:{src:"/stock/?v=61",sv:"report"},stkdash:{src:"/stock/?v=61",sv:"dash"},stkitems:{src:"/stock/?v=61",sv:"items"},stkin:{src:"/stock/?v=61",sv:"in"},stkout:{src:"/stock/?v=61",sv:"out"},stkadj:{src:"/stock/?v=61",sv:"adj"},stkhist:{src:"/stock/?v=61",sv:"hist"},stkre:{src:"/stock/?v=61",sv:"reorder"},
+const ROUTES={bill:{src:"/bill/?v=68"},stock:{src:"/stock/?v=61",sv:"home"},stockrep:{src:"/stock/?v=61",sv:"report"},stkdash:{src:"/stock/?v=61",sv:"dash"},stkitems:{src:"/stock/?v=61",sv:"items"},stkin:{src:"/stock/?v=61",sv:"in"},stkout:{src:"/stock/?v=61",sv:"out"},stkadj:{src:"/stock/?v=61",sv:"adj"},stkhist:{src:"/stock/?v=61",sv:"hist"},stkre:{src:"/stock/?v=61",sv:"reorder"},
   ar:{src:"/account/?v=62",v:"ar"},tax:{src:"/account/?v=62",v:"tax"},buy:{src:"/account/?v=62",v:"buy"},cash:{src:"/account/?v=62",v:"cash"},pnl:{src:"/account/?v=62",v:"home"},
   cf:{src:"/cafe/?v=14",cv:"home"},cfpos:{src:"/cafe/?v=14",cv:"pos"},cfbar:{src:"/cafe/?v=14",cv:"bar"},cford:{src:"/cafe/?v=14",cv:"orders"},cfmenu:{src:"/cafe/?v=14",cv:"menu"},cfinv:{src:"/cafe/?v=14",cv:"inv"},cfshift:{src:"/cafe/?v=14",cv:"shift"},cfrpt:{src:"/cafe/?v=14",cv:"rpt"},cfset:{src:"/cafe/?v=14",cv:"set"},
   bk:{src:"/booking/?v=25",bv:"home"},bkcal:{src:"/booking/?v=25",bv:"cal"},bklist:{src:"/booking/?v=25",bv:"list"},bkres:{src:"/booking/?v=25",bv:"res"},bkrpt:{src:"/booking/?v=25",bv:"rpt"},bklease:{src:"/booking/?v=25",bv:"lease"},bkset:{src:"/booking/?v=25",bv:"set"},
@@ -760,10 +813,38 @@ function renderHome(){
   $("#recent").innerHTML=rec.length?rec.map(d=>{const c=calcDoc(d),cash=isCash(d);return`<div class="li"><div><b>${esc(d.no)}</b> <span class="tag ${cash?"":"cr"}">${cash?"เงินสด":"เชื่อ"}</span><small>${esc(d.cust&&d.cust.name||"-")} · ${thD(d.date)}</small></div><div class="r">฿${fmt(c.net)}</div></div>`}).join(""):`<div class="empty">ยังไม่มีบิล · กด "เปิดบิลขาย" เพื่อเริ่ม</div>`;
   $("#low").innerHTML=low.length?low.slice(0,5).map(i=>`<div class="li"><div>${esc(i.name)}<small>${esc(i.sku||"")}</small></div><div class="r">เหลือ ${fmt0(B[i.id]||0)} ${esc(i.unit||"")}<small>จุดสั่งซื้อ ${fmt0(num(i.min))}</small></div></div>`).join(""):`<div class="empty">ไม่มีสินค้าใกล้หมด 👍</div>`;
   if(window.EDM_ED&&EDM_ED.home)EDM_ED.home({docs,seller,items,A,ym,sales,s,sc,n,vat,ar,arN,B,low,m});
+  try{cuteHome({docs,seller,sales,calc:calcDoc,sgn:sgnD,ar,arN,s,n,ym})}catch(e){console.error(e)}
   try{renderBillDash()}catch(e){console.error(e);$("#bdash").innerHTML=""}
 }
 $("#demoBtn").onclick=()=>{if(confirm("ใส่ข้อมูลตัวอย่างร้านค้าย้อนหลัง 3 เดือน ให้ทุกระบบ?\n(เปิดบิล · ภาษี · สต๊อก · ซื้อสินค้า · ค่าใช้จ่าย · บัญชี)\n\nข้อมูลเดิมในเครื่องนี้จะถูกแทนที่ ถ้ามีข้อมูลจริง ให้สำรองก่อน"))location.href="/account/?v=62#demo&back=/app/"+(window.EDM_ED?"&ed="+EDM_ED.key:"")};
 window.addEventListener("storage",()=>{if(cur==="home")renderHome();else renderBadges()});
+
+/* ---------- หน้าตาน่ารัก (data-look=cute): การ์ดต้อนรับ วงแหวนรับเงินเดือนนี้ + ยอดขาย 7 วัน + ไอคอน KPI · อ่านข้อมูลอย่างเดียว ---------- */
+function cuteHome(o){const H=$("#cuHero"),W=$("#cuWeek");if(!H||!W)return;
+  if(document.documentElement.getAttribute("data-look")!=="cute"){H.innerHTML="";W.innerHTML="";return}
+  const t0=today(),d=new Date(t0+"T00:00:00"),DW=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],DS=["อา","จ","อ","พ","พฤ","ศ","ส"];
+  const hr=new Date().getHours(),hi=hr<11?"สวัสดีตอนเช้า":hr<16?"สวัสดีตอนบ่าย":"สวัสดีตอนเย็น";
+  let D=null;try{D=bdStats()}catch(e){}
+  const sale=D?r2(D.S[o.ym]||0):0,got=D?r2(D.R[o.ym]||0):0,pc=sale>0?Math.min(100,Math.round(got/sale*100)):0,C=2*Math.PI*52;
+  const ed=window.EDM_ED&&EDM_ED.key,nm=o.seller.name||"";
+  H.innerHTML=`<div class="t"><small>วัน${DW[d.getDay()]}ที่ ${thD(t0)}</small><h1>${hi}${nm?" "+esc(nm):""} 🌿</h1>
+    <p>${o.n?`เดือนนี้เปิดบิลแล้ว <b>${o.n}</b> ใบ · ยอดขาย <b>฿${fmt0(o.s)}</b>`:"เริ่มเปิดบิลใบแรกได้เลย ใช้เวลาไม่ถึง 1 นาที"}${o.arN?` · ลูกค้าค้างจ่าย <b style="color:var(--cu-red)">${o.arN}</b> ใบ`:""}</p>
+    <div class="row"><button class="btn main" data-go="bill">＋ เปิดบิล</button><button class="btn ghost" data-go="ar">💳 รับเงิน</button>${ed==="bill"?`<button class="btn ghost" data-go="quotes">📝 ใบเสนอราคา</button>`:`<button class="btn ghost" data-go="rpt">📊 รายงาน</button>`}</div></div>
+    <div class="ring" title="รับเงินแล้วเทียบยอดขายเดือนนี้"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*pc/100).toFixed(1)} ${C.toFixed(1)}" stroke-opacity="${pc?1:0}"/></svg><div class="rin"><div><b>${pc}%</b><span>รับเงินแล้ว<br>เดือนนี้</span></div></div></div>`;
+  // ยอดขาย 7 วัน (วันนี้อยู่ขวาสุด)
+  const by={};o.sales.forEach(x=>{const k=String(x.date).slice(0,10);by[k]=(by[k]||0)+o.sgn(x)*o.calc(x).total});
+  let h="";for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"),v=r2(by[k]||0);
+    h+=`<button type="button" class="${i?"":"td"}" data-go="bills" title="ยอดขาย ${thD(k)} ฿${fmt(v)}"><small>${i?DS[x.getDay()]:"วันนี้"}</small><b>${x.getDate()}</b><i>${v?(v>=1e4?(v/1e3).toFixed(v>=1e5?0:1).replace(/\.0$/,"")+"k":fmt0(v)):""}</i></button>`}
+  W.innerHTML=h;
+  // ไอคอน KPI วาดเอง
+  const SK='fill="none" stroke="#1C2624" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"',IC=[
+    `<svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z" fill="#BFE6DD"/><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4" ${SK}/></svg>`,
+    `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#D9CDF3"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01" ${SK}/><circle cx="12" cy="12" r="8" ${SK}/></svg>`,
+    `<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3" fill="#FBD3B9"/><rect x="3" y="6" width="18" height="12" rx="3" ${SK}/><path d="M3 10h18M7 15h3" ${SK}/></svg>`,
+    `<svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="#FBE29A"/><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8" ${SK}/></svg>`];
+  $$("#kpis .kpi").forEach((k,i)=>{if(!k.querySelector(".cki")){const s=document.createElement("i");s.className="cki";s.innerHTML=IC[i%4];k.appendChild(s)}});
+}
+addEventListener("storage",e=>{if(e.key==="edm_skin"&&cur==="home")renderHome()});addEventListener("edm-skin",()=>{if(cur==="home")renderHome()});
 /* ---------- แดชบอร์ดบิล: ยอดขาย · รับเงิน · ลูกหนี้ (ใช้ docStatus / calcDoc เดียวกับหน้าลูกหนี้) ---------- */
 const BDC={sale:"#6FA8DC",rcv:"#4FAF83",open:"#E8C468",late:"#D64C5B",ag:["#9CC7E8","#F2C46B","#F29F66","#E5767F","#C2364A"]};
 const bdNice=x=>{const p=Math.pow(10,Math.floor(Math.log10(x||1))),f=x/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p};

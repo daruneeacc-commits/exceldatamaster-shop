@@ -3,26 +3,31 @@
 (function () {
   "use strict";
   var K = "edm_skin", SK = [
+    ["cute", "น่ารัก มินต์", "พื้นขาว สีมินต์ แถบเมนูซ้าย (แบบระบบเก็บเงิน)", ["#FFFFFF", "#E3F4F1", "#BFE6DD", "#0F8A7E"]],
     ["", "พาสเทล", "สดใส สีประจำแต่ละระบบ (ค่าเริ่มต้น)", ["#F6B5C8", "#BFD9F2", "#FCEBB0", "#CDEBD9"]],
     ["minimal", "มินิมอล ขาว-ดำ", "เรียบ สะอาดตา เน้นตัวเลข", ["#FFFFFF", "#EFEFEF", "#9A9A9A", "#1C1C1C"]],
     ["cream", "มินิมอล ครีม", "โทนอบอุ่น เอิร์ธโทน", ["#FFFDF9", "#EFE7DA", "#C9B79F", "#7A6450"]],
     ["navy", "มินิมอล กรมท่า", "สุภาพ ดูเป็นทางการ", ["#FFFFFF", "#E6ECF4", "#8EA3BF", "#1F3A5F"]]
   ];
-  function get() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
+  /* รุ่นเปิดบิล (/app/?ed=bill) ค่าเริ่มต้น = น่ารัก มินต์ (8 ธ.ค.) · เลือกพาสเทลเอง = เก็บ "pastel" */
+  function edBill() { try { return /[?&]ed=bill(&|$)/i.test(window.top.location.search); } catch (e) { return false; } }
+  function raw() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
+  function get() { var v = raw(); if (v === "pastel") return ""; return v || (edBill() ? "cute" : ""); }
   function apply(v, doc) {
     doc = doc || document; var h = doc.documentElement;
     if (v) h.setAttribute("data-look", v); else h.removeAttribute("data-look");
     var m = doc.querySelector('meta[name="theme-color"]');
-    if (m) { if (!m.dataset.orig) m.dataset.orig = m.content; m.content = v === "minimal" ? "#1C1C1C" : v === "cream" ? "#7A6450" : v === "navy" ? "#1F3A5F" : m.dataset.orig; }
+    if (m) { if (!m.dataset.orig) m.dataset.orig = m.content; m.content = v === "cute" ? "#0F8A7E" : v === "minimal" ? "#1C1C1C" : v === "cream" ? "#7A6450" : v === "navy" ? "#1F3A5F" : m.dataset.orig; }
   }
   apply(get());
   addEventListener("storage", function (e) { if (e.key === K || e.key === null) apply(get()); });
   var embedded = false; try { embedded = window.top !== window.self; } catch (e) { embedded = true; }
   function set(v) {
-    try { v ? localStorage.setItem(K, v) : localStorage.removeItem(K); } catch (e) {}
+    try { v ? localStorage.setItem(K, v) : (edBill() || raw() === "pastel" ? localStorage.setItem(K, "pastel") : localStorage.removeItem(K)); } catch (e) {}
     apply(v);
     Array.prototype.forEach.call(document.querySelectorAll("iframe"), function (f) { try { apply(v, f.contentDocument); } catch (e) {} });
     var b = document.querySelector(".edm-skin-btn"); if (b) b.title = "ธีม: " + name(v);
+    try { window.dispatchEvent(new Event("edm-skin")); } catch (e) {}
   }
   function name(v) { for (var i = 0; i < SK.length; i++) if (SK[i][0] === v) return SK[i][1]; return SK[0][1]; }
   window.EDM_SKIN = { get: get, set: set, list: SK };
