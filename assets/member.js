@@ -103,7 +103,7 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- gate (สมัคร / เข้าสู่ระบบ) ---------- */
-  var gate = null, mode = "signup", note = "";
+  var gate = null, mode = "signup", note = "", lastE = "";
   function openGate(m, msg) {
     mode = m || (seen() ? "login" : "signup");
     note = msg || "";
@@ -146,9 +146,9 @@
     var h = '<div class="edm-card">';
     if (mode === "sent") {
       h += '<div style="font-size:2.4rem;line-height:1">✅</div><h2>' + (/ยืนยัน/.test(note) ? '📧 เช็กอีเมล แล้วกดยืนยัน' : 'สมัครเรียบร้อย · รอร้านเปิดใช้งาน') + '</h2><p>' + esc(note) + '</p>' +
-        '<p class="edm-muted">ร้านจะตรวจและเปิดใช้งานให้โดยเร็ว เมื่อได้อีเมลแจ้งแล้ว กลับมาเข้าสู่ระบบที่หน้านี้ได้เลย</p>' +
+        (/ยืนยัน/.test(note) ? '<ol class="edm-perks" style="text-align:left"><li>เปิดอีเมล' + (lastE ? ' <b>' + esc(lastE) + '</b>' : '') + ' หาอีเมลจาก Excel Data Master</li><li>ไม่เจอ? ดูในโฟลเดอร์ <b>จดหมายขยะ / Spam / Promotions</b></li><li>กดลิงก์ยืนยัน แล้วกลับมากด “เข้าสู่ระบบ” ที่หน้านี้</li></ol>' : '<p class="edm-muted">ร้านจะตรวจและเปิดใช้งานให้โดยเร็ว เมื่อได้อีเมลแจ้งแล้ว กลับมาเข้าสู่ระบบที่หน้านี้ได้เลย</p>') +
         '<a class="edm-btn" href="https://line.me/R/ti/p/%40856tvnxs" target="_blank" rel="noopener" style="background:#06C755;color:#fff">💬 แจ้งร้านทาง LINE ให้เปิดเร็วขึ้น</a>' +
-        '<button class="edm-btn ghost" data-go="login">เปิดใช้งานแล้ว · เข้าสู่ระบบ</button>';
+        '<button class="edm-btn ghost" data-go="login">' + (/ยืนยัน/.test(note) ? 'ยืนยันอีเมลแล้ว · เข้าสู่ระบบ' : 'เปิดใช้งานแล้ว · เข้าสู่ระบบ') + '</button>';
     } else if (mode === "forgot") {
       h += '<h2>ลืมรหัสผ่าน</h2><p class="edm-muted">ใส่อีเมลที่สมัครไว้ ระบบจะส่งลิงก์ตั้งรหัสผ่านใหม่ให้</p>' +
         '<input class="edm-in" id="edmE" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="อีเมล">' +
@@ -157,7 +157,7 @@
       var su = mode === "signup";
       h += '<span class="edm-badge">ทดลองใช้ฟรี ' + TRIAL + ' วัน</span><h2>' + esc(tool) + '</h2>' +
         (note ? '<div class="edm-msg err">' + esc(note) + '</div>' : '') +
-        (su ? '<ul class="edm-perks"><li>' + esc(perk()) + '</li><li>ไม่ต้องใส่บัตรเครดิต · ร้านเปิดสิทธิ์ให้ภายใน 2 ชม. (8:00–22:00) แจ้งทางอีเมล</li><li>ไม่ผูกสัญญา ไม่ตัดบัตรอัตโนมัติ ยกเลิกเมื่อไหร่ก็ได้</li></ul>' : '') +
+        (su ? '<ul class="edm-perks"><li>' + esc(perk()) + '</li><li>ไม่ต้องใส่บัตรเครดิต · สมัครแล้วกดยืนยันในอีเมล ใช้ได้ทันที</li><li>ไม่ผูกสัญญา ไม่ตัดบัตรอัตโนมัติ ยกเลิกเมื่อไหร่ก็ได้</li></ul>' : '') +
         '<div class="edm-tabs"><button data-go="signup" class="' + (su ? "on" : "") + '">สมัครใหม่</button><button data-go="login" class="' + (su ? "" : "on") + '">เข้าสู่ระบบ</button></div>' +
         (su ? '<input class="edm-in" id="edmN" autocomplete="off" placeholder="ชื่อร้าน / ชื่อของคุณ (ไม่บังคับ)">' : '') +
         '<input class="edm-in" id="edmE" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email" placeholder="อีเมล">' +
@@ -182,6 +182,7 @@
     gate.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { if (b.dataset.go === "try") { tryStart(); closeGate(); tryBar(); return; } mode = b.dataset.go; note = ""; renderGate(); }; });
     var go = gate.querySelector("#edmGo"), M = gate.querySelector("#edmM");
     if (!go) return;
+    var eIn = gate.querySelector("#edmE"); if (eIn && lastE && !eIn.value) eIn.value = lastE;
     var first = gate.querySelector(mode === "signup" ? "#edmN" : "#edmE");
     if (first && innerWidth > 700) setTimeout(function () { first.focus(); }, 30);
     gate.querySelectorAll(".edm-in").forEach(function (i) { i.onkeydown = function (e) { if (e.key === "Enter") go.click(); }; });
@@ -199,7 +200,7 @@
         go.disabled = false; go.textContent = t0;
         try { localStorage.setItem("edm_seen", "1"); } catch (e) {}
         if (!r.ok) { M.className = "edm-msg err"; M.textContent = r.msg || "ไม่สำเร็จ ลองอีกครั้ง"; if (r.code === "exists") { mode = "login"; note = ""; renderGate(); gate.querySelector("#edmM").className = "edm-msg err"; gate.querySelector("#edmM").textContent = r.msg; } return; }
-        if (mode === "signup") { mode = "sent"; note = r.msg; renderGate(); return; }
+        if (mode === "signup") { lastE = E; mode = "sent"; note = r.msg; renderGate(); return; }
         if (mode === "forgot") { M.className = "edm-msg ok"; M.textContent = r.msg; return; }
         me = { email: r.email, token: r.token, name: r.name, exp: r.exp, status: r.status, paid: r.paid, sys: r.sys, sx: r.sx || null, ts: Date.now() };
         LS.set(me); closeGate(); if (tryBarEl) { tryBarEl.remove(); tryBarEl = null; } apply(); cloudInit(); toast(expired() ? "บัญชีหมดอายุแล้ว ต่ออายุเพื่อใช้งานต่อ" : "ยินดีต้อนรับ ใช้งานได้ถึง " + thDate(expAt()));
