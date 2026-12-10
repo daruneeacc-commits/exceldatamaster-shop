@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>To-Do List ออนไลน์ ภาษาไทย แบบตาราง Excel + ปฏิทินงาน ปี พ.ศ. | Excel Data Master</title>
+<meta name="description" content="To-Do List ออนไลน์ หน้าตาแบบตาราง Excel ใช้ได้ทั้งมือถือและคอม ติ๊กเสร็จขีดฆ่าให้ นับวันคงเหลือ แดชบอร์ด % ความคืบหน้า ปฏิทินงาน ปี พ.ศ. วันหยุดไทย ทดลองฟรี">
+<link rel="canonical" href="https://exceldatamaster.com/todo-list/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Excel Data Master"><meta property="og:locale" content="th_TH">
+<meta property="og:title" content="To-Do List ออนไลน์ ภาษาไทย แบบตาราง Excel + ปฏิทินงาน ปี พ.ศ."><meta property="og:description" content="To-Do List ออนไลน์ หน้าตาแบบตาราง Excel ใช้ได้ทั้งมือถือและคอม ติ๊กเสร็จขีดฆ่าให้ นับวันคงเหลือ แดชบอร์ด % ความคืบหน้า ปฏิทินงาน ปี พ.ศ. วันหยุดไทย ทดลองฟรี">
+<meta property="og:url" content="https://exceldatamaster.com/todo-list/"><meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-todo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.jpg"><link rel="apple-touch-icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--g:#0F8A7E;--g2:#0B6E64;--gl:#E3F4F1;--ink:#1F2A2E;--mu:#5E6B70;--ln:#E4E9EA;--bg:#F7FAF9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif}
+a{color:var(--g2)}img{max-width:100%;height:auto;display:block}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--ink)}
+.lg img{width:32px;height:32px;border-radius:8px}
+header nav{margin-left:auto;display:flex;gap:14px;font-size:.92rem}header nav a{text-decoration:none;color:var(--mu)}
+.bc{font-size:.85rem;color:var(--mu);padding:14px 0 0}.bc a{color:var(--mu)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding:22px 0 34px}
+h1{font-size:2.05rem;line-height:1.35;margin:.2em 0 .5em}
+.lead{font-size:1.08rem;color:var(--mu)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
+.b{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--g);color:#fff}
+.b.o{background:#fff;color:var(--g2);box-shadow:inset 0 0 0 1.5px var(--g)}
+.note{font-size:.88rem;color:var(--mu)}
+.shot{border-radius:14px;box-shadow:0 10px 30px rgba(15,60,55,.14);border:1px solid var(--ln);background:#fff}
+section{padding:30px 0}section h2{font-size:1.5rem;margin:0 0 16px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.f{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:16px}
+.f h3{margin:0 0 4px;font-size:1.02rem;color:var(--g2)}.f p{margin:0;color:var(--mu);font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:18px 20px}
+.box ul,.box ol{margin:0;padding-left:1.2em}
+.price{background:var(--gl);border-radius:14px;padding:22px;text-align:center}
+.price b{font-size:2rem;color:var(--g2)}
+details{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;color:var(--mu)}
+.rel{display:flex;flex-wrap:wrap;gap:10px}.rel a{background:#fff;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;text-decoration:none}
+footer{border-top:1px solid var(--ln);background:#fff;margin-top:30px;padding:22px 0;font-size:.9rem;color:var(--mu)}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--mu)}
+@media(max-width:780px){.hero,.two{grid-template-columns:1fr}h1{font-size:1.6rem}header nav{display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "To-Do List ออนไลน์ · Excel Data Master", "description": "To-Do List ออนไลน์ หน้าตาแบบตาราง Excel ใช้ได้ทั้งมือถือและคอม ติ๊กเสร็จขีดฆ่าให้ นับวันคงเหลือ แดชบอร์ด % ความคืบหน้า ปฏิทินงาน ปี พ.ศ. วันหยุดไทย ทดลองฟรี", "url": "https://exceldatamaster.com/todo-list/", "applicationCategory": "ProductivityApplication", "operatingSystem": "Web, Windows, macOS, Android, iOS", "inLanguage": "th", "image": "https://exceldatamaster.com/assets/shop/ui-todo.webp", "offers": {"@type": "Offer", "price": "49", "priceCurrency": "THB", "description": "ทดลองใช้ฟรี 7 วัน แล้ว 49 บาท / 30 วัน", "url": "https://exceldatamaster.com/todo/"}, "publisher": {"@type": "Organization", "name": "Excel Data Master", "url": "https://exceldatamaster.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "To-Do List นี้ราคาเท่าไหร่", "acceptedAnswer": {"@type": "Answer", "text": "ทดลองใช้ฟรี 7 วัน หลังจากนั้น 49 บาทต่อ 30 วัน หรือ 490 บาทต่อปี"}}, {"@type": "Question", "name": "มีแบบไฟล์ Excel ไหม", "acceptedAnswer": {"@type": "Answer", "text": "มี เทมเพลต Excel To-Do List + ปฏิทินงาน ขายแบบซื้อครั้งเดียวในหน้าร้าน หมวดเทมเพลต Excel"}}, {"@type": "Question", "name": "ใช้ปฏิทิน ค.ศ. ได้ไหม", "acceptedAnswer": {"@type": "Answer", "text": "ปฏิทินแสดงปี พ.ศ. ตามแบบไทย และมีวันหยุดราชการไทยให้"}}, {"@type": "Question", "name": "ทดลองใช้ฟรีได้กี่วัน ต้องจ่ายเงินก่อนไหม", "acceptedAnswer": {"@type": "Answer", "text": "ทดลองใช้ฟรี 7 วัน สมัครด้วยอีเมล ไม่ต้องจ่ายเงินก่อน ใช้ครบแล้วค่อยตัดสินใจว่าจะใช้ต่อหรือไม่"}}, {"@type": "Question", "name": "ต้องติดตั้งโปรแกรมไหม ใช้บนมือถือได้หรือเปล่า", "acceptedAnswer": {"@type": "Answer", "text": "ไม่ต้องติดตั้ง เปิดผ่านเว็บเบราว์เซอร์ได้ทั้งคอม มือถือ และแท็บเล็ต (Windows, Mac, Android, iPhone) และเพิ่มไอคอนไว้หน้าจอมือถือได้เหมือนแอป"}}, {"@type": "Question", "name": "จ่ายเงินช่องทางไหน", "acceptedAnswer": {"@type": "Answer", "text": "สแกน QR พร้อมเพย์ หรือโอนเข้าบัญชีธนาคาร แนบสลิปในหน้าสั่งซื้อ มีแบบรายเดือน (30 วัน) และรายปี"}}, {"@type": "Question", "name": "ข้อมูลของเราปลอดภัยไหม", "acceptedAnswer": {"@type": "Answer", "text": "ข้อมูลผูกกับบัญชีของคุณเท่านั้น มีสำรองข้อมูลบนคลาวด์ เปิดจากเครื่องอื่นก็ดึงข้อมูลเดิมกลับมาได้"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "หน้าแรก", "item": "https://exceldatamaster.com/"}, {"@type": "ListItem", "position": 2, "name": "โปรแกรมทั้งหมด", "item": "https://exceldatamaster.com/programs/"}, {"@type": "ListItem", "position": 3, "name": "To-Do List ออนไลน์", "item": "https://exceldatamaster.com/todo-list/"}]}</script>
+</head>
+<body>
+<header><div class="w"><a class="lg" href="/"><img src="/assets/logo.jpg" alt="Excel Data Master" width="32" height="32">Excel Data Master</a>
+<nav><a href="/programs/">โปรแกรมทั้งหมด</a><a href="/#tools">ระบบออนไลน์</a><a href="/#shop">เทมเพลต Excel</a><a href="/free/">ของฟรี</a></nav></div></header>
+<main class="w">
+<div class="bc"><a href="/">หน้าแรก</a> › <a href="/programs/">โปรแกรมทั้งหมด</a> › To-Do List ออนไลน์</div>
+<div class="hero"><div><h1>To-Do List ออนไลน์ แบบตาราง Excel พร้อมปฏิทินงานภาษาไทย</h1><p class="lead">ชอบความง่ายของตาราง Excel แต่อยากเปิดบนมือถือได้ To-Do List นี้หน้าตาเหมือนตารางที่คุ้นเคย ติ๊กงานเสร็จแล้วขีดฆ่าให้ นับวันที่เหลือ และรวมงานทั้งหมดลงปฏิทิน ปี พ.ศ.</p>
+<div class="cta"><a class="b" href="/todo/?start=signup">ทดลองใช้ฟรี 7 วัน</a><a class="b o" href="/todo/">ดูหน้าระบบ</a></div>
+<p class="note">ไม่ต้องติดตั้ง · ใช้ได้ทั้งคอมและมือถือ · ภาษาไทยทั้งระบบ · เริ่ม 49 บาท/30 วัน</p></div>
+<img class="shot" src="/assets/shop/ui-todo.webp?v=3" alt="ตัวอย่างหน้าจอTo-Do List ออนไลน์ Excel Data Master" width="1280" height="800"></div>
+<section><h2>ทำอะไรได้บ้าง</h2><div class="fg">
+<div class="f"><h3>แบบตาราง Excel</h3><p>เพิ่มงาน ผู้รับผิดชอบ วันครบกำหนด สถานะ ในหน้าตาที่คุ้นเคย</p></div><div class="f"><h3>ติ๊กแล้วขีดฆ่า</h3><p>งานเสร็จขีดฆ่าให้เอง นับวันคงเหลือ เลยกำหนดขึ้นสีเตือน</p></div><div class="f"><h3>แดชบอร์ด %</h3><p>ดูความคืบหน้าทั้งหมดเป็นเปอร์เซ็นต์และกราฟ</p></div><div class="f"><h3>ปฏิทินงาน ปี พ.ศ.</h3><p>ปฏิทินรายเดือนพร้อมวันหยุดไทย เห็นงานทั้งเดือน</p></div><div class="f"><h3>เพิ่มลงปฏิทินมือถือ</h3><p>ส่งงานไปปฏิทินในมือถือพร้อมเวลาเตือน</p></div><div class="f"><h3>ตัวเลขบนไอคอน</h3><p>จำนวนงานที่ครบกำหนดวันนี้ขึ้นบนไอคอนแอป</p></div>
+</div></section>
+<section class="two"><div class="box"><h2>เหมาะกับใคร</h2><ul><li>คนทำงานออฟฟิศที่มีงานหลายโปรเจกต์</li><li>เจ้าของร้าน ฟรีแลนซ์ ที่ต้องจำงานเยอะ</li><li>หัวหน้าทีมที่แบ่งงานให้ลูกทีม</li><li>คนที่เคยใช้ To-Do ในไฟล์ Excel</li></ul></div>
+<div class="box"><h2>เริ่มใช้ใน 4 ขั้น</h2><ol><li>สมัครทดลองใช้ด้วยอีเมล</li><li>พิมพ์งานลงตารางเหมือน Excel</li><li>ใส่วันครบกำหนดและผู้รับผิดชอบ</li><li>ติ๊กเมื่อเสร็จ แล้วดูความคืบหน้าในแดชบอร์ด</li></ol></div></section>
+<section><h2>ต่างจากใช้ไฟล์ Excel อย่างไร</h2><div class="box"><p style="margin:0">To-Do ในไฟล์ Excel เปิดบนมือถือไม่สะดวกและไม่เตือนงานที่เลยกำหนด เวอร์ชันออนไลน์คงหน้าตาตารางเดิมไว้ แต่เพิ่มปฏิทิน การเตือน และใช้ได้ทุกอุปกรณ์</p>
+<p class="note" style="margin:10px 0 0">ถ้ายังอยากใช้ไฟล์ Excel ร้านเรามี <a href="/#shop">เทมเพลต Excel สำเร็จรูป</a> แบบซื้อครั้งเดียวด้วย</p></div></section>
+<section><div class="price"><div>ราคา</div><b>49 บาท</b> / 30 วัน<div class="note">หรือ 490 บาท / ปี · ทดลองใช้ฟรี 7 วันก่อนตัดสินใจ</div>
+<div class="cta" style="justify-content:center"><a class="b" href="/todo/?start=signup">เริ่มทดลองใช้ฟรี</a><a class="b o" href="https://line.me/R/ti/p/%40856tvnxs" rel="noopener">สอบถามทาง LINE</a></div></div></section>
+<section><h2>คำถามที่พบบ่อย</h2>
+<details><summary>To-Do List นี้ราคาเท่าไหร่</summary><p>ทดลองใช้ฟรี 7 วัน หลังจากนั้น 49 บาทต่อ 30 วัน หรือ 490 บาทต่อปี</p></details><details><summary>มีแบบไฟล์ Excel ไหม</summary><p>มี เทมเพลต Excel To-Do List + ปฏิทินงาน ขายแบบซื้อครั้งเดียวในหน้าร้าน หมวดเทมเพลต Excel</p></details><details><summary>ใช้ปฏิทิน ค.ศ. ได้ไหม</summary><p>ปฏิทินแสดงปี พ.ศ. ตามแบบไทย และมีวันหยุดราชการไทยให้</p></details><details><summary>ทดลองใช้ฟรีได้กี่วัน ต้องจ่ายเงินก่อนไหม</summary><p>ทดลองใช้ฟรี 7 วัน สมัครด้วยอีเมล ไม่ต้องจ่ายเงินก่อน ใช้ครบแล้วค่อยตัดสินใจว่าจะใช้ต่อหรือไม่</p></details><details><summary>ต้องติดตั้งโปรแกรมไหม ใช้บนมือถือได้หรือเปล่า</summary><p>ไม่ต้องติดตั้ง เปิดผ่านเว็บเบราว์เซอร์ได้ทั้งคอม มือถือ และแท็บเล็ต (Windows, Mac, Android, iPhone) และเพิ่มไอคอนไว้หน้าจอมือถือได้เหมือนแอป</p></details><details><summary>จ่ายเงินช่องทางไหน</summary><p>สแกน QR พร้อมเพย์ หรือโอนเข้าบัญชีธนาคาร แนบสลิปในหน้าสั่งซื้อ มีแบบรายเดือน (30 วัน) และรายปี</p></details><details><summary>ข้อมูลของเราปลอดภัยไหม</summary><p>ข้อมูลผูกกับบัญชีของคุณเท่านั้น มีสำรองข้อมูลบนคลาวด์ เปิดจากเครื่องอื่นก็ดึงข้อมูลเดิมกลับมาได้</p></details>
+</section>
+<section><h2>โปรแกรมอื่นที่ใช้คู่กันได้</h2><div class="rel"><a href="/expense-app/">บันทึกรายรับ-รายจ่าย</a><a href="/document-forms/">แบบฟอร์มเอกสาร</a><a href="/payroll-program/">คำนวณเงินเดือน</a><a href="/programs/">ดูทั้งหมด</a></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Excel Data Master</span><a href="/">หน้าแรก</a><a href="/programs/">โปรแกรมทั้งหมด</a>
+<a href="/payroll-program/">คำนวณเงินเดือน</a><a href="/stock-program/">สต๊อกสินค้า</a><a href="/expense-app/">บันทึกรายรับ-รายจ่าย</a><a href="/document-forms/">แบบฟอร์มเอกสาร</a><a href="/todo-list/">To-Do List ออนไลน์</a><a href="/cafe-pos/">POS ร้านคาเฟ่</a><a href="/invoice-program/">เปิดบิลออนไลน์</a>
+<a href="https://line.me/R/ti/p/%40856tvnxs" rel="noopener">LINE @856tvnxs</a><a href="/privacy/">นโยบายความเป็นส่วนตัว</a></div></footer>
+<script src="/assets/track.js?v=6" defer></script>
+</body></html>

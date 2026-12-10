@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>โปรแกรม POS ร้านกาแฟ ขายหน้าร้าน สูตรต่อแก้ว ตัดวัตถุดิบ ทดลองฟรี | Excel Data Master</title>
+<meta name="description" content="โปรแกรมขายหน้าร้านกาแฟ คาเฟ่ ร้านเครื่องดื่ม เมนูพร้อมตัวเลือก ออกคิว จอบาร์ สูตรต่อแก้วตัดวัตถุดิบอัตโนมัติ ใบเสร็จ 80 มม. QR พร้อมเพย์ รู้กำไรต่อแก้ว ใช้บนแท็บเล็ต">
+<link rel="canonical" href="https://exceldatamaster.com/cafe-pos/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Excel Data Master"><meta property="og:locale" content="th_TH">
+<meta property="og:title" content="โปรแกรม POS ร้านกาแฟ ขายหน้าร้าน สูตรต่อแก้ว ตัดวัตถุดิบ ทดลองฟรี"><meta property="og:description" content="โปรแกรมขายหน้าร้านกาแฟ คาเฟ่ ร้านเครื่องดื่ม เมนูพร้อมตัวเลือก ออกคิว จอบาร์ สูตรต่อแก้วตัดวัตถุดิบอัตโนมัติ ใบเสร็จ 80 มม. QR พร้อมเพย์ รู้กำไรต่อแก้ว ใช้บนแท็บเล็ต">
+<meta property="og:url" content="https://exceldatamaster.com/cafe-pos/"><meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-cafe.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.jpg"><link rel="apple-touch-icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--g:#0F8A7E;--g2:#0B6E64;--gl:#E3F4F1;--ink:#1F2A2E;--mu:#5E6B70;--ln:#E4E9EA;--bg:#F7FAF9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif}
+a{color:var(--g2)}img{max-width:100%;height:auto;display:block}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--ink)}
+.lg img{width:32px;height:32px;border-radius:8px}
+header nav{margin-left:auto;display:flex;gap:14px;font-size:.92rem}header nav a{text-decoration:none;color:var(--mu)}
+.bc{font-size:.85rem;color:var(--mu);padding:14px 0 0}.bc a{color:var(--mu)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding:22px 0 34px}
+h1{font-size:2.05rem;line-height:1.35;margin:.2em 0 .5em}
+.lead{font-size:1.08rem;color:var(--mu)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
+.b{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--g);color:#fff}
+.b.o{background:#fff;color:var(--g2);box-shadow:inset 0 0 0 1.5px var(--g)}
+.note{font-size:.88rem;color:var(--mu)}
+.shot{border-radius:14px;box-shadow:0 10px 30px rgba(15,60,55,.14);border:1px solid var(--ln);background:#fff}
+section{padding:30px 0}section h2{font-size:1.5rem;margin:0 0 16px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.f{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:16px}
+.f h3{margin:0 0 4px;font-size:1.02rem;color:var(--g2)}.f p{margin:0;color:var(--mu);font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:18px 20px}
+.box ul,.box ol{margin:0;padding-left:1.2em}
+.price{background:var(--gl);border-radius:14px;padding:22px;text-align:center}
+.price b{font-size:2rem;color:var(--g2)}
+details{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;color:var(--mu)}
+.rel{display:flex;flex-wrap:wrap;gap:10px}.rel a{background:#fff;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;text-decoration:none}
+footer{border-top:1px solid var(--ln);background:#fff;margin-top:30px;padding:22px 0;font-size:.9rem;color:var(--mu)}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--mu)}
+@media(max-width:780px){.hero,.two{grid-template-columns:1fr}h1{font-size:1.6rem}header nav{display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "POS ร้านคาเฟ่ · Excel Data Master", "description": "โปรแกรมขายหน้าร้านกาแฟ คาเฟ่ ร้านเครื่องดื่ม เมนูพร้อมตัวเลือก ออกคิว จอบาร์ สูตรต่อแก้วตัดวัตถุดิบอัตโนมัติ ใบเสร็จ 80 มม. QR พร้อมเพย์ รู้กำไรต่อแก้ว ใช้บนแท็บเล็ต", "url": "https://exceldatamaster.com/cafe-pos/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Windows, macOS, Android, iOS", "inLanguage": "th", "image": "https://exceldatamaster.com/assets/shop/ui-cafe.webp", "offers": {"@type": "Offer", "price": "149", "priceCurrency": "THB", "description": "ทดลองใช้ฟรี 7 วัน แล้ว 149 บาท / 30 วัน", "url": "https://exceldatamaster.com/cafe/"}, "publisher": {"@type": "Organization", "name": "Excel Data Master", "url": "https://exceldatamaster.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "โปรแกรม POS ร้านกาแฟนี้ฟรีไหม", "acceptedAnswer": {"@type": "Answer", "text": "ทดลองใช้ฟรี 7 วัน หลังจากนั้น 149 บาทต่อ 30 วัน หรือ 1,490 บาทต่อปี ไม่มีค่าเครื่องหรือค่าติดตั้ง"}}, {"@type": "Question", "name": "ต้องซื้อเครื่อง POS ไหม", "acceptedAnswer": {"@type": "Answer", "text": "ไม่ต้อง ใช้แท็บเล็ต มือถือ หรือคอมที่มีอยู่ ถ้าต้องการพิมพ์ใบเสร็จใช้เครื่องพิมพ์ความร้อน 80 มม. ได้"}}, {"@type": "Question", "name": "ร้านอาหารตามสั่งใช้ได้ไหม", "acceptedAnswer": {"@type": "Answer", "text": "แนะนำระบบร้านอาหารตามสั่งของเรา ที่ออกแบบมาสำหรับเลือกเนื้อ เผ็ด และโต๊ะโดยเฉพาะ"}}, {"@type": "Question", "name": "ทดลองใช้ฟรีได้กี่วัน ต้องจ่ายเงินก่อนไหม", "acceptedAnswer": {"@type": "Answer", "text": "ทดลองใช้ฟรี 7 วัน สมัครด้วยอีเมล ไม่ต้องจ่ายเงินก่อน ใช้ครบแล้วค่อยตัดสินใจว่าจะใช้ต่อหรือไม่"}}, {"@type": "Question", "name": "ต้องติดตั้งโปรแกรมไหม ใช้บนมือถือได้หรือเปล่า", "acceptedAnswer": {"@type": "Answer", "text": "ไม่ต้องติดตั้ง เปิดผ่านเว็บเบราว์เซอร์ได้ทั้งคอม มือถือ และแท็บเล็ต (Windows, Mac, Android, iPhone) และเพิ่มไอคอนไว้หน้าจอมือถือได้เหมือนแอป"}}, {"@type": "Question", "name": "จ่ายเงินช่องทางไหน", "acceptedAnswer": {"@type": "Answer", "text": "สแกน QR พร้อมเพย์ หรือโอนเข้าบัญชีธนาคาร แนบสลิปในหน้าสั่งซื้อ มีแบบรายเดือน (30 วัน) และรายปี"}}, {"@type": "Question", "name": "ข้อมูลของเราปลอดภัยไหม", "acceptedAnswer": {"@type": "Answer", "text": "ข้อมูลผูกกับบัญชีของคุณเท่านั้น มีสำรองข้อมูลบนคลาวด์ เปิดจากเครื่องอื่นก็ดึงข้อมูลเดิมกลับมาได้"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "หน้าแรก", "item": "https://exceldatamaster.com/"}, {"@type": "ListItem", "position": 2, "name": "โปรแกรมทั้งหมด", "item": "https://exceldatamaster.com/programs/"}, {"@type": "ListItem", "position": 3, "name": "POS ร้านคาเฟ่", "item": "https://exceldatamaster.com/cafe-pos/"}]}</script>
+</head>
+<body>
+<header><div class="w"><a class="lg" href="/"><img src="/assets/logo.jpg" alt="Excel Data Master" width="32" height="32">Excel Data Master</a>
+<nav><a href="/programs/">โปรแกรมทั้งหมด</a><a href="/#tools">ระบบออนไลน์</a><a href="/#shop">เทมเพลต Excel</a><a href="/free/">ของฟรี</a></nav></div></header>
+<main class="w">
+<div class="bc"><a href="/">หน้าแรก</a> › <a href="/programs/">โปรแกรมทั้งหมด</a> › POS ร้านคาเฟ่</div>
+<div class="hero"><div><h1>โปรแกรม POS ร้านกาแฟ ขายหน้าร้าน รู้กำไรต่อแก้ว</h1><p class="lead">ขายดีแต่ไม่รู้ว่ากำไรจริงเท่าไหร่ ระบบ POS คาเฟ่ช่วยขายหน้าร้านให้เร็ว ส่งออเดอร์เข้าจอบาร์ ตัดวัตถุดิบตามสูตรทุกแก้ว และสรุปต้นทุน กำไร ยอดขายรายวันให้อัตโนมัติ</p>
+<div class="cta"><a class="b" href="/cafe/?start=signup">ทดลองใช้ฟรี 7 วัน</a><a class="b o" href="/cafe/">ดูหน้าระบบ</a></div>
+<p class="note">ไม่ต้องติดตั้ง · ใช้ได้ทั้งคอมและมือถือ · ภาษาไทยทั้งระบบ · เริ่ม 149 บาท/30 วัน</p></div>
+<img class="shot" src="/assets/shop/ui-cafe.webp?v=3" alt="ตัวอย่างหน้าจอPOS ร้านคาเฟ่ Excel Data Master" width="1280" height="800"></div>
+<section><h2>ทำอะไรได้บ้าง</h2><div class="fg">
+<div class="f"><h3>เมนู + ตัวเลือก</h3><p>ร้อน/เย็น/ปั่น หวานน้อย เพิ่มช็อต ท็อปปิ้ง ตั้งราคาเพิ่มได้</p></div><div class="f"><h3>คิว + จอบาร์</h3><p>ออกเลขคิว ส่งออเดอร์เข้าจอบาร์ บาริสต้ากดเสร็จทีละแก้ว</p></div><div class="f"><h3>สูตรต่อแก้ว</h3><p>ตั้งสูตรแต่ละเมนู ขายแล้วตัดวัตถุดิบในสต๊อกให้เอง</p></div><div class="f"><h3>ต้นทุน กำไรต่อแก้ว</h3><p>รู้ต้นทุนวัตถุดิบและกำไรของทุกเมนู</p></div><div class="f"><h3>เปิด/ปิดกะ นับเงิน</h3><p>เปิดกะใส่เงินทอน ปิดกะนับเงินเทียบยอดขาย</p></div><div class="f"><h3>ใบเสร็จ 80 มม. + QR</h3><p>พิมพ์ใบเสร็จเครื่องพิมพ์ความร้อน รับเงินผ่าน QR พร้อมเพย์</p></div>
+</div></section>
+<section class="two"><div class="box"><h2>เหมาะกับใคร</h2><ul><li>ร้านกาแฟ คาเฟ่ ร้านชาไข่มุก</li><li>ร้านเครื่องดื่ม ร้านเบเกอรี่</li><li>ร้านอาหารเล็กที่ขายหน้าร้าน</li><li>ร้านเปิดใหม่ที่ยังไม่อยากจ่ายค่า POS แพง</li></ul></div>
+<div class="box"><h2>เริ่มใช้ใน 4 ขั้น</h2><ol><li>สมัครทดลองใช้ด้วยอีเมล</li><li>ใส่เมนูและราคา (หรือใช้ข้อมูลตัวอย่าง)</li><li>ตั้งสูตรวัตถุดิบต่อแก้ว</li><li>ขายหน้าร้านได้ทันทีบนแท็บเล็ต มือถือ หรือคอม</li></ol></div></section>
+<section><h2>ต่างจากใช้ไฟล์ Excel อย่างไร</h2><div class="box"><p style="margin:0">จดยอดขายในสมุดหรือ Excel ไม่รู้ว่าวัตถุดิบเหลือเท่าไหร่และกำไรแต่ละเมนูเท่าไหร่ POS คาเฟ่คำนวณให้ทุกแก้ว ไม่ต้องสรุปเองตอนปิดร้าน</p>
+<p class="note" style="margin:10px 0 0">ถ้ายังอยากใช้ไฟล์ Excel ร้านเรามี <a href="/#shop">เทมเพลต Excel สำเร็จรูป</a> แบบซื้อครั้งเดียวด้วย</p></div></section>
+<section><div class="price"><div>ราคา</div><b>149 บาท</b> / 30 วัน<div class="note">หรือ 1,490 บาท / ปี · ทดลองใช้ฟรี 7 วันก่อนตัดสินใจ</div>
+<div class="cta" style="justify-content:center"><a class="b" href="/cafe/?start=signup">เริ่มทดลองใช้ฟรี</a><a class="b o" href="https://line.me/R/ti/p/%40856tvnxs" rel="noopener">สอบถามทาง LINE</a></div></div></section>
+<section><h2>คำถามที่พบบ่อย</h2>
+<details><summary>โปรแกรม POS ร้านกาแฟนี้ฟรีไหม</summary><p>ทดลองใช้ฟรี 7 วัน หลังจากนั้น 149 บาทต่อ 30 วัน หรือ 1,490 บาทต่อปี ไม่มีค่าเครื่องหรือค่าติดตั้ง</p></details><details><summary>ต้องซื้อเครื่อง POS ไหม</summary><p>ไม่ต้อง ใช้แท็บเล็ต มือถือ หรือคอมที่มีอยู่ ถ้าต้องการพิมพ์ใบเสร็จใช้เครื่องพิมพ์ความร้อน 80 มม. ได้</p></details><details><summary>ร้านอาหารตามสั่งใช้ได้ไหม</summary><p>แนะนำระบบร้านอาหารตามสั่งของเรา ที่ออกแบบมาสำหรับเลือกเนื้อ เผ็ด และโต๊ะโดยเฉพาะ</p></details><details><summary>ทดลองใช้ฟรีได้กี่วัน ต้องจ่ายเงินก่อนไหม</summary><p>ทดลองใช้ฟรี 7 วัน สมัครด้วยอีเมล ไม่ต้องจ่ายเงินก่อน ใช้ครบแล้วค่อยตัดสินใจว่าจะใช้ต่อหรือไม่</p></details><details><summary>ต้องติดตั้งโปรแกรมไหม ใช้บนมือถือได้หรือเปล่า</summary><p>ไม่ต้องติดตั้ง เปิดผ่านเว็บเบราว์เซอร์ได้ทั้งคอม มือถือ และแท็บเล็ต (Windows, Mac, Android, iPhone) และเพิ่มไอคอนไว้หน้าจอมือถือได้เหมือนแอป</p></details><details><summary>จ่ายเงินช่องทางไหน</summary><p>สแกน QR พร้อมเพย์ หรือโอนเข้าบัญชีธนาคาร แนบสลิปในหน้าสั่งซื้อ มีแบบรายเดือน (30 วัน) และรายปี</p></details><details><summary>ข้อมูลของเราปลอดภัยไหม</summary><p>ข้อมูลผูกกับบัญชีของคุณเท่านั้น มีสำรองข้อมูลบนคลาวด์ เปิดจากเครื่องอื่นก็ดึงข้อมูลเดิมกลับมาได้</p></details>
+</section>
+<section><h2>โปรแกรมอื่นที่ใช้คู่กันได้</h2><div class="rel"><a href="/stock-program/">สต๊อกสินค้า</a><a href="/payroll-program/">คำนวณเงินเดือน</a><a href="/invoice-program/">เปิดบิลออนไลน์</a><a href="/programs/">ดูทั้งหมด</a></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Excel Data Master</span><a href="/">หน้าแรก</a><a href="/programs/">โปรแกรมทั้งหมด</a>
+<a href="/payroll-program/">คำนวณเงินเดือน</a><a href="/stock-program/">สต๊อกสินค้า</a><a href="/expense-app/">บันทึกรายรับ-รายจ่าย</a><a href="/document-forms/">แบบฟอร์มเอกสาร</a><a href="/todo-list/">To-Do List ออนไลน์</a><a href="/cafe-pos/">POS ร้านคาเฟ่</a><a href="/invoice-program/">เปิดบิลออนไลน์</a>
+<a href="https://line.me/R/ti/p/%40856tvnxs" rel="noopener">LINE @856tvnxs</a><a href="/privacy/">นโยบายความเป็นส่วนตัว</a></div></footer>
+<script src="/assets/track.js?v=6" defer></script>
+</body></html>

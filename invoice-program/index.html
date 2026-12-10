@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>โปรแกรมออกใบกำกับภาษี เปิดบิล ใบเสร็จ ใบเสนอราคา ออนไลน์ ทดลองฟรี | Excel Data Master</title>
+<meta name="description" content="โปรแกรมเปิดบิลออนไลน์ ออกใบเสนอราคา ใบแจ้งหนี้ ใบกำกับภาษี ใบเสร็จรับเงิน ใบวางบิล ใบลดหนี้ คำนวณ VAT และหัก ณ ที่จ่ายอัตโนมัติ พิมพ์ A4 หรือส่ง PDF ทดลองฟรี 7 วัน">
+<link rel="canonical" href="https://exceldatamaster.com/invoice-program/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Excel Data Master"><meta property="og:locale" content="th_TH">
+<meta property="og:title" content="โปรแกรมออกใบกำกับภาษี เปิดบิล ใบเสร็จ ใบเสนอราคา ออนไลน์ ทดลองฟรี"><meta property="og:description" content="โปรแกรมเปิดบิลออนไลน์ ออกใบเสนอราคา ใบแจ้งหนี้ ใบกำกับภาษี ใบเสร็จรับเงิน ใบวางบิล ใบลดหนี้ คำนวณ VAT และหัก ณ ที่จ่ายอัตโนมัติ พิมพ์ A4 หรือส่ง PDF ทดลองฟรี 7 วัน">
+<meta property="og:url" content="https://exceldatamaster.com/invoice-program/"><meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-bill.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.jpg"><link rel="apple-touch-icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--g:#0F8A7E;--g2:#0B6E64;--gl:#E3F4F1;--ink:#1F2A2E;--mu:#5E6B70;--ln:#E4E9EA;--bg:#F7FAF9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif}
+a{color:var(--g2)}img{max-width:100%;height:auto;display:block}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--ink)}
+.lg img{width:32px;height:32px;border-radius:8px}
+header nav{margin-left:auto;display:flex;gap:14px;font-size:.92rem}header nav a{text-decoration:none;color:var(--mu)}
+.bc{font-size:.85rem;color:var(--mu);padding:14px 0 0}.bc a{color:var(--mu)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding:22px 0 34px}
+h1{font-size:2.05rem;line-height:1.35;margin:.2em 0 .5em}
+.lead{font-size:1.08rem;color:var(--mu)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
+.b{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--g);color:#fff}
+.b.o{background:#fff;color:var(--g2);box-shadow:inset 0 0 0 1.5px var(--g)}
+.note{font-size:.88rem;color:var(--mu)}
+.shot{border-radius:14px;box-shadow:0 10px 30px rgba(15,60,55,.14);border:1px solid var(--ln);background:#fff}
+section{padding:30px 0}section h2{font-size:1.5rem;margin:0 0 16px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.f{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:16px}
+.f h3{margin:0 0 4px;font-size:1.02rem;color:var(--g2)}.f p{margin:0;color:var(--mu);font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:18px 20px}
+.box ul,.box ol{margin:0;padding-left:1.2em}
+.price{background:var(--gl);border-radius:14px;padding:22px;text-align:center}
+.price b{font-size:2rem;color:var(--g2)}
+details{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;color:var(--mu)}
+.rel{display:flex;flex-wrap:wrap;gap:10px}.rel a{background:#fff;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;text-decoration:none}
+footer{border-top:1px solid var(--ln);background:#fff;margin-top:30px;padding:22px 0;font-size:.9rem;color:var(--mu)}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--mu)}
+@media(max-width:780px){.hero,.two{grid-template-columns:1fr}h1{font-size:1.6rem}header nav{display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "เปิดบิลออนไลน์ · Excel Data Master", "description": "โปรแกรมเปิดบิลออนไลน์ ออกใบเสนอราคา ใบแจ้งหนี้ ใบกำกับภาษี ใบเสร็จรับเงิน ใบวางบิล ใบลดหนี้ คำนวณ VAT และหัก ณ ที่จ่ายอัตโนมัติ พิมพ์ A4 หรือส่ง PDF ทดลองฟรี 7 วัน", "url": "https://exceldatamaster.com/invoice-program/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Windows, macOS, Android, iOS", "inLanguage": "th", "image": "https://exceldatamaster.com/assets/shop/ui-billform.webp", "offers": {"@type": "Offer", "price": "149", "priceCurrency": "THB", "description": "ทดลองใช้ฟรี 7 วัน แล้ว 149 บาท / 30 วัน", "url": "https://exceldatamaster.com/bill/"}, "publisher": {"@type": "Organization", "name": "Excel Data Master", "url": "https://exceldatamaster.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "โปรแกรมออกใบกำกับภาษีนี้ฟรีไหม", "acceptedAnswer": {"@type": "Answer", "text": "ทดลองใช้ฟรี 7 วัน หลังจากนั้น 149 บาทต่อ 30 วัน หรือ 1,490 บาทต่อปี"}}, {"@type": "Question", "name": "ใช้ร่วมกับสต๊อกและบัญชีได้ไหม", "acceptedAnswer": {"@type": "Answer", "text": "ได้ เลือก “ระบบร้านค้า (บิล + สต๊อก + บัญชี)” 249 บาท ออกบิลแล้วตัดสต๊อกและลงลูกหนี้ให้อัตโนมัติ"}}, {"@type": "Question", "name": "ร้านที่ไม่ได้จด VAT ใช้ได้ไหม", "acceptedAnswer": {"@type": "Answer", "text": "ได้ ปิด VAT แล้วออกใบเสร็จรับเงิน ใบเสนอราคา ใบแจ้งหนี้ธรรมดาได้"}}, {"@type": "Question", "name": "ทดลองใช้ฟรีได้กี่วัน ต้องจ่ายเงินก่อนไหม", "acceptedAnswer": {"@type": "Answer", "text": "ทดลองใช้ฟรี 7 วัน สมัครด้วยอีเมล ไม่ต้องจ่ายเงินก่อน ใช้ครบแล้วค่อยตัดสินใจว่าจะใช้ต่อหรือไม่"}}, {"@type": "Question", "name": "ต้องติดตั้งโปรแกรมไหม ใช้บนมือถือได้หรือเปล่า", "acceptedAnswer": {"@type": "Answer", "text": "ไม่ต้องติดตั้ง เปิดผ่านเว็บเบราว์เซอร์ได้ทั้งคอม มือถือ และแท็บเล็ต (Windows, Mac, Android, iPhone) และเพิ่มไอคอนไว้หน้าจอมือถือได้เหมือนแอป"}}, {"@type": "Question", "name": "จ่ายเงินช่องทางไหน", "acceptedAnswer": {"@type": "Answer", "text": "สแกน QR พร้อมเพย์ หรือโอนเข้าบัญชีธนาคาร แนบสลิปในหน้าสั่งซื้อ มีแบบรายเดือน (30 วัน) และรายปี"}}, {"@type": "Question", "name": "ข้อมูลของเราปลอดภัยไหม", "acceptedAnswer": {"@type": "Answer", "text": "ข้อมูลผูกกับบัญชีของคุณเท่านั้น มีสำรองข้อมูลบนคลาวด์ เปิดจากเครื่องอื่นก็ดึงข้อมูลเดิมกลับมาได้"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "หน้าแรก", "item": "https://exceldatamaster.com/"}, {"@type": "ListItem", "position": 2, "name": "โปรแกรมทั้งหมด", "item": "https://exceldatamaster.com/programs/"}, {"@type": "ListItem", "position": 3, "name": "เปิดบิลออนไลน์", "item": "https://exceldatamaster.com/invoice-program/"}]}</script>
+</head>
+<body>
+<header><div class="w"><a class="lg" href="/"><img src="/assets/logo.jpg" alt="Excel Data Master" width="32" height="32">Excel Data Master</a>
+<nav><a href="/programs/">โปรแกรมทั้งหมด</a><a href="/#tools">ระบบออนไลน์</a><a href="/#shop">เทมเพลต Excel</a><a href="/free/">ของฟรี</a></nav></div></header>
+<main class="w">
+<div class="bc"><a href="/">หน้าแรก</a> › <a href="/programs/">โปรแกรมทั้งหมด</a> › เปิดบิลออนไลน์</div>
+<div class="hero"><div><h1>โปรแกรมเปิดบิล ออกใบกำกับภาษี ใบเสร็จ ใบเสนอราคา ออนไลน์</h1><p class="lead">ออกบิลใน Word หรือ Excel ต้องคอยแก้เลขที่ คิด VAT และพิมพ์ตัวหนังสือจำนวนเงินเอง โปรแกรมเปิดบิลออนไลน์ทำให้ครบทุกขั้น ตั้งแต่ใบเสนอราคา ใบแจ้งหนี้ จนถึงใบเสร็จ ในไม่กี่คลิก</p>
+<div class="cta"><a class="b" href="/bill/?start=signup">ทดลองใช้ฟรี 7 วัน</a><a class="b o" href="/bill/">ดูหน้าระบบ</a></div>
+<p class="note">ไม่ต้องติดตั้ง · ใช้ได้ทั้งคอมและมือถือ · ภาษาไทยทั้งระบบ · เริ่ม 149 บาท/30 วัน</p></div>
+<img class="shot" src="/assets/shop/ui-billform.webp?v=3" alt="ตัวอย่างหน้าจอเปิดบิลออนไลน์ Excel Data Master" width="1280" height="800"></div>
+<section><h2>ทำอะไรได้บ้าง</h2><div class="fg">
+<div class="f"><h3>เอกสารครบชุด</h3><p>ใบเสนอราคา ใบแจ้งหนี้ ใบกำกับภาษี ใบเสร็จ ใบวางบิล ใบลดหนี้/เพิ่มหนี้</p></div><div class="f"><h3>VAT + หัก ณ ที่จ่าย</h3><p>คำนวณภาษีมูลค่าเพิ่ม 7% และหัก ณ ที่จ่ายให้อัตโนมัติ</p></div><div class="f"><h3>แปลงเอกสารต่อเนื่อง</h3><p>ใบเสนอราคา → ใบแจ้งหนี้ → รับเงิน ไม่ต้องพิมพ์ข้อมูลซ้ำ</p></div><div class="f"><h3>พิมพ์ A4 / ส่ง PDF</h3><p>ต้นฉบับ + สำเนา ใส่โลโก้ร้าน ส่ง PDF ทาง LINE ได้</p></div><div class="f"><h3>ภาษาอังกฤษ + สกุลเงิน</h3><p>ออกใบเสนอราคา/ใบแจ้งหนี้ภาษาอังกฤษ เลือกสกุลเงินต่างประเทศได้</p></div><div class="f"><h3>จำราคาลูกค้า</h3><p>จำราคาที่เคยขายให้ลูกค้าแต่ละราย และส่วนลดประจำ</p></div>
+</div></section>
+<section class="two"><div class="box"><h2>เหมาะกับใคร</h2><ul><li>ร้านค้า ธุรกิจซื้อมาขายไป</li><li>งานบริการ ช่าง ผู้รับเหมา ฟรีแลนซ์</li><li>บริษัทที่จด VAT ต้องออกใบกำกับภาษี</li><li>ร้านที่ส่งเอกสารให้สำนักงานบัญชีทุกเดือน</li></ul></div>
+<div class="box"><h2>เริ่มใช้ใน 4 ขั้น</h2><ol><li>สมัครทดลองใช้ด้วยอีเมล</li><li>ใส่ข้อมูลร้าน โลโก้ เลขผู้เสียภาษี</li><li>เลือกชนิดเอกสาร เพิ่มลูกค้าและรายการ</li><li>พิมพ์หรือส่ง PDF ให้ลูกค้า แล้วกดรับเงินเมื่อได้รับชำระ</li></ol></div></section>
+<section><h2>ต่างจากใช้ไฟล์ Excel อย่างไร</h2><div class="box"><p style="margin:0">เทมเพลตบิลใน Excel ใช้ได้ดีตอนเริ่ม แต่เมื่อบิลเยอะจะหาย้อนหลังยาก เลขที่ซ้ำ และไม่รู้ว่าลูกค้าคนไหนค้างจ่าย โปรแกรมเปิดบิลออนไลน์ติดตามสถานะรับเงินให้ทุกใบ</p>
+<p class="note" style="margin:10px 0 0">ถ้ายังอยากใช้ไฟล์ Excel ร้านเรามี <a href="/#shop">เทมเพลต Excel สำเร็จรูป</a> แบบซื้อครั้งเดียวด้วย</p></div></section>
+<section><div class="price"><div>ราคา</div><b>149 บาท</b> / 30 วัน<div class="note">หรือ 1,490 บาท / ปี · ทดลองใช้ฟรี 7 วันก่อนตัดสินใจ</div>
+<div class="cta" style="justify-content:center"><a class="b" href="/bill/?start=signup">เริ่มทดลองใช้ฟรี</a><a class="b o" href="https://line.me/R/ti/p/%40856tvnxs" rel="noopener">สอบถามทาง LINE</a></div></div></section>
+<section><h2>คำถามที่พบบ่อย</h2>
+<details><summary>โปรแกรมออกใบกำกับภาษีนี้ฟรีไหม</summary><p>ทดลองใช้ฟรี 7 วัน หลังจากนั้น 149 บาทต่อ 30 วัน หรือ 1,490 บาทต่อปี</p></details><details><summary>ใช้ร่วมกับสต๊อกและบัญชีได้ไหม</summary><p>ได้ เลือก “ระบบร้านค้า (บิล + สต๊อก + บัญชี)” 249 บาท ออกบิลแล้วตัดสต๊อกและลงลูกหนี้ให้อัตโนมัติ</p></details><details><summary>ร้านที่ไม่ได้จด VAT ใช้ได้ไหม</summary><p>ได้ ปิด VAT แล้วออกใบเสร็จรับเงิน ใบเสนอราคา ใบแจ้งหนี้ธรรมดาได้</p></details><details><summary>ทดลองใช้ฟรีได้กี่วัน ต้องจ่ายเงินก่อนไหม</summary><p>ทดลองใช้ฟรี 7 วัน สมัครด้วยอีเมล ไม่ต้องจ่ายเงินก่อน ใช้ครบแล้วค่อยตัดสินใจว่าจะใช้ต่อหรือไม่</p></details><details><summary>ต้องติดตั้งโปรแกรมไหม ใช้บนมือถือได้หรือเปล่า</summary><p>ไม่ต้องติดตั้ง เปิดผ่านเว็บเบราว์เซอร์ได้ทั้งคอม มือถือ และแท็บเล็ต (Windows, Mac, Android, iPhone) และเพิ่มไอคอนไว้หน้าจอมือถือได้เหมือนแอป</p></details><details><summary>จ่ายเงินช่องทางไหน</summary><p>สแกน QR พร้อมเพย์ หรือโอนเข้าบัญชีธนาคาร แนบสลิปในหน้าสั่งซื้อ มีแบบรายเดือน (30 วัน) และรายปี</p></details><details><summary>ข้อมูลของเราปลอดภัยไหม</summary><p>ข้อมูลผูกกับบัญชีของคุณเท่านั้น มีสำรองข้อมูลบนคลาวด์ เปิดจากเครื่องอื่นก็ดึงข้อมูลเดิมกลับมาได้</p></details>
+</section>
+<section><h2>โปรแกรมอื่นที่ใช้คู่กันได้</h2><div class="rel"><a href="/stock-program/">สต๊อกสินค้า</a><a href="/document-forms/">แบบฟอร์มเอกสาร</a><a href="/payroll-program/">คำนวณเงินเดือน</a><a href="/programs/">ดูทั้งหมด</a></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Excel Data Master</span><a href="/">หน้าแรก</a><a href="/programs/">โปรแกรมทั้งหมด</a>
+<a href="/payroll-program/">คำนวณเงินเดือน</a><a href="/stock-program/">สต๊อกสินค้า</a><a href="/expense-app/">บันทึกรายรับ-รายจ่าย</a><a href="/document-forms/">แบบฟอร์มเอกสาร</a><a href="/todo-list/">To-Do List ออนไลน์</a><a href="/cafe-pos/">POS ร้านคาเฟ่</a><a href="/invoice-program/">เปิดบิลออนไลน์</a>
+<a href="https://line.me/R/ti/p/%40856tvnxs" rel="noopener">LINE @856tvnxs</a><a href="/privacy/">นโยบายความเป็นส่วนตัว</a></div></footer>
+<script src="/assets/track.js?v=6" defer></script>
+</body></html>

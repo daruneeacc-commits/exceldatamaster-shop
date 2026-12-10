@@ -651,7 +651,7 @@ header.top .head-actions{margin-left:auto;display:flex;align-items:center;gap:10
 
 /* ท้ายเว็บ */
 .ft{border-top:1px solid var(--line);padding:48px 0 0;background:var(--bg)}
-.ft-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.ft-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:28px}
 .ft-in h4{font-size:.95rem;margin-bottom:10px}
 .ft-in a,.ft-in span{display:block;color:var(--muted);text-decoration:none;padding:3px 0;font-size:.93rem}
 .ft-in a:hover{color:var(--brand)}
@@ -1095,6 +1095,7 @@ header.top .logo span{white-space:nowrap}
   <footer class="ft"><div class="wrap ft-in">
     <div class="ft-brand"><a class="logo" href="#top"><img class="logo-img" src="/assets/shop/avatar.webp" alt=""><span>Excel Data Master</span></a><p>เทมเพลต Excel และระบบร้านค้าออนไลน์สำหรับธุรกิจไทย</p></div>
     <div><h4>เมนู</h4><a href="#tools">ระบบออนไลน์</a><a href="#shop">เทมเพลต Excel</a><a href="/course/">คอร์สออนไลน์</a><a href="/free/">🎁 ของฟรี</a><a href="/form/">แบบฟอร์มออนไลน์</a><a href="#pricing">ราคา</a><a href="#how">วิธีสั่งซื้อ</a><a href="/privacy/">นโยบายความเป็นส่วนตัว</a></div>
+    <div><h4>โปรแกรมยอดนิยม</h4><a href="/invoice-program/">โปรแกรมออกใบกำกับภาษี</a><a href="/stock-program/">ระบบสต๊อกสินค้า</a><a href="/payroll-program/">โปรแกรมเงินเดือน</a><a href="/cafe-pos/">POS ร้านกาแฟ</a><a href="/expense-app/">บันทึกรายรับรายจ่าย</a><a href="/document-forms/">แบบฟอร์มใบสำคัญจ่าย</a><a href="/todo-list/">To-Do List ออนไลน์</a><a href="/programs/">ดูโปรแกรมทั้งหมด</a></div>
     <div><h4>ติดต่อ</h4><a href="https://line.me/R/ti/p/%40856tvnxs" target="_blank" rel="noopener">LINE @856tvnxs</a><a href="https://www.facebook.com/Exceldatamaster" target="_blank" rel="noopener">เพจ Facebook</a></div>
     <div><h4>ชำระเงิน</h4><span>พร้อมเพย์ (สแกน QR)</span><span>โอนเข้า กสิกรไทย (KBank)</span></div>
   </div><div class="wrap ft-bot"><span>© 2026 Excel Data Master</span><button class="link-btn" id="ownerLink">หลังร้าน (เจ้าของร้าน)</button></div></footer>
@@ -1511,6 +1512,7 @@ function render(){
   <footer class="ft"><div class="wrap ft-in">
     <div class="ft-brand"><a class="logo" href="#top">${s.avatar?`<img class="logo-img" src="${esc(s.avatar)}" alt="">`:""}<span>${esc(s.name)}</span></a><p>เทมเพลต Excel และระบบร้านค้าออนไลน์สำหรับธุรกิจไทย</p></div>
     <div><h4>เมนู</h4><a href="#tools">ระบบออนไลน์</a><a href="#shop">เทมเพลต Excel</a><a href="/course/">คอร์สออนไลน์</a><a href="/free/">🎁 ของฟรี</a><a href="/form/">แบบฟอร์มออนไลน์</a><a href="#pricing">ราคา</a><a href="#how">วิธีสั่งซื้อ</a><a href="${base}privacy/">นโยบายความเป็นส่วนตัว</a></div>
+    <div><h4>โปรแกรมยอดนิยม</h4><a href="/invoice-program/">โปรแกรมออกใบกำกับภาษี</a><a href="/stock-program/">ระบบสต๊อกสินค้า</a><a href="/payroll-program/">โปรแกรมเงินเดือน</a><a href="/cafe-pos/">POS ร้านกาแฟ</a><a href="/expense-app/">บันทึกรายรับรายจ่าย</a><a href="/document-forms/">แบบฟอร์มใบสำคัญจ่าย</a><a href="/todo-list/">To-Do List ออนไลน์</a><a href="/programs/">ดูโปรแกรมทั้งหมด</a></div>
     <div><h4>ติดต่อ</h4><a href="${lineUrl}" target="_blank" rel="noopener">LINE ${esc(lineId)}</a>${s.fb?`<a href="${esc(s.fb)}" target="_blank" rel="noopener">เพจ Facebook</a>`:""}</div>
     <div><h4>ชำระเงิน</h4><span>พร้อมเพย์ (สแกน QR)</span>${s.bankName?`<span>โอนเข้า ${esc(s.bankName)}</span>`:""}</div>
   </div><div class="wrap ft-bot"><span>© ${new Date().getFullYear()} ${esc(s.name)}</span><button class="link-btn" id="ownerLink">หลังร้าน (เจ้าของร้าน)</button></div></footer>

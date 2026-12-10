@@ -1,33 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://exceldatamaster.com/</loc><lastmod>2026-10-10</lastmod><priority>1.0</priority></url>
-  <url><loc>https://exceldatamaster.com/bill/</loc><lastmod>2026-10-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://exceldatamaster.com/stock/</loc><lastmod>2026-10-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://exceldatamaster.com/cafe/</loc><lastmod>2026-10-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://exceldatamaster.com/booking/</loc><lastmod>2026-10-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://exceldatamaster.com/cafe-pos/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://exceldatamaster.com/document-forms/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://exceldatamaster.com/expense-app/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://exceldatamaster.com/invoice-program/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://exceldatamaster.com/payroll-program/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://exceldatamaster.com/programs/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://exceldatamaster.com/stock-program/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://exceldatamaster.com/todo-list/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
   <url><loc>https://exceldatamaster.com/account/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/payroll/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/todo/</loc><lastmod>2026-10-12</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/finance/</loc><lastmod>2026-10-12</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/time/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/sales/</loc><lastmod>2026-10-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/orders/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/pos/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/spend/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/goals/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/plan/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/pet/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/loan/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/due/</loc></url>
-  <url><loc>https://exceldatamaster.com/petbook/</loc></url>
-  <url><loc>https://exceldatamaster.com/free/</loc></url>
-  <url><loc>https://exceldatamaster.com/form/</loc></url>
-  <url><loc>https://exceldatamaster.com/hr/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/app/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://exceldatamaster.com/att/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://exceldatamaster.com/app/</loc><lastmod>2026-10-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://exceldatamaster.com/bill/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/biz/guide/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/biz/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/booking/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/cafe/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/check/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/course/c02/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/course/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/daily/guide/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/daily/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/due/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/finance/</loc><lastmod>2026-10-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/form/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/free/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/goals/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/hr/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/lifeplan/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/loan/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/orders/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/payroll/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/pet/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/petbook/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/plan/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/plan2570/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/planner2570/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/pos/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://exceldatamaster.com/privacy/</loc><lastmod>2026-10-10</lastmod><priority>0.3</priority></url>
-  <url><loc>https://exceldatamaster.com/check/</loc></url>
-  <url><loc>https://exceldatamaster.com/spend/guide/</loc></url>
-  <url><loc>https://exceldatamaster.com/course/</loc></url>
-  <url><loc>https://exceldatamaster.com/course/c02/</loc></url>
+  <url><loc>https://exceldatamaster.com/sale/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/sales/</loc><lastmod>2026-10-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/spend/guide/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/spend/</loc><lastmod>2026-10-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/stock/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/tamsang/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/time/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://exceldatamaster.com/todo/</loc><lastmod>2026-10-12</lastmod><priority>0.8</priority></url>
 </urlset>
