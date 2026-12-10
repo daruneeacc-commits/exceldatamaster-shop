@@ -281,13 +281,68 @@
     if (need) {
       if (!bar) { bar = document.createElement("div"); var hd = document.querySelector("header.top"); hd.parentNode.insertBefore(bar, hd.nextSibling); }
       bar.className = "edm-bar" + (ex ? "" : " warn");
-      bar.innerHTML = (ex ? "บัญชีหมดอายุแล้ว · ต่ออายุหรือสั่งซื้อเพื่อใช้งานต่อ"
+      // 10 ธ.ค.: ทดลองใช้ (ยังไม่หมดอายุ) = แถบนับถอยหลัง + ปุ่ม "ใช้ต่อ" (หน้าสั่งซื้อเดิม renewUrl) + ปุ่มเชื่อม LINE · สมาชิกที่จ่ายแล้ว/หมดอายุ = ข้อความเดิมทุกตัวอักษร
+      if (tri && !ex) bar.innerHTML = trialBarHtml(left, nar);
+      else bar.innerHTML = (ex ? "บัญชีหมดอายุแล้ว · ต่ออายุหรือสั่งซื้อเพื่อใช้งานต่อ"
         : tri ? (nar ? "🎁 ฟรีถึง " + thDate(expAt()) + " · ต่อไป " + priceTxt().replace(" หรือ ", " / ").replace(" บาท / ปี", " ต่อปี") : "🎁 ทดลองใช้ฟรีถึง " + thDate(expAt()) + " (เหลือ " + left + " วัน) · ครบแล้ว " + priceTxt())
         : "บัญชีของคุณจะหมดอายุใน " + left + " วัน (" + thDate(expAt()) + ")") +
         ' <a class="edm-btn" href="' + esc(renewUrl()) + '" target="_blank" rel="noopener">' + (tri ? "🛒 สั่งซื้อ" : "ต่ออายุสมาชิก") + '</a>';
       bar.className = "edm-bar" + (ex ? "" : " warn") + (tri && !ex && left > 3 ? " soft" : "");
+      if (tri && !ex) lineBind(bar);
     } else if (bar) { bar.remove(); bar = null; }
     markFree();
+  }
+  /* ---------- 10 ธ.ค.: นับถอยหลังทดลองใช้ + เชื่อม LINE รับแจ้งเตือน (เฉพาะผู้ใช้สถานะทดลองใช้) ----------
+     NOTIFY_API = ลิงก์ /exec ของ Apps Script "EDM แจ้งเตือนทดลองใช้ทาง LINE" (โปรเจกต์แยก ไม่เกี่ยวกับหลังบ้านร้าน)
+     ว่าง = ไม่แสดงปุ่ม LINE (แถบนับถอยหลังยังทำงาน) */
+  var NOTIFY_API = window.EDM_NOTIFY_API || "";
+  var LINE_OA = "@856tvnxs";
+  function lineDone() { try { return !!me && localStorage.getItem("edm_line_ok") === me.email; } catch (e) { return false; } }
+  function trialBarHtml(left, nar) {
+    var e = expAt(), hrs = Math.max(0, Math.ceil((e - Date.now()) / 36e5));
+    var cd = left <= 1 ? "⏰ วันสุดท้ายของการทดลองใช้" + (hrs ? " (เหลือ " + hrs + " ชม.)" : "") : "⏳ ทดลองใช้เหลือ " + left + " วัน";
+    var txt = nar ? cd + " · ถึง " + thDate(e) + (priceTxt() ? " · ต่อไป " + priceTxt().replace(" หรือ ", " / ").replace(" บาท / ปี", " ต่อปี") : "") : cd + " · ถึง " + thDate(e) + (priceTxt() ? " · ใช้ต่อ " + priceTxt() : "") + " · ข้อมูลเดิมอยู่ครบ";
+    return '<span>' + esc(txt) + '</span> <a class="edm-btn" href="' + esc(renewUrl()) + '" target="_blank" rel="noopener">🛒 ใช้ต่อ</a>' +
+      (NOTIFY_API && !lineDone() ? ' <button class="edm-btn ghost" type="button" data-edmline>🔔 ' + (nar ? "เตือนทาง LINE" : "เชื่อม LINE รับแจ้งเตือน") + '</button>' : "");
+  }
+  function lineBind(el) {
+    var b = el.querySelector("[data-edmline]"); if (!b) return;
+    b.onclick = function () {
+      b.disabled = true; var t0 = b.textContent; b.textContent = "กำลังสร้างรหัส…";
+      // เปิดแท็บก่อน (กันเบราว์เซอร์มือถือบล็อกป๊อปอัป) แล้วค่อยใส่ลิงก์ LINE
+      var w = null; try { w = window.open("", "_blank"); } catch (x) {}
+      fetch(NOTIFY_API + "?a=link&e=" + encodeURIComponent(me.email) + "&t=" + encodeURIComponent(me.token)).then(function (r) { return r.json(); }).then(function (r) {
+        b.disabled = false; b.textContent = t0;
+        if (r && r.linked) { try { localStorage.setItem("edm_line_ok", me.email); } catch (x) {} if (w) w.close(); apply(); return; }
+        if (!r || !r.ok || !r.code) throw new Error((r && r.msg) || "x");
+        var url = "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA) + "/?" + encodeURIComponent("เชื่อมแจ้งเตือน " + r.code);
+        if (w) w.location.href = url; else location.href = url;
+        lineHelp(r.code, url);
+      }).catch(function () {
+        if (w) w.close(); b.disabled = false; b.textContent = t0;
+        alertBox("เชื่อม LINE ไม่สำเร็จ ลองใหม่อีกครั้ง หรือทัก LINE ร้าน " + LINE_OA);
+      });
+    };
+  }
+  function lineHelp(code, url) {
+    var d = document.createElement("div"); d.className = "edm-gate"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+    d.innerHTML = '<div class="edm-card"><h2>🔔 เชื่อม LINE รับแจ้งเตือน</h2>' +
+      '<p>1) เพิ่มเพื่อน LINE ร้าน <b>' + esc(LINE_OA) + '</b></p><p>2) กดส่งข้อความที่พิมพ์ไว้ให้แล้ว:<br><b style="font-size:1.15rem">เชื่อมแจ้งเตือน ' + esc(code) + '</b></p>' +
+      '<p class="edm-muted">ร้านจะส่ง LINE เตือนก่อนหมดช่วงทดลองใช้ 2 วัน และวันสุดท้าย เท่านั้น · รหัสใช้ได้ 30 นาที · เลิกรับได้ทุกเมื่อ พิมพ์ "ยกเลิกแจ้งเตือน"</p>' +
+      '<a class="edm-btn" href="' + esc(url) + '" target="_blank" rel="noopener">เปิด LINE</a>' +
+      '<button class="edm-btn ghost" type="button" data-x>ส่งแล้ว · ปิด</button></div>';
+    document.body.appendChild(d);
+    d.querySelector("[data-x]").onclick = function () {
+      d.remove();
+      fetch(NOTIFY_API + "?a=st&e=" + encodeURIComponent(me.email) + "&t=" + encodeURIComponent(me.token)).then(function (r) { return r.json(); }).then(function (r) {
+        if (r && r.linked) { try { localStorage.setItem("edm_line_ok", me.email); } catch (x) {} apply(); }
+      }).catch(function () {});
+    };
+  }
+  function alertBox(msg) {
+    var d = document.createElement("div"); d.className = "edm-gate"; d.setAttribute("role", "dialog");
+    d.innerHTML = '<div class="edm-card"><p>' + esc(msg) + '</p><button class="edm-btn" type="button">ตกลง</button></div>';
+    document.body.appendChild(d); d.querySelector("button").onclick = function () { d.remove(); };
   }
   // ส่วนที่ยังใช้ได้ตอนหมดอายุ (เลือกงวด/พนักงานเพื่อดูสลิป, ปุ่มพิมพ์)
   function markFree() {

@@ -258,7 +258,7 @@ var OWNER = (function () {
   try { if (/[?&]owner=1/.test(q)) sessionStorage.setItem(k, 'o'); else if (/[?&]m=1/.test(q)) sessionStorage.setItem(k, 'm'); var v = sessionStorage.getItem(k); if (v) return v === 'o'; } catch (e) { }
   return !MEMBER_DEFAULT;
 })();
-if (!OWNER) { var _ms = document.createElement('script'); _ms.src = '/assets/member.js?v=120'; _ms.defer = true; document.head.appendChild(_ms); }
+if (!OWNER) { var _ms = document.createElement('script'); _ms.src = '/assets/member.js?v=121'; _ms.defer = true; document.head.appendChild(_ms); }
 function MEM() { var m = window.EDM_MEMBER && window.EDM_MEMBER.me; return m && m.token && m.email ? m : null; }
 function memAuth() {
   $('app').classList.add('hidden'); $('auth').classList.remove('hidden'); closeM();
