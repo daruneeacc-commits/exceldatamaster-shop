@@ -295,7 +295,7 @@
   /* ---------- 10 ธ.ค.: นับถอยหลังทดลองใช้ + เชื่อม LINE รับแจ้งเตือน (เฉพาะผู้ใช้สถานะทดลองใช้) ----------
      NOTIFY_API = ลิงก์ /exec ของ Apps Script "EDM แจ้งเตือนทดลองใช้ทาง LINE" (โปรเจกต์แยก ไม่เกี่ยวกับหลังบ้านร้าน)
      ว่าง = ไม่แสดงปุ่ม LINE (แถบนับถอยหลังยังทำงาน) */
-  var NOTIFY_API = window.EDM_NOTIFY_API || "";
+  var NOTIFY_API = window.EDM_NOTIFY_API || "https://script.google.com/macros/s/AKfycbz9pM0oTfJ0dQVWXVqAV_QW38khivz-QEQf1p3nFHhQZ2lVY-ISBrOcUAaAaS0Pm2CU/exec";
   var LINE_OA = "@856tvnxs";
   function lineDone() { try { return !!me && localStorage.getItem("edm_line_ok") === me.email; } catch (e) { return false; } }
   function trialBarHtml(left, nar) {
