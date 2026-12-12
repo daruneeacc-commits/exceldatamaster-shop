@@ -258,37 +258,37 @@ const ui={page:'overview',month:today().slice(0,7),q:'',f:'all',day:null,calc:nu
 function sample(){
   let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;const pick=a=>a[Math.floor(r()*a.length)];
   const t=today(),cm=t.slice(0,7);
-  const products=[['เทียนหอมกลิ่นมะลิ','CD-01','เทียนหอม',62,189,40,8],['เทียนหอมตะไคร้หอม','CD-02','เทียนหอม',60,189,36,8],['ก้านไม้หอมกลิ่นดอกแก้ว','RD-01','ก้านไม้หอม',95,290,24,5],['สเปรย์ฉีดหมอนลาเวนเดอร์','SP-01','สเปรย์',48,159,30,6],['ถุงหอมผ้าฝ้าย 3 ใบ','SC-01','ถุงหอม',35,99,50,10],['ชุดของขวัญเทียน+ก้านไม้','GS-01','ชุดของขวัญ',170,490,14,4]].map(a=>({id:uid(),name:a[0],sku:a[1],cat:a[2],cost:a[3],price:a[4],stock:a[5]+60,min:a[6]}));
-  const cn=['คุณมะปราง','คุณต้นข้าว','คุณแพรวา','คุณภูมิ','คุณน้ำหวาน','คุณกัญญา','คุณเอิร์ธ','คุณใบเตย','คุณขนุน','คุณพลอย'];
-  const contacts=cn.map((n,i)=>({id:uid(),name:n,type:'ลูกค้า',phone:'08'+(i%9+1)+'-'+(300+i*37)+'-'+(4100+i*211),line:'',addr:'',note:i===0?'ชอบกลิ่นมะลิ ส่งของขวัญบ่อย':''}));
-  contacts.push({id:uid(),name:'ร้านขี้ผึ้งถั่วเหลืองสยาม',type:'ซัพพลายเออร์',phone:'02-555-0142',line:'',addr:'',note:'สั่งขั้นต่ำ 10 กก.'},{id:uid(),name:'โรงพิมพ์กล่องน่ารัก',type:'ซัพพลายเออร์',phone:'02-555-0187',line:'',addr:'',note:''},{id:uid(),name:'ขนส่งด่วนใกล้บ้าน',type:'ขนส่ง',phone:'1234',line:'',addr:'',note:'เข้ารับ 4 โมงเย็น'});
+  const products=[['น้ำพริกนรกกุ้งเสียบ 120 ก.','NP-01','น้ำพริก',48,129,40,10],['น้ำพริกตาแดงสูตรแม่ 120 ก.','NP-02','น้ำพริก',35,99,36,10],['น้ำพริกปลาทูกรอบ 100 ก.','NP-03','น้ำพริก',42,119,30,8],['แคบหมูไร้มัน 100 ก.','KM-01','ของทานเล่น',38,89,45,10],['หมูฝอยกรอบ 150 ก.','KM-02','ของทานเล่น',65,159,24,6],['ชุดของฝาก 3 กระปุก','GS-01','ชุดของฝาก',140,349,16,4]].map(a=>({id:uid(),name:a[0],sku:a[1],cat:a[2],cost:a[3],price:a[4],stock:a[5]+60,min:a[6]}));
+  const cn=['คุณสมหญิง','คุณต้นข้าว','คุณแพรวา','คุณวิชัย','คุณน้ำหวาน','คุณกัญญา','คุณบุญชัย','คุณใบเตย','คุณจันทร์เพ็ญ','คุณพลอย'];
+  const contacts=cn.map((n,i)=>({id:uid(),name:n,type:'ลูกค้า',phone:'08'+(i%9+1)+'-'+(300+i*37)+'-'+(4100+i*211),line:'',addr:'',note:i===0?'สั่งเป็นของฝากบ่อย ชอบเผ็ดมาก':i===3?'ซื้อไปขายต่อที่ร้านกาแฟ':''}));
+  contacts.push({id:uid(),name:'เจ๊หน่อย พริกแห้ง กุ้งแห้ง (ตลาดไท)',type:'ซัพพลายเออร์',phone:'089-555-0142',line:'',addr:'',note:'ส่งของทุกวันอังคาร สั่งขั้นต่ำ 5 กก.'},{id:uid(),name:'ร้านกระปุกและฉลากสินค้า',type:'ซัพพลายเออร์',phone:'02-555-0187',line:'',addr:'',note:'กระปุก 120 ก. ใบละ 4.50 บาท'},{id:uid(),name:'ขนส่งเอกชน เข้ารับถึงบ้าน',type:'ขนส่ง',phone:'02-555-0199',line:'',addr:'',note:'เข้ารับ 4 โมงเย็นทุกวัน'});
   const orders=[];let seq=0;
   for(let k=5;k>=0;k--){
     const m=addM(cm,-k),last=k?new Date(pd(m+'-01').getFullYear(),pd(m+'-01').getMonth()+1,0).getDate():pd(t).getDate();
     const n=7+(5-k)*3+Math.floor(r()*4);
     for(let j=0;j<n;j++){
-      const d=m+'-'+p2(1+Math.floor(r()*last));const ch=pick(['Shopee','Shopee','TikTok Shop','TikTok Shop','LINE','Facebook','Lazada','หน้าร้าน']);
+      const d=m+'-'+p2(1+Math.floor(r()*last));const ch=pick(['Shopee','Shopee','TikTok Shop','TikTok Shop','TikTok Shop','LINE','Facebook','Facebook','Lazada','หน้าร้าน']);
       const items=[];const ni=r()<.3?2:1;
-      for(let q=0;q<ni;q++){const p=pick(products);items.push({pid:p.id,name:p.name,qty:1+Math.floor(r()*(p.price>300?1.5:3)),price:p.price,cost:p.cost})}
+      for(let q=0;q<ni;q++){const p=pick(products);items.push({pid:p.id,name:p.name,qty:1+Math.floor(r()*(p.price>300?1.5:4)),price:p.price,cost:p.cost})}
       const sub=items.reduce((a,i)=>a+i.qty*i.price,0);
       const recent=k===0&&pd(d)>=pd(addD(t,-4));
       const status=k>0?(r()<.05?'ยกเลิก':'สำเร็จ'):recent?pick(['ใหม่','กำลังแพ็ก','จัดส่งแล้ว']):'สำเร็จ';
       const fr=S0FEE[ch]||0;
-      orders.push({id:uid(),no:'R'+p2(++seq).padStart(4,'0'),date:d,cust:pick(cn),channel:ch,items,ship:ch==='หน้าร้าน'?0:pick([0,40,50]),disc:r()<.2?20:0,fee:Math.round(sub*fr)/100,pay:ch==='หน้าร้าน'?'เงินสด':(ch==='LINE'||ch==='Facebook')?pick(['โอน/พร้อมเพย์','เก็บเงินปลายทาง']):'ผ่านแพลตฟอร์ม',paid:!(recent&&r()<.4),status,track:'',note:''});
+      orders.push({id:uid(),no:'R'+p2(++seq).padStart(4,'0'),date:d,cust:pick(cn),channel:ch,items,ship:ch==='หน้าร้าน'?0:pick([0,0,35,45]),disc:r()<.2?20:0,fee:Math.round(sub*fr)/100,pay:ch==='หน้าร้าน'?'เงินสด':(ch==='LINE'||ch==='Facebook')?pick(['โอน/พร้อมเพย์','เก็บเงินปลายทาง']):'ผ่านแพลตฟอร์ม',paid:!(recent&&r()<.4),status,track:'',note:''});
     }
   }
   orders.sort((a,b)=>a.date<b.date?-1:1);orders.forEach((o,i)=>o.no='R'+String(i+1).padStart(4,'0'));
   const expenses=[],income=[],stockLog=[];
   for(let k=5;k>=0;k--){const m=addM(cm,-k);const dd=x=>{const d=m+'-'+p2(x);return d>t?t:d};
-    expenses.push({id:uid(),date:dd(3),desc:'กล่องลูกฟูก + บับเบิ้ล',cat:'ค่ากล่องและวัสดุแพ็ก',amount:380+Math.round(r()*220)},{id:uid(),date:dd(5),desc:'ค่าเน็ตบ้าน + มือถือ',cat:'ค่าน้ำ ไฟ เน็ต โทรศัพท์',amount:899},{id:uid(),date:dd(15),desc:'ค่าส่งสินค้าส่งฟรี',cat:'ค่าส่ง (ร้านจ่าย)',amount:180+Math.round(r()*260)});
-    if(k%2===0)expenses.push({id:uid(),date:dd(20),desc:'สติกเกอร์โลโก้ร้าน',cat:'ค่าการตลาด',amount:350});
-    if(k%3===1)income.push({id:uid(),date:dd(24),desc:'เวิร์กช็อปทำเทียนหอม',cat:'สอน/เวิร์กช็อป',amount:2400});
+    expenses.push({id:uid(),date:dd(3),desc:'กล่องไปรษณีย์ + บับเบิ้ล + เทปกาว',cat:'ค่ากล่องและวัสดุแพ็ก',amount:420+Math.round(r()*200)},{id:uid(),date:dd(5),desc:'ค่าเน็ตบ้าน + มือถือ',cat:'ค่าน้ำ ไฟ เน็ต โทรศัพท์',amount:899},{id:uid(),date:dd(8),desc:'ค่าแก๊สหุงต้ม 15 กก.',cat:'ค่าน้ำ ไฟ เน็ต โทรศัพท์',amount:420},{id:uid(),date:dd(15),desc:'ค่าส่งออเดอร์ที่ร้านส่งฟรี',cat:'ค่าส่ง (ร้านจ่าย)',amount:180+Math.round(r()*260)},{id:uid(),date:dd(25),desc:'ค่าเช่าที่ตลาดนัดเสาร์-อาทิตย์',cat:'ค่าเช่า',amount:800});
+    if(k%2===0)expenses.push({id:uid(),date:dd(20),desc:'โปรโมตคลิป TikTok',cat:'ค่าการตลาด',amount:300});
+    if(k%3===1)income.push({id:uid(),date:dd(24),desc:'ค่าคอมมิชชันนายหน้า TikTok (affiliate)',cat:'ค่าคอมมิชชัน',amount:1250});
   }
-  stockLog.push({id:uid(),date:addM(cm,-2)+'-02',pid:products[0].id,qty:30,unitCost:62,note:'รับล็อตใหม่'},{id:uid(),date:cm+'-01',pid:products[2].id,qty:10,unitCost:95,note:'เติมก่อนปีใหม่'});
-  const tasks=[['สั่งขี้ผึ้งถั่วเหลืองรอบใหม่',addD(t,1),'ด่วน'],['ถ่ายรูปชุดของขวัญปีใหม่',addD(t,3),'ปกติ'],['ตอบรีวิวลูกค้าใน Shopee',t,'ปกติ'],['ทำโปรส่งท้ายปี 12.12',addD(t,-1),'ด่วน'],['ลองกลิ่นใหม่ ส้มยูซุ',addD(t,12),'ไว้ทีหลัง']].map((a,i)=>({id:uid(),title:a[0],due:a[1],prio:a[2],note:'',done:i===3}));
-  const events=[['ไลฟ์ขายใน TikTok',addD(t,2),'ไลฟ์ขาย'],['โปรปีใหม่ ลด 15%',addD(t,8),'โปรโมชัน'],['นัดรับกล่องจากโรงพิมพ์',addD(t,5),'สั่งของ']].map(a=>({id:uid(),title:a[0],date:a[1],kind:a[2]}));
-  const goals=[{id:uid(),name:'ยอดขายเดือนนี้',metric:'ยอดขาย',month:cm,target:15000},{id:uid(),name:'ออเดอร์ 30 รายการ',metric:'จำนวนออเดอร์',month:cm,target:30},{id:uid(),name:'กำไรสุทธิ',metric:'กำไร',month:cm,target:6000}];
-  return {v:1,sample:true,shop:{name:'หอมกรุ่น',owner:'มิว',promptpay:'',min:5,tone:'pink',fees:{...S0FEE},lastBackup:''},products,contacts,orders,expenses,income,stockLog,tasks,events,goals};
+  stockLog.push({id:uid(),date:addM(cm,-2)+'-02',pid:products[0].id,qty:30,unitCost:48,note:'ผัดล็อตใหม่ 30 กระปุก'},{id:uid(),date:cm+'-01',pid:products[2].id,qty:10,unitCost:42,note:'ทำเพิ่มรับปีใหม่'});
+  const tasks=[['สั่งพริกแห้ง กุ้งแห้งรอบใหม่',addD(t,1),'ด่วน'],['ถ่ายคลิปชุดของฝากปีใหม่ลง TikTok',addD(t,3),'ปกติ'],['ตอบรีวิวลูกค้าใน Shopee',t,'ปกติ'],['ตั้งโปร 12.12 ใน Shopee',addD(t,-1),'ด่วน'],['เตรียมเอกสารยื่นภาษีเงินได้',addD(t,20),'ไว้ทีหลัง']].map((a,i)=>({id:uid(),title:a[0],due:a[1],prio:a[2],note:'',done:i===3}));
+  const events=[['ไลฟ์ขาย TikTok 2 ทุ่ม',addD(t,2),'ไลฟ์ขาย'],['โปรของฝากปีใหม่ ลด 15%',addD(t,8),'โปรโมชัน'],['รับกระปุกล็อตใหม่',addD(t,5),'สั่งของ'],['ออกร้านตลาดนัดสุดสัปดาห์',addD(t,(6-pd(t).getDay()+7)%7||7),'นัดหมาย']].map(a=>({id:uid(),title:a[0],date:a[1],kind:a[2]}));
+  const goals=[{id:uid(),name:'ยอดขายเดือนธันวา',metric:'ยอดขาย',month:cm,target:12000},{id:uid(),name:'ออเดอร์ 30 รายการ',metric:'จำนวนออเดอร์',month:cm,target:30},{id:uid(),name:'กำไรเก็บไว้ลงทุนเพิ่ม',metric:'กำไร',month:cm,target:4000}];
+  return {v:1,sample:true,shop:{name:'น้ำพริกแม่มะลิ',owner:'มะลิ',promptpay:'',min:5,tone:'pink',fees:{...S0FEE},lastBackup:''},products,contacts,orders,expenses,income,stockLog,tasks,events,goals};
 }
 const S0FEE={'Shopee':10,'Lazada':10,'TikTok Shop':8,'LINE':0,'Facebook':0,'หน้าร้าน':0,'อื่น ๆ':0};
 function blank(){const b=sample();for(const k of ['products','contacts','orders','expenses','income','stockLog','tasks','events','goals'])b[k]=[];b.sample=false;b.shop.name='ร้านของฉัน';b.shop.owner='';return b}
@@ -330,9 +330,9 @@ function shopArt(){
   +'<rect x="92" y="14" width="136" height="32" rx="12" fill="var(--card)"/><path d="M120 46v6M200 46v6"/>'
   +'<text x="160" y="36" text-anchor="middle" font-family="Anuphan,sans-serif" font-size="15" fill="var(--ink)" stroke="none">'+nm+'</text>'
   +'<rect x="76" y="110" width="94" height="62" rx="8" fill="var(--sky)"/><path d="M76 152h94"/>'
-  +'<rect x="88" y="132" width="14" height="20" rx="3" fill="var(--pink)"/><path d="M95 132v-5"/><path d="M95 121c2 2 2 4 0 6-2-2-2-4 0-6z" fill="var(--butter)"/>'
-  +'<rect x="112" y="128" width="16" height="24" rx="3" fill="var(--lav)"/><path d="M120 128v-5"/><path d="M120 117c2 2 2 4 0 6-2-2-2-4 0-6z" fill="var(--butter)"/>'
-  +'<rect x="138" y="136" width="20" height="16" rx="3" fill="var(--peach)"/><path d="M144 136v-6M152 136v-8"/>'
+  +'<rect x="86" y="132" width="18" height="20" rx="4" fill="var(--b1)"/><rect x="85" y="127" width="20" height="6" rx="2" fill="var(--card)"/>'
+  +'<rect x="112" y="130" width="18" height="22" rx="4" fill="var(--peach)"/><rect x="111" y="125" width="20" height="6" rx="2" fill="var(--card)"/>'
+  +'<path d="M138 152l2-18h16l2 18z" fill="var(--butter)"/><path d="M141 134c2-5 12-5 14 0"/>'
   +'<rect x="186" y="112" width="56" height="90" rx="8" fill="var(--lav)"/><circle cx="232" cy="160" r="2.5" fill="var(--ink)"/>'
   +'<path d="M214 140s-8-4.5-8-10a4 4 0 0 1 8-1.2 4 4 0 0 1 8 1.2c0 5.5-8 10-8 10z" fill="var(--b1)"/>'
   +'<path d="M266 204l4-26h26l4 26z" fill="var(--peach)"/><path d="M283 178c-8-10-14-14-20-14 2 8 8 12 20 14zM283 178c4-14 12-20 18-20 0 8-6 16-18 20zM283 178v-26"/><path d="M283 160c-4-4-4-9 0-14 4 5 4 10 0 14z" fill="var(--mint)"/>'
@@ -343,8 +343,8 @@ function shopArt(){
 const emptyArt='<svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="60" cy="82" rx="46" ry="6" fill="var(--lav)" stroke="none"/><path d="M28 34h64v44H28z" fill="var(--butter)"/><path d="M28 34l10-14h44l10 14" fill="var(--card)"/><path d="M48 54c2 2 4 2 6 0M66 54c2 2 4 2 6 0M56 64c2 1.5 6 1.5 8 0"/><path d="M96 16h8l-8 10h8" stroke="var(--b2)"/></g></svg>';
 const empty=t=>'<div class="empty">'+emptyArt+'<p>'+t+'</p></div>';
 const prodArt=(i)=>{const c=['var(--b1)','var(--b2)','var(--card)'];const sh=[
- '<rect x="22" y="22" width="36" height="40" rx="6" fill="'+c[i%3]+'"/><path d="M40 22v-8"/><path d="M40 6c3 3 3 6 0 8-3-2-3-5 0-8z" fill="var(--butter)"/>',
- '<path d="M28 30h24l-3 32H31z" fill="'+c[i%3]+'"/><path d="M35 30V14M41 30V10M46 30V16"/>',
+ '<rect x="22" y="24" width="36" height="38" rx="8" fill="'+c[i%3]+'"/><rect x="20" y="14" width="40" height="11" rx="3" fill="var(--card)"/>',
+ '<path d="M24 22h32l-4 40H28z" fill="'+c[i%3]+'"/><path d="M24 22c4-6 28-6 32 0"/>',
  '<rect x="20" y="28" width="40" height="34" rx="5" fill="'+c[i%3]+'"/><path d="M20 38h40M40 28v34M40 28c-4-8-12-8-12-3s8 3 12 3c4 0 12 2 12-3s-8-5-12 3"/>'][i%3];
  return '<svg viewBox="0 0 80 70" aria-hidden="true"><g stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+sh+'<circle cx="35" cy="46" r="1.4" fill="var(--ink)"/><circle cx="45" cy="46" r="1.4" fill="var(--ink)"/><path d="M38 51c1.3 1 2.7 1 4 0"/></g></svg>'};
 
@@ -443,7 +443,7 @@ PG.pnl=()=>{const a=agg(ui.month),b=agg(addM(ui.month,-1));const gp=a.sales-a.co
   +'<div class="card"><h2>กำไรแต่ละเดือน</h2><div class="bars" style="height:130px">'+pr.map(x=>'<div><div class="pair"><i style="height:'+(Math.abs(x[1])/mx*100)+'%;background:'+(x[1]<0?'var(--bad)':'var(--b1)')+'"></i></div><small>'+thms(x[0])+'</small></div>').join('')+'</div></div></div>'
   +'<div class="card"><h2>งบกำไรขาดทุน</h2><div class="scroll"><table class="stmt"><tbody>'+row('ยอดขายที่ได้รับเงิน (รวมค่าส่งที่เก็บลูกค้า หักส่วนลด)',a.sales)+row('หัก ต้นทุนสินค้าที่ขาย',-a.cogs)+row('หัก ค่าธรรมเนียมแพลตฟอร์ม',-a.fees)+row('กำไรขั้นต้น',gp,'t')+row('บวก รายรับอื่น',a.other)+row('หัก ค่าใช้จ่ายร้าน',-a.opex)+row('กำไรสุทธิ',a.profit,'g')+'</tbody></table></div><p class="note">คำนวณจากออเดอร์ที่ได้รับเงินแล้วเท่านั้น ยอดที่ยังไม่จ่าย '+baht(a.unpaid)+' ยังไม่นับ เป็นตัวเลขประมาณการเพื่อดูภาพรวม ไม่ใช่งบการเงินยื่นภาษี</p></div>'};
 
-PG.pricing=()=>{const c=ui.calc||(ui.calc={pid:'',cost:62,pack:12,ship:0,fee:S.shop.fees.Shopee,ch:'Shopee',mg:40,vat:false,test:189});
+PG.pricing=()=>{const c=ui.calc||(ui.calc={pid:'',cost:48,pack:8,ship:0,fee:S.shop.fees.Shopee,ch:'Shopee',mg:40,vat:false,test:129});
   return top('pricing','')+'<div class="grid g2"><div class="card"><h2>ใส่ต้นทุน</h2><div class="fg" id="calc">'
   +'<label class="w">ดึงต้นทุนจากสินค้า<select class="in" data-k="pid"><option value="">ใส่เอง</option>'+S.products.map(p=>'<option value="'+p.id+'"'+(c.pid===p.id?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label>'
   +[['cost','ต้นทุนสินค้า/ชิ้น (บาท)'],['pack','ค่ากล่องและแพ็ก (บาท)'],['ship','ค่าส่งที่ร้านออกให้ (บาท)'],['mg','กำไรที่อยากได้ (% ของราคาขาย)']].map(f=>'<label>'+f[1]+'<input class="in" type="number" inputmode="decimal" data-k="'+f[0]+'" value="'+esc(c[f[0]])+'"></label>').join('')
