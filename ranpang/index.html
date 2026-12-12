@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <meta name="description" content="ระบบบริหารร้านค้าออนไลน์ครบในตัว ออเดอร์ สต๊อก ลูกค้า รายรับรายจ่าย กำไรขาดทุน คำนวณราคาขาย ใช้บนมือถือ">
-<meta name="theme-color" content="#d4407a">
-<title>ร้านปัง ผู้ช่วยบริหารร้าน</title>
+<meta name="theme-color" content="#b0607e">
+<title>ร้านปัง ระบบบริหารร้านค้าออนไลน์ ออเดอร์ สต๊อก ลูกค้า กำไร | Excel Data Master</title>
+<meta property="og:title" content="ร้านปัง ระบบบริหารร้านค้าออนไลน์ · Excel Data Master">
+<meta property="og:description" content="ออเดอร์ทุกช่องทาง สต๊อก ลูกค้า รายรับรายจ่าย กำไรขาดทุน ตั้งราคา ใช้บนมือถือ">
+<meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-ranpang.jpg">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" href="favicon.png?v=1">
+<meta name="apple-mobile-web-app-title" content="ร้านปัง">
 <meta name="claude:search" content="แอปบริหารร้านค้าออนไลน์ภาษาไทยในไฟล์เดียว สีพาสเทลน่ารัก มีเมนูออเดอร์ สินค้า สต๊อก ลูกค้า รายรับ รายจ่าย กำไรขาดทุน คำนวณราคาขาย เป้าหมาย งาน ปฏิทิน รายงาน และสำรองข้อมูล ผู้ใช้บันทึกยอดขายจากช่องทางต่าง ๆ แล้วระบบสรุปกำไรและตัดสต๊อกให้อัตโนมัติ คล้ายสมุดบัญชีร้านค้าหรือ shop planner">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -194,7 +200,7 @@ details p{margin-top:8px;color:var(--mute);font-size:15px}
 <script src="../assets/safedel.js"></script>
 <script>
 {
-const KEY='edm_rp_data',KU='edm_rp_ui',DEMO=/[?&]demo=1/.test(location.search),PREVIEW=0,MEMBER=0;/* MEMBER=1 เมื่อเพิ่ม sys ranpang ใน member.js + หลังบ้านแล้ว */
+const KEY='edm_rp_data',KU='edm_rp_ui',DEMO=/[?&]demo=1/.test(location.search),PREVIEW=0,MEMBER=1;/* MEMBER=1 เมื่อเพิ่ม sys ranpang ใน member.js + หลังบ้านแล้ว */
 const I={
 home:'<path class="f" d="M6 10.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8.5"/><path d="M4 11.5 12 5l8 6.5"/><path d="M12 17.2s-2.6-1.5-2.6-3.2a1.3 1.3 0 0 1 2.6-.4 1.3 1.3 0 0 1 2.6.4c0 1.7-2.6 3.2-2.6 3.2z"/>',
 bag:'<path class="f" d="M5 8h14l-1 11.2a1 1 0 0 1-1 .8H7a1 1 0 0 1-1-.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/><path d="M10 14.5c1 1 3 1 4 0"/>',
@@ -416,8 +422,8 @@ PG.stock=()=>{const rows=S.products.map(p=>({p,in:inQ(p.id),s:sold(p.id),a:avail
   +'<div class="card" style="margin-bottom:16px"><h2>สต๊อกคงเหลือ</h2>'+(rows.length?'<div class="scroll"><table class="stack"><thead><tr><th>สินค้า</th><th class="n">ตั้งต้น</th><th class="n">รับเข้า/ปรับ</th><th class="n">ขายไป</th><th class="n">คงเหลือ</th><th class="n">มูลค่า (ทุน)</th><th>สถานะ</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><b>'+esc(r.p.name)+'</b></td><td class="n">'+nf(r.p.stock)+'</td><td class="n">'+(r.in>0?'+':'')+nf(r.in)+'</td><td class="n">'+nf(r.s)+'</td><td class="n"><b>'+nf(r.a)+'</b></td><td class="n">'+baht(Math.max(0,r.a)*num(r.p.cost))+'</td><td>'+(r.a<=0?pill('หมดแล้ว','--pink'):r.a<=minOf(r.p)?pill('ใกล้หมด','--peach'):pill('พอขาย','--mint'))+'</td></tr>').join('')+'</tbody></table></div>':empty('เพิ่มสินค้าก่อน แล้วสต๊อกจะขึ้นที่นี่'))+'</div>'
   +'<div class="card"><h2>ประวัติรับเข้าและปรับสต๊อก</h2>'+(S.stockLog.length?'<div class="scroll"><table class="stack"><thead><tr><th>วันที่</th><th>สินค้า</th><th class="n">จำนวน</th><th class="n">ทุน/ชิ้น</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>'+S.stockLog.slice().sort((a,b)=>a.date<b.date?1:-1).map(l=>'<tr><td>'+thd(l.date)+'</td><td>'+esc((P(l.pid)||{}).name||'สินค้าที่ลบแล้ว')+'</td><td class="n">'+(num(l.qty)>0?'+':'')+nf(l.qty)+'</td><td class="n">'+(l.unitCost!==''&&l.unitCost!=null?baht(l.unitCost):'')+'</td><td>'+esc(l.note)+'</td><td>'+acts('stockLog',l.id)+'</td></tr>').join('')+'</tbody></table></div>':empty('ยังไม่มีการรับเข้า'))+'<p class="note">ออเดอร์ที่บันทึกจะตัดสต๊อกให้อัตโนมัติ ออเดอร์ที่ยกเลิกจะคืนสต๊อกให้</p></div>'};
 
-PG.contacts=()=>top('contacts','<button class="btn pr" data-act="add" data-c="contacts">'+ic('plus')+'เพิ่มรายชื่อ</button>')+chips([['all','ทั้งหมด'],['ลูกค้า','ลูกค้า'],['ซัพพลายเออร์','ซัพพลายเออร์'],['ขนส่ง','ขนส่ง'],['อื่น ๆ','อื่น ๆ']],ui.f,'f')+'<div class="row" style="margin-bottom:14px">'+searchBox('ค้นหาชื่อ เบอร์ LINE')+'</div><div id="list">'+PG.contacts.list()+'</div>';
-PG.contacts.list=()=>{const q=ui.q.toLowerCase();const cs=S.contacts.filter(c=>(ui.f==='all'||c.type===ui.f)&&(!q||(c.name+' '+c.phone+' '+c.line).toLowerCase().includes(q)));
+PG.contacts=()=>top('contacts','<button class="btn pr" data-act="add" data-c="contacts">'+ic('plus')+'เพิ่มรายชื่อ</button>')+chips([['all','ทั้งหมด ('+S.contacts.length+')']].concat(['ลูกค้า','ซัพพลายเออร์','ขนส่ง','อื่น ๆ'].map(t=>[t,t+' ('+S.contacts.filter(c=>(c.type||'อื่น ๆ')===t).length+')'])),ui.f,'f')+'<div class="row" style="margin-bottom:14px">'+searchBox('ค้นหาชื่อ เบอร์ LINE')+'</div><div id="list">'+PG.contacts.list()+'</div>';
+PG.contacts.list=()=>{const q=ui.q.toLowerCase();const cs=S.contacts.filter(c=>(ui.f==='all'||(c.type||'อื่น ๆ')===ui.f)&&(!q||(c.name+' '+c.phone+' '+c.line).toLowerCase().includes(q)));
   if(!cs.length)return '<div class="card">'+empty('ยังไม่มีรายชื่อ')+'</div>';
   const tc={'ลูกค้า':'--pink','ซัพพลายเออร์':'--sky','ขนส่ง':'--butter','อื่น ๆ':'--lav'};
   return '<div class="pcards">'+cs.map(c=>{const os=S.orders.filter(o=>live(o)&&o.cust===c.name);const sp=os.reduce((t,o)=>t+oTot(o),0);
@@ -596,7 +602,7 @@ document.addEventListener('click',e=>{
   else if(a==='dl'){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='ร้านปัง-สำรอง-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();render();toast('ดาวน์โหลดแล้ว ถ้าไม่มีไฟล์ ให้ใช้ปุ่มคัดลอกแทน')}
   else if(a==='cp'){copy(JSON.stringify(S),'คัดลอกแล้ว วางเก็บใน LINE Keep หรือโน้ตได้เลย');markBackup()}
   else if(a==='rtx'){const t=$('#rt').value.trim();t&&restore(t)}
-  else if(a==='fresh')ask('ล้างข้อมูลทั้งหมด แล้วเริ่มร้านใหม่แบบว่างเปล่า',()=>{const tone=S.shop.tone,fees=S.shop.fees;S=blank();S.shop.tone=tone;S.shop.fees=fees;save();ui.calc=null;location.hash='setup';render();toast('พร้อมเริ่มร้านใหม่แล้ว ใส่ชื่อร้านได้เลย')},'ล้างและเริ่มใหม่');
+  else if(a==='fresh')ask('ล้างข้อมูลทั้งหมด แล้วเริ่มร้านใหม่แบบว่างเปล่า',()=>{const tone=S.shop.tone,fees=S.shop.fees;S=blank();S.shop.tone=tone;S.shop.fees=fees;save();try{localStorage.setItem('edm_sync_wipe','1')}catch(e){}if(window.EDM_MEMBER&&EDM_MEMBER.me&&EDM_MEMBER.push)EDM_MEMBER.push(true);ui.calc=null;location.hash='setup';render();toast('พร้อมเริ่มร้านใหม่แล้ว ใส่ชื่อร้านได้เลย')},'ล้างและเริ่มใหม่');
   else if(a==='demo')ask('แทนที่ข้อมูลปัจจุบันด้วยข้อมูลตัวอย่าง',()=>{S=sample();save();ui.calc=null;applyTone();render();toast('โหลดข้อมูลตัวอย่างแล้ว')});
 });
 function copy(t,msg){navigator.clipboard.writeText(t).then(()=>toast(msg),()=>{const ta=openM(mhead('คัดลอกข้อความนี้','copy','var(--sky)')+'<textarea class="in" style="min-height:220px" readonly>'+esc(t)+'</textarea><p class="note">กดค้างแล้วเลือกคัดลอก</p>').querySelector('textarea');ta.select()})}
@@ -618,8 +624,9 @@ document.addEventListener('submit',e=>{if(e.target.id==='qt'){e.preventDefault()
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeM()});
 
 load();applyTone();render();$('#hbIc').innerHTML=ic('home');
-if(MEMBER&&!DEMO){const ms=document.createElement('script');ms.src='../assets/member.js?v=124';document.head.appendChild(ms)}
+if(MEMBER&&!DEMO){const ms=document.createElement('script');ms.src='../assets/member.js?v=125';document.head.appendChild(ms)}
 }
 </script>
+<script src="../assets/track.js?v=6" defer></script>
 </body>
 </html>
