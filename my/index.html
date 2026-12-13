@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ระบบของฉัน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <script>/* หน้านี้สำหรับสมาชิกเท่านั้น: ยังไม่เข้าสู่ระบบ = เปิดหน้าเข้าสู่ระบบ (ไม่ใช่หน้าสมัคร) */try{if(!/[?&]start=/.test(location.search)&&!sessionStorage.getItem("edm_member"))history.replaceState(null,"",location.pathname+"?start=login"+location.hash)}catch(e){}</script>
 <style>
 :root{--g:#17784a;--g2:#0f5c38;--gl:#eaf5ef;--tx:#16201b;--mut:#5b6762;--bd:#e3e8e5;--bg:#f5f7f6;--red:#c0392b;--amb:#b7791f;--fh:"Anuphan","IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;--fb:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif}
@@ -55,6 +55,20 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}f
 /* หน้านี้เข้าสู่ระบบอย่างเดียว ไม่เปิดสมัครใหม่ (สมัครจากหน้าระบบแต่ละตัวตามเดิม) */
 .edm-tabs button[data-go="signup"]{display:none!important}.edm-gate .edm-badge,.edm-gate a[href*="buy=1"]{display:none!important}
 @media(max-width:560px){.hi h1{font-size:22px}.grid{grid-template-columns:1fr}}
+/* 13 ธ.ค. แบบเรียบ (ชุดเดียวกับหน้าแรก) · เปลี่ยนแค่หน้าตา */
+:root{--g:#191918;--g2:#000;--gl:#F1F1EF;--tx:#191918;--mut:#6F6E69;--bd:#E9E8E4;--bg:#fff;--fh:"Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif;--fb:"Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif}
+.w{max-width:720px}.brand i{background:#191918;border-radius:6px}
+.hi h1{font-size:30px;font-weight:700;letter-spacing:-.01em}.sec{font-size:13px;letter-spacing:.02em;margin:30px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+.grid{display:block}.card{background:none;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:0;gap:0}
+.card .main{display:flex;align-items:center;gap:14px;padding:14px 6px}.card .main:hover{background:#F7F6F3}
+.card .ic{width:36px;height:36px;filter:grayscale(1) contrast(1.1);opacity:.85}.card .ic svg{width:36px;height:36px}
+.card .tx{flex:1;min-width:0;display:flex;flex-direction:column}.card .tx b{font-weight:600;font-size:16px;line-height:1.35}
+.card .go{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;background:#191918;color:#fff;font-weight:600;font-size:14.5px}.card .go i{font-style:normal;font-size:18px;line-height:1}
+.card .st{font-size:13px}.tag{font-size:11.5px}
+.card .rn{padding:0 6px 12px 56px;font-size:13.5px}.card .rn a{color:#0F7B4B;font-weight:600}
+.tag{background:#F1F1EF;color:#37352F;border-radius:4px}.tag.tr{background:#FBF3DB;color:#8A6A12}.tag.ex{background:#FDEBEC;color:#B4373C}
+.box{border-radius:10px;border-color:var(--bd);box-shadow:none}.help .btn{border-radius:8px}footer a{color:#0F7B4B}
+.edm-box,.edm-gate{font-family:var(--fb)}
 </style>
 </head>
 <body>
@@ -88,7 +102,8 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}f
     if(X&&typeof X==="object")Object.keys(X).forEach(function(c){if((GROUP[c]||[c]).indexOf(k)>=0)mx=Math.max(mx,Number(X[c])||0)});
     return mx||Number(me.exp)||0;
   }
-  function icon(k){try{return window.EDM_ICON_FOR?EDM_ICON_FOR(ICO[k]||k):""}catch(e){return ""}}
+  var HK2={ranpang:"store",tamsang:"menu",biz:"chart",tech:"wrench",stock:"box",cafe:"cup",hotel:"bed",resort:"home",dorm:"store",meet:"users",orders:"cart",pos:"register",salon:"users",goals:"target",plan:"gantt",pet:"paw",loan:"calendar",daily:"calendar",due:"clock",petbook:"paw",lifeplan:"calendar",edmacc:"chart",form:"doc",hr:"chart",att:"check",sales:"chart",spend:"wallet",account:"chart",payroll:"wallet",time:"clock",todo:"check",finance:"coins"};
+  function icon(k){try{if(HK2[k]&&window.EDM_ICON)return EDM_ICON(HK2[k]);return window.EDM_ICON_FOR?EDM_ICON_FOR(ICO[k]||k):""}catch(e){return ""}}
   // ภาพหน้าจอจริงของแต่ละระบบ (ชุดเดียวกับหน้าร้าน) ให้ลูกค้าเห็นแล้วจำได้ทันทีว่าระบบไหน · ไม่มีภาพ = ภาพวาด MY_ART
   var UI={shop:"app",book:"booking",dorm:"bk-dorm",hotel:"bk-hotel",resort:"bk-resort",meet:"bk-meet",salon:"bk-salon",tech:"bk-tech"};
   var HAS="account app att bill biz booking bk-dorm bk-hotel bk-meet bk-resort bk-salon bk-tech cafe due edmacc finance form goals hr lifeplan loan orders payroll pet petbook plan pos sales spend stock time todo".split(" ");
@@ -100,9 +115,9 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}f
     var tag=ex?'<span class="tag ex">หมดอายุ</span>':tr?'<span class="tag tr">ทดลองใช้</span>':'<span class="tag">สมาชิก</span>';
     var st=ex?(e?"หมดอายุเมื่อ "+thD(e):"ยังไม่เปิดสิทธิ์"):"ใช้ได้ถึง "+thD(e)+" · เหลือ "+left+" วัน";
     var buy="";try{buy=EDM_MEMBER.buyUrl(k)}catch(x){}
-    var renew=(ex||tr||left<=7)&&buy?'<a class="btn bs" href="'+esc(buy)+'" target="_blank" rel="noopener">'+(tr?"ซื้อเลย":"ต่ออายุ")+'</a>':"";
-    return '<div class="card">'+artOf(k)+'<div class="top"><span class="ic">'+icon(k)+'</span><div><h3>'+esc(SYS[k][0])+'</h3><div class="st '+(ex?"bad":left<=3?"warn":"")+'">'+tag+esc(st)+'</div></div></div>'+
-      '<div class="acts"><a class="btn bp" href="'+SYS[k][1]+'">เปิดใช้งาน →</a>'+renew+'</div></div>';
+    var renew=(ex||tr||left<=7)&&buy?'<a href="'+esc(buy)+'" target="_blank" rel="noopener">'+(tr?"ซื้อเลย":"ต่ออายุ")+' →</a>':"";
+    return '<div class="card"><a class="main" href="'+SYS[k][1]+'"><span class="ic">'+icon(k)+'</span><span class="tx"><b>'+esc(SYS[k][0])+'</b><span class="st '+(ex?"bad":left<=7?"warn":"")+'">'+tag+esc(st)+'</span></span><span class="go">เปิด<i>›</i></span></a>'+
+      (renew?'<div class="rn">'+renew+'</div>':"")+'</div>';
   }
   var last="";
   function render(){
