@@ -55,6 +55,7 @@ header.top .hb2{display:flex;align-items:center;gap:8px;text-decoration:none;fon
 header.top .nav{margin-left:auto;display:flex;gap:6px;align-items:center}
 @media(min-width:901px){header.top .hb2{display:none}header.top:has(.nav:empty){display:none}}
 .dbar{background:var(--p);color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:500}.dbar a{color:#fff}
+.ebar{background:var(--lav)!important}
 .sbar{background:var(--butter);padding:8px clamp(14px,3vw,34px);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
 main{padding:22px clamp(14px,3vw,34px) 110px;max-width:1240px;width:100%}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
@@ -368,7 +369,8 @@ function top(id,extra){const m=MENU[mi(id)];const mp=['overview','income','expen
   return '<div class="top"><div class="ttl"><span class="ib" style="--c:'+col(id)+'">'+ic(m[2])+'</span><div><h1>'+m[1]+'</h1><p>'+SUB[id]+'</p></div></div><div class="row">'
   +(mp?'<div class="mp"><button class="btn ico sm" data-act="m-1" aria-label="เดือนก่อน" style="border:0">'+ic('l')+'</button><span>'+(id==='reports'?'ปี '+pd(ui.month+'-01').toLocaleDateString('th-TH',{year:'numeric'}).replace(/\D+/g,' ').trim():thm(ui.month))+'</span><button class="btn ico sm" data-act="m1" aria-label="เดือนถัดไป" style="border:0">'+ic('r')+'</button></div>':'')+(extra||'')+'</div></div>'}
 const sampleNote=()=>S.sample&&!DEMO?'<p class="note">ตัวเลขในหน้านี้เป็นข้อมูลตัวอย่างของร้านสมมุติ</p>':'';
-function bars(){$('#demoBar').innerHTML=DEMO?'<div class="dbar">ข้อมูลตัวอย่าง ไม่บันทึก · <a href="./">ไปหน้าใช้งานจริง</a></div>':S.sample?'<div class="sbar"><span>กำลังดูข้อมูลตัวอย่าง ลองกดเล่นได้เต็มที่</span><button class="btn sm pr" data-act="fresh">ลบตัวอย่าง เริ่มใช้จริง</button></div>':''}
+function bars(){$('#demoBar').innerHTML=DEMO?'<div class="dbar">ข้อมูลตัวอย่าง ไม่บันทึก · <a href="./">ไปหน้าใช้งานจริง</a></div>':S.sample?'<div class="sbar"><span>กำลังดูข้อมูลตัวอย่าง ลองกดเล่นได้เต็มที่</span><button class="btn sm pr" data-act="fresh">ลบตัวอย่าง เริ่มใช้จริง</button></div>':isBlank()?'<div class="sbar ebar"><span>ร้านยังว่างอยู่ · อยากเห็นหน้าตาตอนมีออเดอร์จริงก่อนไหมคะ</span><button class="btn sm pr" data-act="demo">โหลดข้อมูลตัวอย่าง</button></div>':''}
+function isBlank(){return !S.products.length&&!S.orders.length&&!S.contacts.length&&!S.expenses.length&&!['income','tasks','events','goals'].some(k=>(S[k]||[]).length)}
 const kpi=(l,v,sub,c,i)=>'<div class="kpi" style="--c:var('+c+')"><div class="l">'+l+ic(i)+'</div><div class="num">'+v+'</div><small>'+(sub||'&nbsp;')+'</small></div>';
 function bars6(key){const ms=[];for(let k=5;k>=0;k--)ms.push(addM(ui.month,-k));const d=ms.map(m=>{const a=agg(m);return [a.rev,a.cogs+a.fees+a.opex,m]});const mx=Math.max(1,...d.map(x=>Math.max(x[0],x[1])));
   return '<div class="leg"><span><b></b>รายรับ</span><span><b class="c2"></b>ต้นทุน + ค่าใช้จ่าย</span></div><div class="bars">'+d.map(x=>'<div title="'+thm(x[2])+'"><div class="pair"><i style="height:'+(x[0]/mx*100)+'%"></i><i style="height:'+(x[1]/mx*100)+'%"></i></div><small'+(x[2]===ui.month?' style="color:var(--p);font-weight:600"':'')+'>'+thms(x[2])+'</small></div>').join('')+'</div>'}
@@ -603,7 +605,7 @@ document.addEventListener('click',e=>{
   else if(a==='cp'){copy(JSON.stringify(S),'คัดลอกแล้ว วางเก็บใน LINE Keep หรือโน้ตได้เลย');markBackup()}
   else if(a==='rtx'){const t=$('#rt').value.trim();t&&restore(t)}
   else if(a==='fresh')ask('ล้างข้อมูลทั้งหมด แล้วเริ่มร้านใหม่แบบว่างเปล่า',()=>{const tone=S.shop.tone,fees=S.shop.fees;S=blank();S.shop.tone=tone;S.shop.fees=fees;save();try{localStorage.setItem('edm_sync_wipe','1')}catch(e){}if(window.EDM_MEMBER&&EDM_MEMBER.me&&EDM_MEMBER.push)EDM_MEMBER.push(true);ui.calc=null;location.hash='setup';render();toast('พร้อมเริ่มร้านใหม่แล้ว ใส่ชื่อร้านได้เลย')},'ล้างและเริ่มใหม่');
-  else if(a==='demo')ask('แทนที่ข้อมูลปัจจุบันด้วยข้อมูลตัวอย่าง',()=>{S=sample();save();ui.calc=null;applyTone();render();toast('โหลดข้อมูลตัวอย่างแล้ว')});
+  else if(a==='demo'){const go=()=>{S=sample();save();ui.calc=null;applyTone();render();toast('โหลดข้อมูลตัวอย่างแล้ว ลองกดดูทุกเมนูได้เลย')};if(isBlank())go();else ask('แทนที่ข้อมูลปัจจุบันด้วยข้อมูลตัวอย่าง (ข้อมูลที่กรอกไว้จะหายไป แนะนำสำรองไฟล์ก่อน)',go)}
 });
 function copy(t,msg){navigator.clipboard.writeText(t).then(()=>toast(msg),()=>{const ta=openM(mhead('คัดลอกข้อความนี้','copy','var(--sky)')+'<textarea class="in" style="min-height:220px" readonly>'+esc(t)+'</textarea><p class="note">กดค้างแล้วเลือกคัดลอก</p>').querySelector('textarea');ta.select()})}
 document.addEventListener('change',e=>{const t=e.target;
