@@ -11,9 +11,9 @@ var SIDE=[
  ["buy","ซื้อ","cart",[["ทำรายการ",[S_("ใบสั่งซื้อ",""),S_("จ่ายเงินมัดจำ",""),S_("ซื้อเงินสด","tx",{f:"out"}),S_("ซื้อเงินเชื่อ","buy",{pf:"all"}),S_("บันทึกค่าใช้จ่ายอื่น ๆ","!exp")]],
   ["ทะเบียน",[S_("ผู้จำหน่าย","buy",{pf:"sup"}),S_("ค่าใช้จ่ายอื่น ๆ","")]],
   ["เครื่องมือ",[S_("คำนวณยอดเจ้าหนี้ใหม่","!recalc")]]]],
- ["fin","การเงิน","bank",[["รับเงิน",[S_("ใบวางบิล","bill",{bf:"bn"}),S_("บันทึกวันนัดรับชำระ",""),S_("ใบเพิ่มหนี้ · ใบลดหนี้","bill",{bf:"adj"}),S_("รับชำระหนี้","bill",{bf:"ar"}),S_("ใบเสร็จรับเงิน","bill",{bf:"rc"}),S_("ลูกหนี้คงค้างยกมา","")]],
-  ["จ่ายเงิน",[S_("รับวางบิล",""),S_("บันทึกวันนัดจ่ายชำระ",""),S_("ใบเพิ่มหนี้ · ลดหนี้จากผู้จำหน่าย",""),S_("จ่ายชำระหนี้","buy",{pf:"open"}),S_("ใบสำคัญจ่าย","buy",{pf:"pv"}),S_("เจ้าหนี้คงค้างยกมา","")]],
-  ["ธนาคาร",[S_("รายการเงินทั้งหมด","tx",{f:"all"}),S_("ฝาก · ถอน · โอนระหว่างบัญชี","tx",{f:"tr"}),S_("เช็ครับ","chq",{cq:"in"}),S_("เช็คจ่าย","chq",{cq:"out"}),S_("กระทบยอดธนาคาร","acc",{av:"rec"}),S_("ดอกเบี้ย · ค่าธรรมเนียม","")]],
+ ["fin","การเงิน","bank",[["รับเงิน",[S_("ใบวางบิล","bill",{bf:"bn"}),S_("บันทึกวันนัดรับชำระ",""),S_("ใบเพิ่มหนี้ · ใบลดหนี้","bill",{bf:"adj"}),S_("รับชำระหนี้","bill",{bf:"ar"}),S_("ใบเสร็จรับเงิน","bill",{bf:"rc"}),S_("ลูกหนี้คงค้างยกมา","ob",{ob:"ar"})]],
+  ["จ่ายเงิน",[S_("รับวางบิล",""),S_("บันทึกวันนัดจ่ายชำระ",""),S_("ใบเพิ่มหนี้ · ลดหนี้จากผู้จำหน่าย",""),S_("จ่ายชำระหนี้","buy",{pf:"open"}),S_("ใบสำคัญจ่าย","buy",{pf:"pv"}),S_("เจ้าหนี้คงค้างยกมา","ob",{ob:"ap"})]],
+  ["ธนาคาร",[S_("รายการเงินทั้งหมด","tx",{f:"all"}),S_("ฝาก · ถอน · โอนระหว่างบัญชี","tx",{f:"tr"}),S_("เช็ครับ","chq",{cq:"in"}),S_("เช็คจ่าย","chq",{cq:"out"}),S_("กระทบยอดธนาคาร","acc",{av:"rec"}),S_("เช็คยกมา","ob",{ob:"chq"}),S_("ดอกเบี้ย · ค่าธรรมเนียม","")]],
   ["ภาษีมูลค่าเพิ่ม",[S_("ภาษีซื้อ · ภาษีขาย · ภ.พ.30","vat"),S_("ภาษีซื้อยังไม่ถึงกำหนด",""),S_("ยื่นเพิ่มเติม","")]],
   ["ภาษีหัก ณ ที่จ่าย",[S_("สรุปภาษีที่ต้องนำส่ง","tax"),S_("หนังสือรับรอง 50 ทวิ","docs",{df:"wc"}),S_("รายการที่ถูกหัก","")]]]],
  ["stk","สินค้า","box",[["รายการประจำวัน",[S_("สต๊อก · ต้นทุนสินค้า","cost"),S_("รับ · เบิก · ปรับยอด",""),S_("โอนย้ายระหว่างคลัง",""),S_("ตรวจนับสินค้า","")]],
@@ -28,6 +28,7 @@ var SIDE=[
   ["รายงานอื่น",[S_("รายงานส่งผู้บริหาร","rep"),S_("วิเคราะห์ขาย · ซื้อ",""),S_("อายุลูกหนี้ · เจ้าหนี้","")]]]],
  ["setup","เริ่มระบบ","coa",[["กิจการ",[S_("ตั้งค่าเริ่มต้น","!setup"),S_("ข้อมูลกิจการ · บัญชีเงิน","set")]],
   ["บัญชี",[S_("ผังบัญชี","acc",{av:"coa"})]],
+  ["ยอดยกมา",[S_("งบทดลองยกมา","ob",{ob:"gl"}),S_("ลูกหนี้ยกมา","ob",{ob:"ar"}),S_("เจ้าหนี้ยกมา","ob",{ob:"ap"}),S_("สินค้ายกมา","ob",{ob:"stk"}),S_("เช็คยกมา","ob",{ob:"chq"})]],
   ["ทะเบียน",[S_("ลูกค้า","bill",{bf:"cu"}),S_("ผู้จำหน่าย","buy",{pf:"sup"}),S_("สินค้า · บริการ","bill",{bf:"it"})]]]],
  ["oth","อื่น ๆ","users",[["",[S_("เงินเดือน · ประกันสังคม","pay",{pw:"run"}),S_("พนักงาน","pay",{pw:"emp"}),S_("เปลี่ยนบริษัท · สำรอง Drive","!co"),S_("สำรอง · กู้คืนข้อมูล","set"),S_("ผู้ใช้และสิทธิ์",""),S_("นำเข้า · ส่งออก Excel","")]]]]];
 function sdOn(it){if(!it.v||it.v.charAt(0)==="!"||it.v!==ui.v)return false;var o=it.o||{};for(var k in o)if((ui[k]||SUBDEF[k])!==o[k])return false;return true}
@@ -82,7 +83,7 @@ vDash=function(){var td=today(),cy=+td.slice(0,4),y=ui.y||cy,m=y===cy?+td.slice(
  if(empty)h+='<div class="dwel"><b>เริ่มใช้ระบบบัญชีใน 3 ขั้น</b><div class="dws"><button data-dws="setup"><em>1</em>ตั้งค่ากิจการ<small>ชื่อ เลขภาษี VAT บัญชีเงิน</small></button><button data-dws="coa"><em>2</em>ผังบัญชี · ยอดยกมา<small>ใช้ผังมาตรฐานได้เลย</small></button><button data-dws="inv"><em>3</em>เปิดบิลแรก<small>ขายเงินเชื่อ / ขายเงินสด</small></button></div><a class="btn" href="?demo=1">ลองดูข้อมูลตัวอย่าง</a></div>';
  var inv=docs.filter(function(d){return d.type==="inv"&&d.st!=="void"}).map(function(d){return{d:d,l:invLeft(d)}}).filter(function(o){return o.l>.01}),ar=sum(inv.map(function(o){return o.l})),ov=inv.filter(function(o){return o.d.due&&o.d.due<td});
  var pi=docs.filter(function(d){return d.type==="pi"&&d.st!=="void"}).map(function(d){return{d:d,l:apLeft(d)}}).filter(function(o){return o.l>.01}),ap=sum(pi.map(function(o){return o.l})),ap7=pi.filter(function(o){return o.d.due&&o.d.due<=addDays(td,7)});
- var A=acctData(y).filter(function(o){return Math.abs(o.end)>.004||!/^chq/.test(o.id)}),cash=sum(A.map(function(o){return o.end})),c0=sum(A.map(function(o){return m?o.close[m-1]:o.open}));
+ var A=acctData(y).filter(function(o){return!/^chq/.test(o.id)}),cash=sum(A.map(function(o){return o.end})),c0=sum(A.map(function(o){return m?o.close[m-1]:o.open}));
  var r0=m?P.mR[m-1]:0,chg=r0?Math.round((P.mR[m]-r0)/Math.abs(r0)*1000)/10:0;
  h+='<div class="dkp">'+dk("รายได้เดือนนี้ (ก่อน VAT)",P.mR[m],"bill","rgba(255,255,255,.22)","#fff",r0?(chg>=0?"▲ ":"▼ ")+Math.abs(chg)+"% จากเดือนก่อน":"เดือนก่อนยังไม่มีรายได้","hot","sell|o_ar")+
   dk("ลูกหนี้ค้างรับ",ar,"recv","#E2EEF9","#3B73A8",ov.length?'<span class="r">เลยกำหนด '+ov.length+" ใบ · "+fm(sum(ov.map(function(o){return o.l})))+"</span>":inv.length+" ใบ","","sell|o_ar")+
@@ -98,6 +99,6 @@ vDash=function(){var td=today(),cy=+td.slice(0,4),y=ui.y||cy,m=y===cy?+td.slice(
   '<h3 style="margin-top:14px">กำไรขาดทุนเดือนนี้</h3><div class="dpl"><div><span>รายได้</span><b>'+fm(P.mR[m])+'</b></div><div class="s"><span>ต้นทุนขาย</span><span>'+fm(-P.mC[m])+'</span></div><div class="s"><span>ค่าใช้จ่าย</span><span>'+fm(-P.mE[m])+'</span></div><div class="tt"><span>กำไรสุทธิ</span><span class="'+(P.mNI[m]>=0?"g":"r")+'">'+fm(P.mNI[m])+"</span></div></div></div></div>";
  return h};
 document.addEventListener("click",function(e){var q=e.target.closest("[data-dq]");if(q){var k=q.dataset.dq;if(k==="inv")docDlg(null,"inv");else if(k==="pi")whatDlg();else if(k==="ar")goSub(["","bill",{bf:"ar"}]);else if(k==="ap")goSub(["","buy",{pf:"open"}]);else if(k==="jv")jeDlg(null,"jv");else if(k==="vat")goSub(["","vat"]);return}
- var w=e.target.closest("[data-dws]");if(w){var s=w.dataset.dws;if(s==="setup")setupDlg();else if(s==="coa")goSub(["","acc",{av:"coa"}]);else docDlg(null,"inv");return}
+ var w=e.target.closest("[data-dws]");if(w){var s=w.dataset.dws;if(s==="setup")setupDlg();else if(s==="coa")goSub(["","ob",{ob:"gl"}]);else docDlg(null,"inv");return}
  var g=e.target.closest("[data-dgo]");if(g&&!e.target.closest("[data-acb]")){var p=g.dataset.dgo.split("|");pickMenu();var G=MENU.filter(function(x){return x[0]===p[0]})[0];if(G){var sb=G[2].filter(function(x){return x[0]===p[1]})[0]||G[2][0];goSub(sb)}return}
  var r=e.target.closest("[data-dpd]");if(r){var d=docById(r.dataset.dpd);if(d)docDlg(d)}});

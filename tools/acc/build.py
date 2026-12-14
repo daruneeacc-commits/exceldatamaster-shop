@@ -30,11 +30,18 @@ rep('lid=id==="main"?"":id', 'lid=id==="ac_main"?"":id.replace(/^ac_/,"")')
 rep('if(!j.list.length){msg("ยังไม่มีข้อมูลบน Drive");return}', 'j.list=j.list.filter(function(c){return/^ac_/.test(c.id)});if(!j.list.length){msg("ยังไม่มีข้อมูลบน Drive");return}', 1)
 # 4) ฟอนต์ Anuphan
 rep("css2?family=IBM+Plex+Sans+Thai", "css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai", 1)
-# 5) CSS + JS addon
+# 5) ยอดยกมา (ob.js)
+rep('function docTx(){var R=[];docs.forEach(function(d){if(d.st==="void")return;', 'function docTx(){var R=[];docs.forEach(function(d){if(d.st==="void"||d.ob)return;', 1)
+rep('function allTx(){return tx.concat(docTx())}', 'function allTx(){return tx.concat(docTx(),obStk())}', 1)
+rep('var p0=+(cfg.co||{}).paid0||0;if(p0)L.push(J("3110",0,p0));', 'var OG=(cfg.ob||{}).gl||{};Object.keys(OG).forEach(function(c){var v=+OG[c]||0;if(v){L.push(J(c,v>0?v:0,v<0?-v:0));tot+=v}});var p0=+(cfg.co||{}).paid0||0;if(p0)L.push(J("3110",0,p0));', 1)
+rep('(typeof jeM!=="undefined"?jeM:[]).forEach(function(j){var o=0', 'obCfg().chq.forEach(function(c){var q=c.chq||{};G["ob|"+c.id]={k:"ob|"+c.id,t:c.t,no:c.no||"",bank:c.bank||"",br:c.br||"",d:c.d,rd:c.d,p:c.p||"",a:+c.a||0,st:q.st||"p",cd:q.cd||"",ctx:q.ctx||"",xs:[],js:[c]}});\n(typeof jeM!=="undefined"?jeM:[]).forEach(function(j){var o=0', 1)
+rep('h+=v==="tax"?vTax()', 'h+=v==="ob"?vOb():v==="tax"?vTax()', 1)
+# 6) CSS + JS addon
 css = open(os.path.join(D, "addon.css"), encoding="utf-8").read()
 i = s.index("</style>"); s = s[:i] + css + s[i:]
 js = open(os.path.join(D, "addon.js"), encoding="utf-8").read()
 ic = json.load(open(os.path.join(D, "icons.json"), encoding="utf-8"))
+js += "\n" + open(os.path.join(D, "ob.js"), encoding="utf-8").read()
 js = js.replace("__ICONS__", json.dumps(ic, ensure_ascii=False))
 rep("\nrender();\n})();\n</script>", "\n" + js + "\nrender();\n})();\n</script>", 1)
 s = s.replace("<!doctype html>", "<!doctype html>\n<!-- สร้างอัตโนมัติจาก tools/acc/build.py (ต้นทาง cashflow/index.html) ห้ามแก้ไฟล์นี้ตรง ๆ -->", 1)
