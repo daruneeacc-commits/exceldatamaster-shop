@@ -358,6 +358,8 @@ body.acs .card{border-color:var(--line);border-radius:18px}
 .obg input:disabled{background:#F5F0EB;color:var(--sub)}
 .obg tr.obh td{background:#FBF4EE;font-weight:700;font-size:12px;color:var(--sub)}
 .dtbl tr.obs td{font-weight:700;border-top:2px solid var(--line)}
+.anb{background:#F7F1EA;border-radius:6px;height:10px;overflow:hidden}.anb i{display:block;height:100%;background:linear-gradient(90deg,#E59A72,#C8714F);border-radius:6px}
+.bdi{max-width:150px}
 </style>
 </head>
 <body>
@@ -690,7 +692,7 @@ function bindTb(){var y=$("#yy");if(y)y.onchange=function(){ui.y=+this.value;sui
 
 /* ========== render ========== */
 function render(){if(ui.v==="indirect")ui.v="dash";nav();var v=ui.v;var h=(DEMO?'<div class="card" style="background:#fde8e8;border:2px solid #e11d48;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5"><b style="color:#b91c1c">⚠️ หน้านี้คือข้อมูลตัวอย่าง · ที่คีย์จะไม่ถูกบันทึก</b><a class="btn p" href="./" style="margin-left:auto">ไปหน้าข้อมูลจริงของฉัน →</a></div>':"");
- h+=v==="ob"?vOb():v==="ord"?vOrd():v==="age"?vAge():v==="appt"?vAppt():v==="count"?vCount():v==="tax"?vTax():v==="pay"?vPay():v==="chq"?vChq():v==="docs"?vDocs():v==="bill"?vBill():v==="buy"?vBuy():v==="acc"?vAcc():v==="vat"?vVat():v==="cost"?vCost():v==="dash"?vDash():v==="direct"?vDirect():v==="indirect"?vIndirect():v==="tx"?vTx():v==="rep"?vRep():vSet();
+ h+=v==="ob"?vOb():v==="ord"?vOrd():v==="age"?vAge():v==="appt"?vAppt():v==="count"?vCount():v==="ana"?vAna():v==="whtr"?vWhtR():v==="bud"?vBud():v==="tax"?vTax():v==="pay"?vPay():v==="chq"?vChq():v==="docs"?vDocs():v==="bill"?vBill():v==="buy"?vBuy():v==="acc"?vAcc():v==="vat"?vVat():v==="cost"?vCost():v==="dash"?vDash():v==="direct"?vDirect():v==="indirect"?vIndirect():v==="tx"?vTx():v==="rep"?vRep():vSet();
  $("#main").innerHTML=h;bindTb();bind[v]&&bind[v]()}
 var bind={};
 
@@ -2070,17 +2072,17 @@ var SIDE=[
   ["จ่ายเงิน",[S_("รับวางบิล",""),S_("บันทึกวันนัดจ่ายชำระ","appt",{ag:"ap"}),S_("ใบเพิ่มหนี้ · ลดหนี้จากผู้จำหน่าย",""),S_("จ่ายชำระหนี้","buy",{pf:"open"}),S_("ใบสำคัญจ่าย","buy",{pf:"pv"}),S_("เจ้าหนี้คงค้างยกมา","ob",{ob:"ap"})]],
   ["ธนาคาร",[S_("รายการเงินทั้งหมด","tx",{f:"all"}),S_("ฝาก · ถอน · โอนระหว่างบัญชี","tx",{f:"tr"}),S_("เช็ครับ","chq",{cq:"in"}),S_("เช็คจ่าย","chq",{cq:"out"}),S_("กระทบยอดธนาคาร","acc",{av:"rec"}),S_("เช็คยกมา","ob",{ob:"chq"}),S_("ดอกเบี้ยรับ","!int"),S_("ค่าธรรมเนียมธนาคาร","!fee")]],
   ["ภาษีมูลค่าเพิ่ม",[S_("ภาษีซื้อ · ภาษีขาย · ภ.พ.30","vat"),S_("ภาษีซื้อยังไม่ถึงกำหนด",""),S_("ยื่นเพิ่มเติม","")]],
-  ["ภาษีหัก ณ ที่จ่าย",[S_("สรุปภาษีที่ต้องนำส่ง","tax"),S_("หนังสือรับรอง 50 ทวิ","docs",{df:"wc"}),S_("รายการที่ถูกหัก","")]]]],
+  ["ภาษีหัก ณ ที่จ่าย",[S_("สรุปภาษีที่ต้องนำส่ง","tax"),S_("หนังสือรับรอง 50 ทวิ","docs",{df:"wc"}),S_("ภาษีที่ถูกหัก (เครดิตภาษี)","whtr")]]]],
  ["stk","สินค้า","box",[["รายการประจำวัน",[S_("สต๊อก · ต้นทุนสินค้า","cost"),S_("ตรวจนับ · ปรับยอดสต๊อก","count"),S_("โอนย้ายระหว่างคลัง","")]],
   ["การผลิต",[S_("เบิกวัตถุดิบเพื่อผลิต",""),S_("รับสินค้าสำเร็จรูป",""),S_("แบ่งบรรจุ · แปลงสินค้า","")]],
   ["ทะเบียน",[S_("สินค้า · บริการ","bill",{bf:"it"}),S_("สินค้าชุด",""),S_("หน่วยนับ · คลัง","")]]]],
  ["gl","บัญชี","book",[["ลงประจำวัน",[S_("สมุดรายวันทั้งหมด","acc",{av:"jnl",jt:"all"}),S_("สมุดรายวันรับ","acc",{av:"jnl",jt:"rv"}),S_("สมุดรายวันจ่าย","acc",{av:"jnl",jt:"pv"}),S_("สมุดรายวันขาย","acc",{av:"jnl",jt:"sj"}),S_("สมุดรายวันซื้อ","acc",{av:"jnl",jt:"pj"}),S_("สมุดรายวันทั่วไป","acc",{av:"jnl",jt:"jv"})]],
   ["ทรัพย์สิน",[S_("ทะเบียนทรัพย์สิน · ค่าเสื่อม","acc",{av:"fa"})]],
-  ["วางแผน",[S_("งบประมาณ",""),S_("แผนก · โครงการ","")]],
+  ["วางแผน",[S_("งบประมาณ","bud"),S_("แผนก · โครงการ","")]],
   ["สิ้นงวด",[S_("ปิดงวดบัญชี","!lock")]]]],
  ["rep","รายงาน","chart",[["งบการเงิน",[S_("งบทดลอง","acc",{av:"tb"}),S_("งบกำไรขาดทุน","acc",{av:"pl"}),S_("งบดุล","acc",{av:"bs"}),S_("งบกระแสเงินสด","direct"),S_("บัญชีแยกประเภท","acc",{av:"gl"})]],
   ["เอกสาร",[S_("พิมพ์เอกสารทั้งหมด","docs",{df:"all"}),S_("เอกสารขาย","docs",{df:"sale"}),S_("ใบเสร็จ","docs",{df:"rc"}),S_("ใบสำคัญจ่าย","docs",{df:"pv"})]],
-  ["รายงานอื่น",[S_("รายงานส่งผู้บริหาร","rep"),S_("วิเคราะห์ขาย · ซื้อ",""),S_("อายุลูกหนี้","age",{ag:"ar"}),S_("อายุเจ้าหนี้","age",{ag:"ap"})]]]],
+  ["รายงานอื่น",[S_("รายงานส่งผู้บริหาร","rep"),S_("วิเคราะห์การขาย","ana",{an:"sale"}),S_("วิเคราะห์การซื้อ","ana",{an:"buy"}),S_("อายุลูกหนี้","age",{ag:"ar"}),S_("อายุเจ้าหนี้","age",{ag:"ap"})]]]],
  ["setup","เริ่มระบบ","coa",[["กิจการ",[S_("ตั้งค่าเริ่มต้น","!setup"),S_("ข้อมูลกิจการ · บัญชีเงิน","set")]],
   ["บัญชี",[S_("ผังบัญชี","acc",{av:"coa"})]],
   ["ยอดยกมา",[S_("งบทดลองยกมา","ob",{ob:"gl"}),S_("ลูกหนี้ยกมา","ob",{ob:"ar"}),S_("เจ้าหนี้ยกมา","ob",{ob:"ap"}),S_("สินค้ายกมา","ob",{ob:"stk"}),S_("เช็คยกมา","ob",{ob:"chq"})]],
@@ -2331,6 +2333,39 @@ bind.count=function(){var S=itemStats(9999).filter(function(r){return Math.abs(r
  $$("[data-sc]").forEach(function(i){i.oninput=function(){var r=S[+i.dataset.sc],v=n(i.value.trim()),c=$('[data-scd="'+i.dataset.sc+'"]');c.textContent=v==null||isNaN(v)?"":(v-r.oh>0?"+":"")+fq(r2(v-r.oh))}});
  if($("#scOk"))$("#scOk").onclick=function(){var d=$("#scD").value;if(!d||LK(d))return;var k=0;$$("[data-sc]").forEach(function(i){var r=S[+i.dataset.sc],v=n(i.value.trim());if(v==null||isNaN(v))return;var q=r2(v-r.oh);if(!q)return;sadjL().push({id:uid(),d:d,name:r.name,q:q,u:r2(r.avg),n:$("#scN").value.trim()});k++});if(!k){toast("ไม่มีรายการที่ต้องปรับ");return}saveAll();toast("ปรับยอด "+k+" รายการแล้ว");render()};
  $$("[data-sadel]").forEach(function(b){b.onclick=function(){var a=sadjL().filter(function(z){return z.id===b.dataset.sadel})[0];if(!a||LK(a.d)||!confirm("ลบการปรับยอด "+a.name+" ?"))return;cfg.sadj=sadjL().filter(function(z){return z!==a});saveAll();render()}})};
+
+/* ---------- วิเคราะห์ขาย·ซื้อ · ภาษีถูกหัก ณ ที่จ่าย · งบประมาณ ---------- */
+SUBDEF.an="sale";SUBDEF.ab="cust";
+function anaRows(k,y){var R=[],ys=String(y);
+ docs.forEach(function(d){if(d.st==="void"||d.ob||!d.d||d.d.slice(0,4)!==ys)return;var sg=0;if(k==="sale"){if(d.type==="inv"||d.type==="cs"||d.type==="dn")sg=1;else if(d.type==="cn")sg=-1}else if(d.type==="pi")sg=1;if(!sg)return;
+  var c=docCalc(d),sub=sum((d.lines||[]).map(function(l){return(+l.q||0)*(+l.u||0)-(+l.dc||0)})),f=sub?c.base/sub:0;R.push({d:d.d,p:(d.cu||{}).n||"-",no:d.no||"",base:sg*c.base,L:(d.lines||[]).map(function(l){return{n:l.name||"-",q:sg*(+l.q||0),v:sg*((+l.q||0)*(+l.u||0)-(+l.dc||0))*f}})})});
+ tx.forEach(function(x){if(x.doc||x.t==="tr"||!x.d||x.d.slice(0,4)!==ys)return;if(k==="sale"?!(x.t==="in"&&x.c==="sales"):!(x.t==="out"&&(x.c==="supp"||(x.lines&&x.lines.length&&x.lk!=="exp"))))return;var c=calcX(x),sub=sum(c.L.map(function(l){return l.tot}));
+  R.push({d:x.d,p:x.p||"-",no:x.r||x.rcno||"",base:c.base,L:c.L.length?c.L.map(function(l){return{n:l.name||"-",q:+l.q||0,v:sub?l.tot*c.base/sub:0}}):[{n:"(ไม่ระบุรายการสินค้า)",q:0,v:c.base}]})});return R}
+function vAna(){var k=ui.an||"sale",by=ui.ab||"cust",y=ui.y||+today().slice(0,4),R=anaRows(k,y),G={},tot=0;
+ R.forEach(function(r){if(by==="item")r.L.forEach(function(l){var g=G[l.n]||(G[l.n]={n:l.n,c:0,q:0,v:0});g.c++;g.q+=l.q;g.v+=l.v;tot+=l.v});else{var key=by==="month"?r.d.slice(5,7):r.p,g=G[key]||(G[key]={n:by==="month"?MON.th[+key-1]+" "+String(y+543).slice(2):r.p,k:key,c:0,q:0,v:0});g.c++;g.v+=r.base;tot+=r.base}});
+ var L=Object.keys(G).map(function(x){return G[x]});if(by==="month")L.sort(function(a,b){return a.k<b.k?-1:1});else L.sort(function(a,b){return b.v-a.v});var mx=Math.max.apply(null,L.map(function(g){return Math.abs(g.v)}).concat([1]));
+ var h='<div class="bar"><h1>วิเคราะห์'+(k==="sale"?"การขาย":"การซื้อ")+'</h1><select class="sm" id="yy">'+yearOpts()+'</select><button class="btn" id="anCsv" style="margin-left:auto">⬇️ CSV</button></div><div class="obt">'+[["sale","ขาย"],["buy","ซื้อ"]].map(function(x){return'<button data-ank="'+x[0]+'" class="'+(k===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("")+'<span style="width:12px"></span>'+[["cust",k==="sale"?"ตามลูกค้า":"ตามผู้จำหน่าย"],["item","ตามสินค้า"],["month","ตามเดือน"]].map(function(x){return'<button data-anb="'+x[0]+'" class="'+(by===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("")+"</div>";
+ if(!L.length)return h+'<div class="card"><div class="dem">ยังไม่มีรายการในปีนี้</div></div>';
+ return h+'<div class="card"><p class="mut" style="margin-bottom:8px">มูลค่าก่อน VAT · รวม '+fm(tot)+" บาท"+(k==="sale"?" (หักใบลดหนี้แล้ว)":"")+'</p><div class="dtbw"><table class="dtbl"><tr><th>'+({cust:k==="sale"?"ลูกค้า":"ผู้จำหน่าย",item:"สินค้า / บริการ",month:"เดือน"})[by]+'</th><th class="n">'+(by==="item"?"จำนวน":"จำนวนบิล")+'</th><th class="n">มูลค่า</th><th class="n">%</th><th style="width:30%"></th></tr>'+
+  L.map(function(g){return"<tr><td>"+esc(g.n)+'</td><td class="n">'+(by==="item"?fq(r2(g.q)):g.c)+'</td><td class="n">'+fm(g.v)+'</td><td class="n">'+(tot?Math.round(g.v/tot*1000)/10:0)+'%</td><td><div class="anb"><i style="width:'+Math.max(0,Math.abs(g.v)/mx*100)+'%"></i></div></td></tr>'}).join("")+'<tr class="obs"><td>รวม</td><td></td><td class="n">'+fm(tot)+"</td><td></td><td></td></tr></table></div></div>"}
+bind.ana=function(){$$("[data-ank]").forEach(function(b){b.onclick=function(){ui.an=b.dataset.ank;sui();render()}});$$("[data-anb]").forEach(function(b){b.onclick=function(){ui.ab=b.dataset.anb;sui();render()}});
+ if($("#anCsv"))$("#anCsv").onclick=function(){var k=ui.an||"sale",y=ui.y||+today().slice(0,4),rows=[];anaRows(k,y).forEach(function(r){r.L.forEach(function(l){rows.push([r.d,r.no,r.p,l.n,l.q,r2(l.v)])})});csvDl("วิเคราะห์"+(k==="sale"?"ขาย":"ซื้อ")+"_"+(y+543)+".csv",["วันที่","เลขที่","ชื่อ","สินค้า/บริการ","จำนวน","มูลค่าก่อน VAT"],rows)}};
+/* ภาษีที่ถูกหัก ณ ที่จ่าย (เงินรับที่ลูกค้าหักไว้ = เครดิตภาษี 1151) */
+function vWhtR(){var y=ui.y||+today().slice(0,4),L=whtRows(y).filter(function(o){return o.x.t==="in"&&o.c.wht>0}),T=sum(L.map(function(o){return o.c.wht})),B=sum(L.map(function(o){return o.c.wb||o.c.base}));
+ var h='<div class="bar"><h1>ภาษีที่ถูกหัก ณ ที่จ่าย</h1><select class="sm" id="yy">'+yearOpts()+'</select><button class="btn" id="wrCsv" style="margin-left:auto">⬇️ CSV</button></div><div class="card"><p class="mut" style="margin-bottom:8px">ลูกค้าหักภาษีไว้ตอนจ่ายเงินให้เรา · ใช้เป็นเครดิตภาษีตอนยื่น ภ.ง.ด.50/51 · ควรเก็บหนังสือรับรอง 50 ทวิ ตัวจริงจากลูกค้าให้ครบ</p>';
+ if(!L.length)return h+'<div class="dem">ยังไม่มีรายการในปีนี้</div></div>';
+ return h+'<div class="dtbw"><table class="dtbl"><tr><th>วันที่</th><th>ผู้จ่ายเงิน (ผู้หัก)</th><th>เลขผู้เสียภาษี</th><th>เลขที่</th><th class="n">ฐาน</th><th class="n">ภาษีที่ถูกหัก</th></tr>'+L.map(function(o){var x=o.x;return"<tr><td>"+dDisp(x.d)+"</td><td>"+esc(x.p||"")+"</td><td>"+esc(x.tid||"")+"</td><td>"+esc(x.rcno||x.r||"")+'</td><td class="n">'+fm(o.c.wb||o.c.base)+'</td><td class="n">'+fm(o.c.wht)+"</td></tr>"}).join("")+'<tr class="obs"><td colspan="4">รวม '+L.length+' รายการ</td><td class="n">'+fm(B)+'</td><td class="n">'+fm(T)+"</td></tr></table></div></div>"}
+bind.whtr=function(){if($("#wrCsv"))$("#wrCsv").onclick=function(){var y=ui.y||+today().slice(0,4);csvDl("ภาษีถูกหัก_"+(y+543)+".csv",["วันที่","ผู้จ่ายเงิน","เลขผู้เสียภาษี","เลขที่","ฐาน","ภาษีที่ถูกหัก"],whtRows(y).filter(function(o){return o.x.t==="in"&&o.c.wht>0}).map(function(o){return[o.x.d,o.x.p||"",o.x.tid||"",o.x.rcno||o.x.r||"",r2(o.c.wb||o.c.base),o.c.wht]}))}};
+/* งบประมาณ: cfg.bud {"ปี":{"รหัสบัญชี":ยอดทั้งปี}} เทียบกับยอดจริงจากงบกำไรขาดทุน */
+function vBud(){var y=ui.y||+today().slice(0,4),B=(cfg.bud||{})[y]||{},P=plData(y),cm=y===+today().slice(0,4)?+today().slice(5,7):12,A={};
+ P.R.concat(P.C,P.E).forEach(function(r){A[r.a.c]=r.tot});var acc=COA().filter(function(a){return a.t==="R"||a.t==="X"});
+ function row(a){var b=+B[a.c]||0,v=A[a.c]||0;if(a.t==="X")v=v;var pr=b?r2(b*cm/12):0,pc=b?Math.round(v/b*100):0,R=a.t==="R",bad=b&&(R?v<pr:v>pr);
+  return"<tr><td>"+a.c+"</td><td>"+esc(a.th)+'</td><td><input class="bdi" data-bc="'+a.c+'" inputmode="decimal" value="'+(b||"")+'"></td><td class="n">'+(b?fm(pr):"")+'</td><td class="n">'+(v?fm(v):"")+'</td><td class="n">'+(b?'<span class="bd '+(bad?"r":"g")+'">'+pc+"%</span>":"")+'</td><td class="n">'+(b?fm(b-v):"")+"</td></tr>"}
+ var h='<div class="bar"><h1>งบประมาณ</h1><select class="sm" id="yy">'+yearOpts()+'</select></div><div class="card"><p class="mut" style="margin-bottom:8px">ใส่งบทั้งปีต่อบัญชี · เทียบกับยอดจริงถึงเดือน '+MON.th[cm-1]+" (งบตามสัดส่วนเดือน = งบทั้งปี × "+cm+'/12) · สีแดง = รายได้ต่ำกว่าเป้า หรือค่าใช้จ่ายเกินงบ</p><div class="dtbw"><table class="dtbl obst obg"><tr><th>รหัส</th><th>บัญชี</th><th class="n">งบทั้งปี</th><th class="n">งบถึงเดือนนี้</th><th class="n">ยอดจริง</th><th class="n">ใช้ไป/ทำได้</th><th class="n">คงเหลือ</th></tr>';
+ h+='<tr class="obh"><td colspan="7">รายได้</td></tr>'+acc.filter(function(a){return a.t==="R"}).map(row).join("")+'<tr class="obh"><td colspan="7">ต้นทุนและค่าใช้จ่าย</td></tr>'+acc.filter(function(a){return a.t==="X"&&(B[a.c]||A[a.c])}).map(row).join("");
+ var rest=acc.filter(function(a){return a.t==="X"&&!(B[a.c]||A[a.c])});
+ return h+"</table></div>"+(rest.length?'<details style="margin-top:8px"><summary class="mut" style="cursor:pointer">＋ ตั้งงบบัญชีค่าใช้จ่ายอื่น ('+rest.length+')</summary><table class="dtbl obst obg">'+rest.map(row).join("")+"</table></details>":"")+'<div style="margin-top:12px"><button class="btn p" id="bdSave">บันทึกงบประมาณ</button></div></div>'}
+bind.bud=function(){if($("#bdSave"))$("#bdSave").onclick=function(){var y=ui.y||+today().slice(0,4),B={};$$(".bdi").forEach(function(i){var v=+String(i.value).replace(/,/g,"");if(v)B[i.dataset.bc]=v});cfg.bud=cfg.bud||{};cfg.bud[y]=B;saveAll();toast("บันทึกงบประมาณแล้ว");render()}};
 
 render();
 })();
