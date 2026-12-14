@@ -370,10 +370,35 @@ html:not([data-look]) .snav button.on{background:var(--ps);color:#9C4F33}
 @media(max-width:980px){#viewSeg.snav button:not(.on){background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}}
 /* ===== ลดปุ่มซ้ำ (14 ธ.ค. 2026) ซ่อนด้วย CSS เท่านั้น ปุ่ม/การทำงานเดิมยังอยู่ ===== */
 main:has(.tu-hero) #emps .empty #demo,main:has(.tu-hero) #emps .empty::before{display:none}
-.editor:has(#emps .empty) .emp-acts.sm{display:none}
-.editor:has(#emps .empty) #addEmp{background:var(--accent);color:#fff;box-shadow:none;flex:1;justify-content:center;padding:12px 18px}
 .editor>.cta{display:none}
 .editor>p.note{font-size:.74rem;line-height:1.55;margin:0 4px}
+/* ===== เมนูทั้งหมดอยู่แถบซ้าย (14 ธ.ค. 2026) ปุ่มเดิม id เดิม ย้ายตำแหน่งอย่างเดียว ===== */
+.side .snav [hidden]{display:none!important}
+.snav+.snav{margin-top:6px}
+.snav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:.93rem;font-weight:500}
+.snav a:hover{background:var(--soft)}
+.snav a::before{content:"";width:26px;height:26px;border-radius:9px;flex:none;background:var(--soft) center/18px no-repeat}
+.sact .pri{background:var(--accent)!important;color:#fff!important;font-weight:700;margin:2px 0 4px}
+.sact .pri::before{background-color:#fff!important}
+.sact [hidden]{display:none!important}
+#fillAll::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3B40' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='%23E2F1E9'/%3E%3Cpath d='M8 12.3l2.7 2.7L16 9.6'/%3E%3C/svg%3E")!important}
+#addEmp::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3B40' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='8.5' r='3.4' fill='%23FAECE2'/%3E%3Cpath d='M3.5 20c.7-3.8 3.4-5.8 6.5-5.8 1.4 0 2.7.4 3.8 1.1M18 13.5v6M15 16.5h6'/%3E%3C/svg%3E")!important}
+#bulkBtn::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3B40' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='14' rx='2.5' fill='%23fff'/%3E%3Cpath d='M4.5 6h15v3h-15z' fill='%23F8E7A8' stroke='none'/%3E%3Cpath d='M3.5 9.5h17M9 9.5V19M3.5 14.2h17'/%3E%3C/svg%3E")!important}
+#copyPrev::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3B40' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12.5' rx='2.5' fill='%23E4EDF7'/%3E%3Cpath d='M16 8V5.5A2 2 0 0 0 14 3.5H6A2 2 0 0 0 4 5.5v8a2 2 0 0 0 2 2h2'/%3E%3C/svg%3E")!important}
+#midBtn::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3B40' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='7' rx='6.5' ry='2.6' fill='%23F8E7A8'/%3E%3Cpath d='M5.5 7v4c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6V7M5.5 11v4c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6v-4'/%3E%3C/svg%3E")!important}
+#coLink::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3B40' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20.5V6.2l7-2.7v17' fill='%23F8F1D9'/%3E%3Cpath d='M12 9h7v11.5' fill='%23fff'/%3E%3Cpath d='M3.5 20.5h17M8 8.5v.01M8 12v.01M8 15.5v.01M15.5 12.5v.01M15.5 16v.01'/%3E%3C/svg%3E")!important}
+#dataBtn::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3B40' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3.5h11l3.5 3.5v13H5z' fill='%23DDEBF8'/%3E%3Cpath d='M8 3.5v5h7v-5M8 20.5v-6h8v6'/%3E%3C/svg%3E")!important}
+#shopLink::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3B40' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h16v10H4z' fill='%23FCEBB0'/%3E%3Cpath d='M3 10l2-5.5h14L21 10M9.5 20v-5h5v5'/%3E%3C/svg%3E")!important}
+@media(max-width:980px){
+  .side{display:block}
+  main:has(#previewWrap.show) .sact,main:has(#previewWrap.show) .sset{display:none}
+  main:not(:has(#previewWrap.show)) #viewSeg{display:none}
+  .snav+.snav{margin-top:0}
+  .sact,.sset{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:none}
+  .sact button,.sset button,.sset a{width:auto;flex:none;white-space:nowrap;background:var(--card)!important;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:.84rem}
+  .sact .pri{background:var(--accent)!important;box-shadow:none}
+  .sset a::before,.sact button::before,.sset button::before{width:22px;height:22px;background-size:15px}
+}
 @media print{.side{display:none!important}}
 </style>
 <meta name="theme-color" content="#C8582A">
@@ -383,7 +408,7 @@ main:has(.tu-hero) #emps .empty #demo,main:has(.tu-hero) #emps .empty::before{di
 <header class="top"><div class="in">
   <a class="brand" href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A3A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="18.4" height="12" rx="2.5" fill="#FFD3BA"/><circle cx="12" cy="12" r="2.8" fill="#FFE08A"/><path d="M6 9v6M18 9v6"/></svg>Excel Data Master <small>· คำนวณเงินเดือน</small></a>
   <nav class="nav">
-    <button class="btn sm ghost" id="dataBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A3A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11l3.5 3.5v13H5z" fill="#DDEBF8"/><path d="M8 3.5v5h7v-5M8 20.5v-6h8v6"/></svg>สำรอง / นำเข้า</button>
+    
     <a class="btn sm ghost" href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A3A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4z" fill="#FCEBB0"/><path d="M3 10l2-5.5h14L21 10M9.5 20v-5h5v5"/></svg>ร้านเทมเพลต</a>
   </nav>
 </div></header>
@@ -391,7 +416,7 @@ main:has(.tu-hero) #emps .empty #demo,main:has(.tu-hero) #emps .empty::before{di
 <div class="mtabs"><button data-mt="edit" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A3A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19z" fill="#FFE3D2"/><path d="M13.8 7l3.2 3.2"/></svg>กรอกข้อมูล</button><button data-mt="view"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A3A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z" fill="#DCF2E6"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg>สลิป / สรุป</button></div>
 
 <main>
-  <aside class="side no-print" id="side"><div class="snav" id="viewSeg"><b class="sl">เงินเดือน</b><button data-v="dash">ภาพรวม</button><button data-v="slip">สลิปคนนี้</button><button data-v="all">สลิปทุกคน</button><button data-v="month">สรุปเงินเดือน</button><button data-v="bank">รายการโอนเงิน</button><button data-v="mid" id="vMid" hidden>จ่ายกลางเดือน</button><b class="sl">ภาษี · ประกันสังคม</b><button data-v="sso">ประกันสังคม สปส.1-10</button><button data-v="tax">ภ.ง.ด.1 / ภ.ง.ด.3</button><button data-v="cert">50 ทวิ (รายปี)</button><b class="sl">รายงาน</b><button data-v="dept">ต้นทุนตามแผนก</button><button data-v="year">สะสมทั้งปี</button></div></aside>
+  <aside class="side no-print" id="side"><div class="snav sact"><b class="sl">งานเดือนนี้</b><button type="button" class="pri" id="fillAll">คิดเงินเดือนให้ทุกคน</button><button type="button" class="" id="addEmp">เพิ่มพนักงาน</button><button type="button" class="" id="bulkBtn">กรอกทุกคนแบบตาราง</button><button type="button" class="" id="copyPrev">คัดลอกจากเดือนก่อน</button><button type="button" class="" id="midBtn">จ่ายงวดกลางเดือน (1–15)</button></div><div class="snav" id="viewSeg"><b class="sl">เงินเดือน</b><button data-v="dash">ภาพรวม</button><button data-v="slip">สลิปคนนี้</button><button data-v="all">สลิปทุกคน</button><button data-v="month">สรุปเงินเดือน</button><button data-v="bank">รายการโอนเงิน</button><button data-v="mid" id="vMid" hidden>จ่ายกลางเดือน</button><b class="sl">ภาษี · ประกันสังคม</b><button data-v="sso">ประกันสังคม สปส.1-10</button><button data-v="tax">ภ.ง.ด.1 / ภ.ง.ด.3</button><button data-v="cert">50 ทวิ (รายปี)</button><b class="sl">รายงาน</b><button data-v="dept">ต้นทุนตามแผนก</button><button data-v="year">สะสมทั้งปี</button></div><div class="snav sset"><b class="sl">ตั้งค่า · ข้อมูล</b><button type="button" class="" id="coLink">ข้อมูลบริษัท (ใช้พิมพ์สลิป)</button><button type="button" class="" id="dataBtn">สำรอง / นำเข้า</button><a id="shopLink" href="/">ร้านเทมเพลต</a></div></aside>
   <section class="editor" id="editor">
     <div class="card">
       <h2>งวดเงินเดือน <small id="periodInfo"></small></h2>
@@ -408,8 +433,6 @@ main:has(.tu-hero) #emps .empty #demo,main:has(.tu-hero) #emps .empty::before{di
       <h2>พนักงาน <small id="empCount"></small></h2>
       <div class="emps" id="emps"></div>
       <div class="mbar" id="mBar"></div>
-      <div class="emp-acts"><button class="btn main" id="fillAll">✓ คิดเงินเดือนให้ทุกคน</button><button class="btn ghost" id="addEmp">＋ เพิ่มพนักงาน</button></div>
-      <div class="emp-acts sm"><button class="btn sm ghost" id="bulkBtn"><i class="pi" data-i="table"></i>กรอกทุกคนแบบตาราง</button><button class="btn sm ghost" id="copyPrev">↻ คัดลอกจากเดือนก่อน</button><button class="btn sm ghost" id="midBtn"><i class="pi" data-i="mid"></i>จ่ายงวดกลางเดือน (1–15)</button></div>
       <div class="tbar" id="timeBar" hidden></div>
     </div>
 
@@ -1104,6 +1127,7 @@ renderAll();
 window.__pay={pit,bahtText,calcMonth,calcUpTo,exportExcel,get emps(){return emps},get co(){return co}};
 })();
 </script>
+<script>document.getElementById("coLink").onclick=function(){var d=document.getElementById("coMore");if(!d)return;d.open=true;var m=document.querySelector(".mtabs [data-mt=edit]");if(m&&innerWidth<=980&&!m.classList.contains("on"))m.click();setTimeout(function(){d.scrollIntoView({behavior:"smooth",block:"start"})},50)};</script>
 <script src="../assets/tool-ui.js?v=5" defer></script>
 <script src="../assets/track.js?v=6" defer></script><script>window.EDM_TRY=1;/* ลองใช้ก่อนไม่ต้องสมัคร 7 วัน (เจ้าของเลือก 10 ธ.ค.) */</script><script src="../assets/member.js?v=125" defer></script>
 <script src="../assets/docshare.js?v=2" defer></script>
