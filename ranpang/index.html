@@ -463,7 +463,7 @@ PG.pricing.out=()=>{const c=ui.calc,base=num(c.cost)+num(c.pack)+num(c.ship),f=n
    return '<div class="seg">'+parts.map(x=>'<i style="width:'+(x[1]/pr*100)+'%;background:var('+x[2]+')" title="'+x[0]+'"></i>').join('')+'</div><div class="leg">'+parts.map(x=>'<span><b style="background:var('+x[2]+')"></b>'+x[0]+' '+baht(x[1])+'</span>').join('')+'</div>'};
   let h='<h2>ราคาที่ควรขาย</h2>';
   if(den<=0)h+='<p class="dn">ค่าธรรมเนียม + กำไร + VAT รวมกันเกิน 100% ลองลดกำไรที่ตั้งไว้</p>';
-  else{const pr=base/den,nice=pr>30?Math.ceil(pr/10)*10-1:Math.ceil(pr);h+='<div class="big">'+baht(Math.ceil(pr))+'</div><p class="mute">ราคาสวยแนะนำ <b class="num" style="color:var(--p);font-size:20px">'+baht(nice)+'</b></p>'+segs(nice)}
+  else{const pr=base/den,nice=pr>30?Math.ceil((pr+1)/10)*10-1:Math.ceil(pr);h+='<div class="big">'+baht(Math.ceil(pr))+'</div><p class="mute">ราคาสวยแนะนำ <b class="num" style="color:var(--p);font-size:20px">'+baht(nice)+'</b></p>'+segs(nice)}
   return h};
 PG.pricing.test=()=>{const c=ui.calc,base=num(c.cost)+num(c.pack)+num(c.ship),f=num(c.fee)/100,v=c.vat?7/107:0,t=num(c.test),tp=t-base-t*f-t*v;
   if(t<=0)return '';const parts=[['ต้นทุน+แพ็ก+ส่ง',base,'--b2'],['ค่าธรรมเนียม',t*f,'--peach'],['VAT',t*v,'--lav'],['กำไร',tp,'--mint']].filter(x=>x[1]>0);
