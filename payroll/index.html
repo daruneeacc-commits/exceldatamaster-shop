@@ -400,6 +400,33 @@ main:has(.tu-hero) #emps .empty #demo,main:has(.tu-hero) #emps .empty::before{di
   .sset a::before,.sact button::before,.sset button::before{width:22px;height:22px;background-size:15px}
 }
 @media print{.side{display:none!important}}
+/* ===== ส่วนกรอก (งวด/พนักงาน/บันทึก) ให้โล่ง ไม่รก (14 ธ.ค. 2026) หน้าตาอย่างเดียว ===== */
+html:not([data-look]) .editor>.card:first-of-type{padding:14px 16px;gap:10px}
+html:not([data-look]) .editor>.card:first-of-type .f{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:10px}
+html:not([data-look]) .editor>.card:first-of-type .f label{font-size:.82rem;margin:0}
+html:not([data-look]) .editor>.card:first-of-type .f .in-{width:auto;max-width:190px;padding:6px 10px}
+html:not([data-look]) #emps{gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+html:not([data-look]) #emps:has(.empty){border:0;background:none}
+html:not([data-look]) #emps .emp{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:9px 12px;gap:10px}
+html:not([data-look]) #emps .emp:last-child{border-bottom:0}
+html:not([data-look]) #emps .emp.on{background:var(--ps);box-shadow:inset 3px 0 0 var(--accent)}
+html:not([data-look]) #emps .emp .av{width:32px;height:32px;border-radius:11px;font-size:.9rem}
+html:not([data-look]) #emps .emp b{font-size:.9rem;display:inline}
+html:not([data-look]) #emps .emp br{display:none}
+html:not([data-look]) #emps .emp>span:nth-child(2){min-width:0;flex:1;display:flex;flex-wrap:wrap;align-items:center;column-gap:6px}
+html:not([data-look]) #emps .emp>span:nth-child(2)>small{order:3;flex-basis:100%;font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not([data-look]) #emps .emp>span:nth-child(2)>.pill{order:2}
+html:not([data-look]) #emps .emp .pill{margin:0;padding:0 7px;font-size:.66rem;vertical-align:2px}
+html:not([data-look]) #emps .emp .amt{font-size:.88rem;flex:none}
+html:not([data-look]) #emps .emp .amt small{font-size:.66rem}
+html:not([data-look]) .mbar{padding:7px 12px;font-size:.82rem}
+html:not([data-look]) #empCard h2{padding-bottom:12px;border-bottom:1px solid var(--line)}
+html:not([data-look]) #incBox h3,html:not([data-look]) #incBox+h3{display:flex;background:none;padding:12px 0 0;border-radius:0;margin-top:4px;font-size:.86rem;color:var(--ink);border-top:1px solid var(--line);align-self:stretch}
+html:not([data-look]) #incBox h3::before,html:not([data-look]) #incBox+h3::before{content:"";width:8px;height:8px;border-radius:50%;background:#3D7F68}
+html:not([data-look]) #incBox+h3::before{background:#C25A78}
+html:not([data-look]) #empCard .seg.chips button,html:not([data-look]) #empCard .chips button{padding:4px 11px;font-size:.76rem}
+html:not([data-look]) .totals{background:#FFFCFA;border:1px solid var(--line);border-radius:16px}
+html:not([data-look]) .totals .big{border-top:1px solid var(--line)}
 </style>
 <meta name="theme-color" content="#C8582A">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="เงินเดือน">
