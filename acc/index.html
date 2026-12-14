@@ -692,7 +692,7 @@ function bindTb(){var y=$("#yy");if(y)y.onchange=function(){ui.y=+this.value;sui
 
 /* ========== render ========== */
 function render(){if(ui.v==="indirect")ui.v="dash";nav();var v=ui.v;var h=(DEMO?'<div class="card" style="background:#fde8e8;border:2px solid #e11d48;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5"><b style="color:#b91c1c">⚠️ หน้านี้คือข้อมูลตัวอย่าง · ที่คีย์จะไม่ถูกบันทึก</b><a class="btn p" href="./" style="margin-left:auto">ไปหน้าข้อมูลจริงของฉัน →</a></div>':"");
- h+=v==="ob"?vOb():v==="ord"?vOrd():v==="age"?vAge():v==="appt"?vAppt():v==="count"?vCount():v==="ana"?vAna():v==="whtr"?vWhtR():v==="bud"?vBud():v==="tax"?vTax():v==="pay"?vPay():v==="chq"?vChq():v==="docs"?vDocs():v==="bill"?vBill():v==="buy"?vBuy():v==="acc"?vAcc():v==="vat"?vVat():v==="cost"?vCost():v==="dash"?vDash():v==="direct"?vDirect():v==="indirect"?vIndirect():v==="tx"?vTx():v==="rep"?vRep():vSet();
+ h+=v==="ob"?vOb():v==="ord"?vOrd():v==="age"?vAge():v==="appt"?vAppt():v==="count"?vCount():v==="ana"?vAna():v==="whtr"?vWhtR():v==="bud"?vBud():v==="prod"?vProd():v==="tax"?vTax():v==="pay"?vPay():v==="chq"?vChq():v==="docs"?vDocs():v==="bill"?vBill():v==="buy"?vBuy():v==="acc"?vAcc():v==="vat"?vVat():v==="cost"?vCost():v==="dash"?vDash():v==="direct"?vDirect():v==="indirect"?vIndirect():v==="tx"?vTx():v==="rep"?vRep():vSet();
  $("#main").innerHTML=h;bindTb();bind[v]&&bind[v]()}
 var bind={};
 
@@ -1421,7 +1421,7 @@ function docTx(){var R=[];docs.forEach(function(d){if(d.st==="void"||d.ob)return
  if(d.type==="inv"){var c=docCalc(d);c.wht=0;c.net=c.tot;var v={id:d.id,d:d.d,t:"in",c:"sales",lines:d.lines,vt:d.vt,p:cu.n||"",tid:cu.tax||"",r:d.no,_doc:d,_c:c,_ar:1,_tp:tpPay(d)?1:0};if(d.kind==="s"){v.lk="exp";v.rev="4120"}R.push(v)}
  else if(d.type==="cn"||d.type==="dn"){var iv=docById(d.ref)||{},sg=d.type==="cn"?-1:1,w={id:d.id,d:d.d,t:"in",c:"sales",lines:(d.lines||[]).map(function(l){return{name:l.name,q:sg*(+l.q||0),u:+l.u||0,code:l.code}}),vt:d.vt,p:cu.n||"",tid:cu.tax||"",r:d.no,_doc:d,_adj:sg,_tp:tpPay(iv)?1:0};if(d.kind==="s"||d.type==="dn")w.lk="exp";if(d.kind==="s")w.rev="4120";R.push(w)}
  else if(d.type==="pi"){var u={id:d.id,d:d.d,t:"out",c:d.kind==="s"?(d.cat||"oout"):"supp",lines:d.lines,vt:d.vt,p:cu.n||"",tid:cu.tax||"",r:d.sref||d.no,_doc:d,_ap:1};if(d.kind==="s")u.lk="exp";R.push(u)}});return R}
-function allTx(){return tx.concat(docTx(),obStk(),sadjTx())}
+function allTx(){return tx.concat(docTx(),obStk(),sadjTx(),prodTx())}
 function bahtText(n){n=r2(n);var neg=n<0;n=Math.abs(n);var b=Math.floor(n+1e-9),s=Math.round((n-b)*100);var D=["","หนึ่ง","สอง","สาม","สี่","ห้า","หก","เจ็ด","แปด","เก้า"],P=["","สิบ","ร้อย","พัน","หมื่น","แสน"];
  function rd(x,tail){if(!x)return"";if(x>=1e6)return rd(Math.floor(x/1e6))+"ล้าน"+rd(x%1e6,true);var str=String(x),L=str.length,o="";for(var i=0;i<L;i++){var dd=+str[i],p=L-i-1;if(!dd)continue;if(p===1&&dd===1)o+="สิบ";else if(p===1&&dd===2)o+="ยี่สิบ";else if(p===0&&dd===1&&(L>1||tail))o+="เอ็ด";else o+=D[dd]+P[p]}return o}
  return(neg?"ลบ":"")+(b?rd(b)+"บาท":"")+(s?rd(s)+"สตางค์":(b?"ถ้วน":"ศูนย์บาทถ้วน"))}
@@ -2074,8 +2074,8 @@ var SIDE=[
   ["ภาษีมูลค่าเพิ่ม",[S_("ภาษีซื้อ · ภาษีขาย · ภ.พ.30","vat"),S_("ภาษีซื้อยังไม่ถึงกำหนด",""),S_("ยื่นเพิ่มเติม","")]],
   ["ภาษีหัก ณ ที่จ่าย",[S_("สรุปภาษีที่ต้องนำส่ง","tax"),S_("หนังสือรับรอง 50 ทวิ","docs",{df:"wc"}),S_("ภาษีที่ถูกหัก (เครดิตภาษี)","whtr")]]]],
  ["stk","สินค้า","box",[["รายการประจำวัน",[S_("สต๊อก · ต้นทุนสินค้า","cost"),S_("ตรวจนับ · ปรับยอดสต๊อก","count"),S_("โอนย้ายระหว่างคลัง","")]],
-  ["การผลิต",[S_("เบิกวัตถุดิบเพื่อผลิต",""),S_("รับสินค้าสำเร็จรูป",""),S_("แบ่งบรรจุ · แปลงสินค้า","")]],
-  ["ทะเบียน",[S_("สินค้า · บริการ","bill",{bf:"it"}),S_("สินค้าชุด",""),S_("หน่วยนับ · คลัง","")]]]],
+  ["การผลิต",[S_("ผลิตสินค้า (เบิกวัตถุดิบ · รับสำเร็จรูป)","prod",{pk:"mo"}),S_("แบ่งบรรจุ · แปลงสินค้า","prod",{pk:"cv"})]],
+  ["ทะเบียน",[S_("สินค้า · บริการ","bill",{bf:"it"}),S_("สูตรผลิต · สินค้าชุด","prod",{pk:"bom"}),S_("หน่วยนับ · คลัง","")]]]],
  ["gl","บัญชี","book",[["ลงประจำวัน",[S_("สมุดรายวันทั้งหมด","acc",{av:"jnl",jt:"all"}),S_("สมุดรายวันรับ","acc",{av:"jnl",jt:"rv"}),S_("สมุดรายวันจ่าย","acc",{av:"jnl",jt:"pv"}),S_("สมุดรายวันขาย","acc",{av:"jnl",jt:"sj"}),S_("สมุดรายวันซื้อ","acc",{av:"jnl",jt:"pj"}),S_("สมุดรายวันทั่วไป","acc",{av:"jnl",jt:"jv"})]],
   ["ทรัพย์สิน",[S_("ทะเบียนทรัพย์สิน · ค่าเสื่อม","acc",{av:"fa"})]],
   ["วางแผน",[S_("งบประมาณ","bud"),S_("แผนก · โครงการ","")]],
@@ -2322,7 +2322,7 @@ bind.appt=function(){$$("[data-agk]").forEach(function(b){b.onclick=function(){u
  $$("[data-apy]").forEach(function(b){b.onclick=function(){var d=docById(b.dataset.apy);if(!d)return;if(d.type==="pi")apPayDlg(d);else payDlg(d)}})};
 /* ตรวจนับ/ปรับยอดสต๊อก: cfg.sadj [{id,d,name,q(+เกิน/−ขาด),u(ต้นทุนเฉลี่ยตอนบันทึก),n}] → allTx เสมือน + JE Dr/Cr 1140 กับ 5110 */
 function sadjL(){return cfg.sadj||(cfg.sadj=[])}
-function sadjTx(){return sadjL().filter(function(a){return+a.q}).map(function(a){var q=+a.q;return q>0?{id:"sa_"+a.id,d:a.d,t:"out",c:"supp",vt:"",p:"ปรับยอดสต๊อก",lines:[{name:a.name,q:q,u:+a.u||0}]}:{id:"sa_"+a.id,d:a.d,t:"in",c:"sales",vt:"",p:"ปรับยอดสต๊อก",lines:[{name:a.name,q:-q,u:0}]}})}
+function sadjTx(){return sadjL().filter(function(a){return+a.q}).map(function(a){var q=+a.q;return mvTx("sa_"+a.id,a.d,"ปรับยอดสต๊อก",[{name:a.name,q:q,u:+a.u||0}])})}
 var jeAll1=jeAll;jeAll=function(){var L=jeAll1();sadjL().forEach(function(a){var v=r2(Math.abs(+a.q||0)*(+a.u||0));if(!v)return;L.push({id:"sa_"+a.id,d:a.d,src:"je",jt:"jv",n:"📦 ปรับยอดสต๊อก "+a.name+" "+(+a.q>0?"+":"")+fq(+a.q)+(a.n?" · "+a.n:""),ref:"",lines:+a.q>0?[J("1140",v,0),J("5110",0,v,"สินค้าเกินจากการตรวจนับ")]:[J("5110",v,0,"สินค้าขาดจากการตรวจนับ"),J("1140",0,v)]})});return L.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:(a.src==="open"?-1:0)})};
 function vCount(){var S=itemStats(9999).filter(function(r){return Math.abs(r.oh)>.0001||r.bq}),A=sadjL().slice().sort(function(a,b){return a.d<b.d?1:-1});
  var h='<div class="bar"><h1>ตรวจนับ · ปรับยอดสต๊อก</h1></div><div class="card"><div class="obtop"><label>วันที่ตรวจนับ <input type="date" id="scD" value="'+today()+'"></label><span class="mut">ใส่จำนวนที่นับได้จริง (เว้นว่าง = ไม่ปรับ) · ผลต่างลงบัญชี สินค้าคงเหลือ (1140) คู่กับ ต้นทุนขาย (5110) ตามต้นทุนเฉลี่ย</span></div>';
@@ -2366,6 +2366,52 @@ function vBud(){var y=ui.y||+today().slice(0,4),B=(cfg.bud||{})[y]||{},P=plData(
  var rest=acc.filter(function(a){return a.t==="X"&&!(B[a.c]||A[a.c])});
  return h+"</table></div>"+(rest.length?'<details style="margin-top:8px"><summary class="mut" style="cursor:pointer">＋ ตั้งงบบัญชีค่าใช้จ่ายอื่น ('+rest.length+')</summary><table class="dtbl obst obg">'+rest.map(row).join("")+"</table></details>":"")+'<div style="margin-top:12px"><button class="btn p" id="bdSave">บันทึกงบประมาณ</button></div></div>'}
 bind.bud=function(){if($("#bdSave"))$("#bdSave").onclick=function(){var y=ui.y||+today().slice(0,4),B={};$$(".bdi").forEach(function(i){var v=+String(i.value).replace(/,/g,"");if(v)B[i.dataset.bc]=v});cfg.bud=cfg.bud||{};cfg.bud[y]=B;saveAll();toast("บันทึกงบประมาณแล้ว");render()}};
+
+/* ---------- การผลิต · แบ่งบรรจุ/แปลงสินค้า · สูตรผลิต (สินค้าชุด) ----------
+   cfg.prod [{id,k:mo|cv,no,d,out:{name,q,u},inp:[{name,q,u}],n}] · cfg.bom [{id,name,q,inp:[{name,q}]}]
+   ย้ายมูลค่าภายในสินค้าคงเหลือ (1140→1140) จึงไม่มีรายการบัญชี · เข้าสต๊อกผ่าน allTx แบบรายการเสมือน (_c กำหนดต้นทุนเอง) */
+SUBDEF.pk="mo";
+function prodL(){return cfg.prod||(cfg.prod=[])}
+function bomL(){return cfg.bom||(cfg.bom=[])}
+function mvTx(id,d,p,L){var c={L:L.map(function(l){return{name:l.name,q:l.q,u:l.u,uc:l.u,ux:l.u,tot:l.q*l.u}}),sub:0,ship:0,base:0,vat:0,tot:0,wr:0,wb:0,wht:0,net:0};return{id:id,d:d,t:"out",c:"supp",vt:"",p:p,lines:c.L,_c:c}}
+function prodTx(){var R=[];prodL().forEach(function(o){if(!o.d||!o.out||!o.out.name)return;R.push(mvTx("pr_"+o.id,o.d,(o.k==="cv"?"แปลงสินค้า ":"ผลิต ")+o.no,o.inp.filter(function(l){return l.name&&+l.q}).map(function(l){return{name:l.name,q:-(+l.q),u:+l.u||0}}).concat([{name:o.out.name,q:+o.out.q,u:+o.out.u||0}])))});return R}
+function prodNo(k,d){var key=(k==="cv"?"CV":"MO")+String(+d.slice(0,4)+543).slice(2)+d.slice(5,7),U={},n=1,re=new RegExp("^"+key+"-(\\d+)$");prodL().forEach(function(o){var r=re.exec(o.no||"");if(r)U[+r[1]]=1});while(U[n])n++;return key+"-"+("000"+n).slice(-4)}
+function stkMap(skip){var M={};itemStats(9999,skip).forEach(function(r){M[nk(r.name)]=r});return M}
+function itNames(){var K=knownItems().map(function(i){return i.name}).concat((items||[]).map(function(i){return i.name}));return K.filter(function(v,i){return K.indexOf(v)===i})}
+function vProd(){var k=ui.pk||"mo";var h='<div class="bar"><h1>'+({mo:"ผลิตสินค้า",cv:"แบ่งบรรจุ · แปลงสินค้า",bom:"สูตรผลิต · สินค้าชุด"})[k]+"</h1>"+(k==="bom"?'<button class="btn p" data-bomn style="margin-left:auto">＋ สูตรใหม่</button>':'<button class="btn p" data-prn="'+k+'" style="margin-left:auto">＋ '+(k==="cv"?"แปลงสินค้า":"ใบผลิต")+"ใหม่</button>")+'</div><div class="obt">'+[["mo","ผลิตสินค้า"],["cv","แบ่งบรรจุ · แปลงสินค้า"],["bom","สูตรผลิต · สินค้าชุด"]].map(function(x){return'<button data-pkk="'+x[0]+'" class="'+(k===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("")+"</div>";
+ if(k==="bom"){var B=bomL();return h+'<div class="card">'+(B.length?'<div class="dtbw"><table class="dtbl"><tr><th>สินค้าสำเร็จรูป</th><th class="n">ได้ต่อสูตร</th><th>วัตถุดิบ</th><th class="n">ต้นทุนประมาณ/หน่วย</th></tr>'+B.map(function(b){var M=stkMap(),c=sum(b.inp.map(function(l){return(+l.q||0)*((M[nk(l.name)]||{}).avg||0)}))/(+b.q||1);return'<tr data-bome="'+b.id+'" style="cursor:pointer"><td>'+esc(b.name)+'</td><td class="n">'+fq(+b.q||1)+"</td><td>"+b.inp.map(function(l){return esc(l.name)+" ×"+fq(+l.q)}).join(", ")+'</td><td class="n">'+fm(c)+"</td></tr>"}).join("")+"</table></div>":'<div class="dem">ยังไม่มีสูตร · ตั้งสูตรไว้ครั้งเดียว แล้วตอนผลิตเลือกสูตร ระบบเติมวัตถุดิบตามจำนวนให้</div>')+"</div>"}
+ var L=prodL().filter(function(o){return o.k===k}).sort(function(a,b){return a.d<b.d?1:-1});
+ return h+'<div class="card"><p class="mut" style="margin-bottom:8px">'+(k==="cv"?"เช่น ซื้อมาเป็นลัง แล้วแบ่งขายเป็นชิ้น · เบิกสินค้าต้นทาง แล้วรับเข้าสินค้าปลายทาง ต้นทุนย้ายตามไปทั้งหมด":"เบิกวัตถุดิบ แล้วรับสินค้าสำเร็จรูปเข้าสต๊อก ต้นทุนสินค้าสำเร็จรูป = ต้นทุนเฉลี่ยวัตถุดิบที่ใช้")+"</p>"+(L.length?'<div class="dtbw"><table class="dtbl"><tr><th>เลขที่</th><th>วันที่</th><th>เบิก</th><th>ได้</th><th class="n">ต้นทุนรวม</th><th class="n">ต้นทุน/หน่วย</th></tr>'+L.map(function(o){return'<tr data-pre="'+o.id+'" style="cursor:pointer"><td>'+esc(o.no)+"</td><td>"+dDisp(o.d)+"</td><td>"+o.inp.map(function(l){return esc(l.name)+" ×"+fq(+l.q)}).join(", ")+"</td><td>"+esc(o.out.name)+" ×"+fq(+o.out.q)+'</td><td class="n">'+fm(o.out.q*o.out.u)+'</td><td class="n">'+fm(o.out.u)+"</td></tr>"}).join("")+"</table></div>":'<div class="dem">ยังไม่มีรายการ</div>')+"</div>"}
+var prX=3;
+function rowsHtml(L,extra,cols){return L.concat(Array(extra).fill({})).map(function(l,i){return'<tr data-pir="'+i+'"><td><input data-k="name" list="prIl" value="'+esc(l.name||"")+'"></td><td><input data-k="q" inputmode="decimal" value="'+(l.q||"")+'"></td>'+(cols||"")+"</tr>"}).join("")}
+function readRows(sel){var L=[];$$(sel+" [data-pir]").forEach(function(r){var n=r.querySelector('[data-k="name"]').value.trim(),q=+String(r.querySelector('[data-k="q"]').value).replace(/,/g,"");if(n&&q>0)L.push({name:n,q:q})});return L}
+function prodDlg(o,k){var isNew=!o;o=o?JSON.parse(JSON.stringify(o)):{id:uid(),k:k,d:today(),out:{name:"",q:""},inp:[],n:""};k=o.k;prX=3;var cv=k==="cv",B=bomL();
+ showDlg((isNew?"＋ ":"")+(cv?"แปลงสินค้า":"ใบผลิต")+(isNew?"":" "+o.no),'<datalist id="prIl">'+itNames().map(function(n){return'<option value="'+esc(n)+'">'}).join("")+'</datalist><div class="fg"><div><label>วันที่</label><input type="date" id="prD" value="'+o.d+'"></div>'+(!cv&&B.length?'<div><label>ใช้สูตร</label><select id="prB"><option value="">— ไม่ใช้สูตร —</option>'+B.map(function(b){return'<option value="'+b.id+'">'+esc(b.name)+"</option>"}).join("")+"</select></div>":"")+'<div><label>หมายเหตุ</label><input id="prN" value="'+esc(o.n||"")+'"></div></div>'+
+  '<h4 style="margin:12px 0 6px">'+(cv?"① สินค้าต้นทาง (เบิกออก)":"① วัตถุดิบที่เบิก")+'</h4><div class="dtbw"><table class="dtbl obst" id="prI"><tr><th>สินค้า</th><th class="n">จำนวน</th><th class="n">คงเหลือ</th><th class="n">ต้นทุนเฉลี่ย</th></tr>'+rowsHtml(o.inp,cv?1:3,'<td class="n" data-oh></td><td class="n" data-av></td>')+'</table></div><button class="btn" id="prMore" style="margin-top:6px">＋ เพิ่มแถว</button>'+
+  '<h4 style="margin:14px 0 6px">'+(cv?"② สินค้าปลายทาง (รับเข้า)":"② สินค้าสำเร็จรูปที่ได้")+'</h4><div class="fg"><div><label>สินค้า</label><input id="prO" list="prIl" value="'+esc(o.out.name||"")+'"></div><div><label>จำนวนที่ได้</label><input id="prQ" inputmode="decimal" value="'+(o.out.q||"")+'"></div></div><div class="obw" id="prC" style="margin-top:10px;background:#F7F1EA"></div>',
+  '<button class="btn p" id="prOk">'+t("save")+"</button>"+(!isNew?'<button class="btn d" id="prDel">ลบ</button>':"")+'<button class="btn" data-close>'+t("cancel")+"</button>");
+ $("#dlg").style.width="min(820px,96vw)";var M=stkMap("pr_"+o.id);
+ function calc(){var L=readRows("#prI"),c=0,bad=[];$$("#prI [data-pir]").forEach(function(r){var n=r.querySelector('[data-k="name"]').value.trim(),s=M[nk(n)],q=+String(r.querySelector('[data-k="q"]').value).replace(/,/g,"")||0;r.querySelector("[data-oh]").textContent=s?fq(r2(s.oh)):n?"0":"";r.querySelector("[data-av]").textContent=s?fm(s.avg):"";if(n&&q>0){c+=q*(s?s.avg:0);if(!s||s.oh<q-1e-9)bad.push(n)}});
+  var oq=+String($("#prQ").value).replace(/,/g,"")||0;$("#prC").innerHTML="ต้นทุนรวม <b>"+fm(c)+"</b>"+(oq?" · ต้นทุนต่อหน่วยของสินค้าที่ได้ <b>"+fm(c/oq)+"</b>":"")+(bad.length?'<br><span style="color:#C04E6A">⚠️ สต๊อกไม่พอ: '+bad.map(esc).join(", ")+"</span>":"");return{L:L,c:c,oq:oq,bad:bad}}
+ function bindR(){$$("#prI input").forEach(function(i){i.addEventListener("input",calc)})}bindR();$("#prQ").addEventListener("input",calc);calc();
+ $("#prMore").onclick=function(){var L=readRows("#prI");prX+=3;var tb=$("#prI");tb.innerHTML=tb.rows[0].outerHTML+rowsHtml(L,prX,'<td class="n" data-oh></td><td class="n" data-av></td>');bindR();calc()};
+ if($("#prB"))$("#prB").onchange=function(){var b=B.filter(function(z){return z.id===this.value},this)[0];if(!b)return;var f=(+String($("#prQ").value).replace(/,/g,"")||+b.q||1)/(+b.q||1);$("#prO").value=b.name;if(!$("#prQ").value)$("#prQ").value=+b.q||1;var tb=$("#prI");tb.innerHTML=tb.rows[0].outerHTML+rowsHtml(b.inp.map(function(l){return{name:l.name,q:r2(l.q*f)}}),1,'<td class="n" data-oh></td><td class="n" data-av></td>');bindR();calc()};
+ $("#prOk").onclick=function(){var r=calc(),d=$("#prD").value,on=$("#prO").value.trim();if(!d||LK(d))return;if(!r.L.length||!on||!(r.oq>0)){toast("ใส่สินค้าที่เบิก สินค้าที่ได้ และจำนวนให้ครบ");return}
+  if(r.L.some(function(l){return nk(l.name)===nk(on)})){toast("สินค้าที่ได้ต้องไม่ใช่ตัวเดียวกับที่เบิก");return}
+  if(r.bad.length&&!confirm("สต๊อกไม่พอ: "+r.bad.join(", ")+"\nบันทึกต่อไหม? (สต๊อกจะติดลบ)"))return;
+  o.d=d;o.n=$("#prN").value.trim();o.inp=r.L.map(function(l){var s=M[nk(l.name)];return{name:l.name,q:l.q,u:r2(s?s.avg:0)}});o.out={name:on,q:r.oq,u:r.oq?Math.round(sum(o.inp.map(function(l){return l.q*l.u}))/r.oq*10000)/10000:0};if(!o.no)o.no=prodNo(k,d);
+  var P=prodL();if(isNew)P.push(o);else cfg.prod=P.map(function(z){return z.id===o.id?o:z});saveAll();$("#dlg").close();toast("บันทึกแล้ว · "+o.no);render()};
+ if($("#prDel"))$("#prDel").onclick=function(){if(LK(o.d)||!confirm("ลบ "+o.no+" ?"))return;cfg.prod=prodL().filter(function(z){return z.id!==o.id});saveAll();$("#dlg").close();render()}}
+function bomDlg(b){var isNew=!b;b=b?JSON.parse(JSON.stringify(b)):{id:uid(),name:"",q:1,inp:[]};prX=3;
+ showDlg((isNew?"＋ ":"✏️ ")+"สูตรผลิต · สินค้าชุด",'<datalist id="prIl">'+itNames().map(function(n){return'<option value="'+esc(n)+'">'}).join("")+'</datalist><div class="fg"><div><label>สินค้าสำเร็จรูป / สินค้าชุด</label><input id="bmN" list="prIl" value="'+esc(b.name)+'"></div><div><label>ได้ต่อ 1 สูตร (จำนวน)</label><input id="bmQ" inputmode="decimal" value="'+(b.q||1)+'"></div></div><h4 style="margin:12px 0 6px">วัตถุดิบ / ส่วนประกอบต่อ 1 สูตร</h4><div class="dtbw"><table class="dtbl obst" id="bmI"><tr><th>สินค้า</th><th class="n">จำนวน</th></tr>'+rowsHtml(b.inp,3)+'</table></div><button class="btn" id="bmMore" style="margin-top:6px">＋ เพิ่มแถว</button>',
+  '<button class="btn p" id="bmOk">'+t("save")+"</button>"+(!isNew?'<button class="btn d" id="bmDel">ลบ</button>':"")+'<button class="btn" data-close>'+t("cancel")+"</button>");
+ $("#bmMore").onclick=function(){var L=readRows("#bmI");prX+=3;var tb=$("#bmI");tb.innerHTML=tb.rows[0].outerHTML+rowsHtml(L,prX)};
+ $("#bmOk").onclick=function(){b.name=$("#bmN").value.trim();b.q=+String($("#bmQ").value).replace(/,/g,"")||1;b.inp=readRows("#bmI");if(!b.name||!b.inp.length){toast("ใส่ชื่อสินค้าและวัตถุดิบอย่างน้อย 1 รายการ");return}var L=bomL();if(isNew)L.push(b);else cfg.bom=L.map(function(z){return z.id===b.id?b:z});saveAll();$("#dlg").close();render()};
+ if($("#bmDel"))$("#bmDel").onclick=function(){if(!confirm("ลบสูตร "+b.name+" ?"))return;cfg.bom=bomL().filter(function(z){return z.id!==b.id});saveAll();$("#dlg").close();render()}}
+bind.prod=function(){$$("[data-pkk]").forEach(function(b){b.onclick=function(){ui.pk=b.dataset.pkk;sui();render()}});
+ $$("[data-prn]").forEach(function(b){b.onclick=function(){prodDlg(null,b.dataset.prn)}});$$("[data-bomn]").forEach(function(b){b.onclick=function(){bomDlg(null)}});
+ $$("[data-pre]").forEach(function(r){r.onclick=function(){var o=prodL().filter(function(z){return z.id===r.dataset.pre})[0];if(o)prodDlg(o)}});
+ $$("[data-bome]").forEach(function(r){r.onclick=function(){var b=bomL().filter(function(z){return z.id===r.dataset.bome})[0];if(b)bomDlg(b)}})};
 
 render();
 })();
