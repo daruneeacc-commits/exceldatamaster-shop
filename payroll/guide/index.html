@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือใช้งาน ระบบคำนวณเงินเดือน | Excel Data Master</title>
+<meta name="description" content="คู่มือใช้งานระบบคำนวณเงินเดือนออนไลน์ ทีละขั้นพร้อมรูป เพิ่มพนักงาน คิดเงินเดือน OT โบนัส ประกันสังคม ภาษีหัก ณ ที่จ่าย สลิป 50 ทวิ ภ.ง.ด.1ก">
+<link rel="canonical" href="https://exceldatamaster.com/payroll/guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="คู่มือใช้งาน · ระบบคำนวณเงินเดือน">
+<meta property="og:description" content="ทีละขั้นพร้อมรูป เริ่มคิดเงินเดือนได้ใน 5 นาที">
+<meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-payroll.jpg">
+<meta property="og:url" content="https://exceldatamaster.com/payroll/guide/">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#3A2A22;--sub:#86716A;--line:#F1DFD3;--bg:#FBF8F6;--c:#C0694B;--c2:#FAEAE2;--f:"IBM Plex Sans Thai",sans-serif;--h:"Anuphan","IBM Plex Sans Thai",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--h);font-weight:700}
+.brand img{width:36px;height:36px;border-radius:50%}
+.homeb{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.hero{text-align:center;padding:32px 0 10px}
+.tag{display:inline-block;background:var(--c);color:#fff;font-weight:700;font-size:14px;padding:5px 14px;border-radius:999px}
+h1{font-family:var(--h);font-size:clamp(26px,5vw,40px);line-height:1.25;margin:12px 0 8px}
+.lead{color:var(--sub);font-size:clamp(15px,2.2vw,18px)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:16px 0 0}
+.flow span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.flow i{font-style:normal;color:var(--c);font-weight:900}
+.toc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:22px 0 6px}
+.toc b{font-family:var(--h)}
+.toc ol{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;margin:8px 0 0 22px}
+.toc a{text-decoration:none;color:var(--c);font-weight:600}
+section.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;margin:16px 0;scroll-margin-top:72px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--c);color:#fff;font-weight:700;margin-right:10px;font-family:var(--h);flex:none}
+h2{font-family:var(--h);font-size:clamp(20px,3vw,25px);display:flex;align-items:center;margin-bottom:8px}
+ol.do,ul.do{margin:6px 0 0 22px;display:grid;gap:6px}
+.do b{color:var(--c)}
+.tip{background:var(--c2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14.5px}
+.warn{background:#FDECEC;color:#9B2C2C;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14.5px}
+.k{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font-weight:700;font-size:14px;white-space:nowrap}
+.shot{margin-top:16px;display:grid;gap:12px}
+.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 14px 30px -18px rgba(120,60,30,.35)}
+.shot.two{grid-template-columns:1fr 1fr}
+.shot.phone{grid-template-columns:repeat(2,minmax(0,260px));justify-content:center}
+.shot.phone img{border:7px solid #2a2320;border-radius:26px}
+.shot small{display:block;text-align:center;color:var(--sub);font-size:13px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px;color:var(--sub)}
+h2.fq{margin:28px 0 8px}
+.end{text-align:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;margin:22px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px;background:var(--c);color:#fff;margin-top:12px}
+footer{text-align:center;color:var(--sub);font-size:14px;padding:20px 0 40px}
+@media(max-width:720px){.toc ol{grid-template-columns:1fr}.shot.two{grid-template-columns:1fr}.homeb{font-size:13px;padding:8px 12px}section.step{padding:18px}}
+@media print{header,.end .btn{display:none}section.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.jpg" alt="">Excel Data Master</a><a class="homeb" href="/payroll/">เปิดระบบเงินเดือน</a></div></header>
+<main class="wrap">
+<div class="hero">
+<span class="tag">คู่มือใช้งาน</span>
+<h1>ระบบคำนวณเงินเดือน</h1>
+<p class="lead">เพิ่มพนักงาน · คิดเงินเดือน OT โบนัส · ประกันสังคม · ภาษีหัก ณ ที่จ่าย · สลิป · 50 ทวิ · ภ.ง.ด.1ก<br>ทีละขั้นพร้อมรูป ใช้ได้ทั้งคอมและมือถือ</p>
+<div class="flow"><span>ข้อมูลบริษัท</span><i>›</i><span>เพิ่มพนักงาน</span><i>›</i><span>คิดเงินเดือน</span><i>›</i><span>กรอก OT / หัก</span><i>›</i><span>พิมพ์สลิป</span><i>›</i><span>ยื่นภาษี / ประกันสังคม</span></div>
+</div>
+
+<nav class="toc"><b>สารบัญ</b><ol>
+<li><a href="#s1">เริ่มต้นใช้งาน</a></li>
+<li><a href="#s2">รู้จักแดชบอร์ดและเมนูซ้าย</a></li>
+<li><a href="#s3">ใส่ข้อมูลบริษัท</a></li>
+<li><a href="#s4">เพิ่มพนักงาน (ตอบ 4 ข้อ)</a></li>
+<li><a href="#s5">เลือกงวด แล้วคิดเงินเดือนให้ทุกคน</a></li>
+<li><a href="#s6">กรอก OT รายได้เพิ่ม และรายการหัก</a></li>
+<li><a href="#s7">กรอกแบบตาราง / คัดลอกจากเดือนก่อน</a></li>
+<li><a href="#s8">คิดโบนัสทั้งบริษัท</a></li>
+<li><a href="#s9">จ่ายงวดกลางเดือน</a></li>
+<li><a href="#s10">ดูสลิป พิมพ์ และส่ง PDF</a></li>
+<li><a href="#s11">สรุปเงินเดือน · รายการโอนเงิน · Excel</a></li>
+<li><a href="#s12">ประกันสังคม และ ภ.ง.ด.1 / ภ.ง.ด.3</a></li>
+<li><a href="#s13">สิ้นปี: 50 ทวิ และ ภ.ง.ด.1ก</a></li>
+<li><a href="#s14">กองทุนสงเคราะห์ลูกจ้าง · กองทุนเงินทดแทน</a></li>
+<li><a href="#s15">สำรอง / นำเข้าข้อมูล</a></li>
+<li><a href="#s16">ใช้บนมือถือ</a></li>
+<li><a href="#faq">คำถามที่พบบ่อย</a></li>
+</ol></nav>
+
+<section class="step" id="s1"><h2><span class="num">1</span>เริ่มต้นใช้งาน</h2>
+<p>เปิด <b>exceldatamaster.com/payroll/</b> ครั้งแรกจะเห็น<b>แดชบอร์ดตัวอย่าง</b> พร้อมกราฟและตัวเลข เพื่อให้เห็นภาพว่าระบบทำอะไรได้ ตัวเลขชุดนี้เป็นข้อมูลสมมติ ยังไม่ได้บันทึกอะไรลงเครื่อง</p>
+<ul class="do">
+<li>กด <b>เพิ่มพนักงานของฉัน</b> เพื่อเริ่มใช้กับข้อมูลจริง</li>
+<li>หรือกด <b>ลองกรอกกับข้อมูลตัวอย่าง</b> ระบบจะใส่พนักงานตัวอย่าง 6 คน 3 เดือนให้ลองกดเล่นได้ทุกเมนู</li>
+</ul>
+<div class="tip">ลองกับข้อมูลตัวอย่างเสร็จแล้ว อยากเริ่มใหม่ด้วยข้อมูลจริง ไปที่ <span class="k">ตั้งค่า · ข้อมูล › สำรอง / นำเข้า</span> แล้วกด <b>ล้างข้อมูลเงินเดือนทั้งหมด (เริ่มใหม่)</b></div>
+<div class="shot"><img src="01-start.webp" alt="แดชบอร์ดตัวอย่างตอนเริ่มใช้" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s2"><h2><span class="num">2</span>รู้จักแดชบอร์ดและเมนูซ้าย</h2>
+<p><b>แดชบอร์ด</b> คือหน้าสรุปของงวดที่เลือก มีทั้งยอดโอนให้พนักงาน จำนวนพนักงาน ต้นทุนค่าแรง ภาษีกับประกันสังคมที่ต้องนำส่ง กราฟต้นทุนตามแผนกและทั้งปี ปุ่มลัด ตารางพนักงาน และวันกำหนดนำส่ง</p>
+<p style="margin-top:8px"><b>เมนูซ้าย</b>แบ่งเป็นหมวด กดชื่อหมวดเพื่อเปิด/พับได้</p>
+<ul class="do">
+<li><b>งานเดือนนี้</b>: คิดเงินเดือนให้ทุกคน · เพิ่มพนักงาน · เครื่องมือกรอกเพิ่มเติม (ตาราง / คัดลอก / โบนัส / กลางเดือน)</li>
+<li><b>สลิป · สรุปเงินเดือน</b>: ภาพรวม · สลิปคนนี้ · สลิปทุกคน · สรุปเงินเดือน · รายการโอนเงิน</li>
+<li><b>ภาษี · ประกันสังคม</b>: แบบที่ต้องยื่นทุกเดือน และทุกปี</li>
+<li><b>รายงาน</b> และ <b>ตั้งค่า · ข้อมูล</b></li>
+</ul>
+<div class="shot"><img src="02-dash.webp" alt="แดชบอร์ดเงินเดือน" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s3"><h2><span class="num">3</span>ใส่ข้อมูลบริษัท</h2>
+<p>ไปที่ <span class="k">ตั้งค่า · ข้อมูล › ข้อมูลบริษัท (ใช้พิมพ์สลิป)</span> ใส่ครั้งเดียว ใช้พิมพ์บนสลิปและแบบฟอร์มทุกใบ</p>
+<ul class="do">
+<li>โลโก้ (ถ้ามี) · ชื่อบริษัท / ร้าน · ที่อยู่</li>
+<li><b>เลขผู้เสียภาษี</b> และ <b>เลขบัญชีนายจ้าง (สปส.)</b></li>
+<li>ด้านล่างมีตั้งค่ากองทุนเงินทดแทนและกองทุนสงเคราะห์ลูกจ้าง (ดูขั้นที่ 14)</li>
+</ul>
+<div class="shot"><img src="03-company.webp" alt="ข้อมูลบริษัท" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s4"><h2><span class="num">4</span>เพิ่มพนักงาน (ตอบ 4 ข้อ)</h2>
+<p>กด <b>เพิ่มพนักงาน</b> ที่เมนูซ้าย แล้วตอบ 4 ข้อ</p>
+<ol class="do">
+<li><b>ชื่อพนักงาน</b> (ใส่ตำแหน่งได้ ไม่ใส่ก็ได้)</li>
+<li><b>จ่ายเงินแบบไหน</b>: รายเดือน · รายวัน · รายชั่วโมง · ตามชิ้นงาน · ฟรีแลนซ์ (หัก ณ ที่จ่าย 3%)</li>
+<li><b>เงินเดือน หรืออัตราค่าจ้าง</b></li>
+<li><b>หักอะไรบ้าง</b>: ประกันสังคม · ภาษีหัก ณ ที่จ่าย</li>
+</ol>
+<div class="tip">เลขบัตรประชาชน ที่อยู่ บัญชีธนาคาร ค่าลดหย่อน กองทุนสำรองเลี้ยงชีพ ใส่ทีหลังได้ที่หัวข้อ <b>ข้อมูลพนักงาน · รูปแบบค่าจ้าง · ค่าลดหย่อน</b> ท้ายหน้ากรอกของพนักงานคนนั้น (ต้องใส่เลขบัตรกับที่อยู่ก่อนออก 50 ทวิ และ ภ.ง.ด.1ก)</div>
+<div class="shot"><img src="04-addemp.webp" alt="เพิ่มพนักงาน ตอบ 4 ข้อ" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s5"><h2><span class="num">5</span>เลือกงวด แล้วคิดเงินเดือนให้ทุกคน</h2>
+<ol class="do">
+<li>ที่การ์ด <b>งวดเงินเดือน</b> เลือกเดือนและปี (กด ‹ › เลื่อนเดือนได้) แล้วตรวจ <b>วันที่จ่ายเงินเดือน</b></li>
+<li>กด <b>คิดเงินเดือนให้ทุกคน</b> ระบบจะคิดให้ทุกคนจากเงินเดือนที่ตั้งไว้ พร้อมหักประกันสังคมและภาษีให้</li>
+<li>แถบใต้รายชื่อบอกว่าคิดครบทุกคนหรือยัง ป้ายข้างชื่อ <b>คิดแล้ว</b> / <b>ยังไม่คิด</b></li>
+</ol>
+<div class="tip">หน้ากรอกบนคอมจะไม่มีกระดาษเอกสารให้รก เอกสารจะขึ้นเมื่อเลือกสลิปหรือรายงานจากเมนูซ้าย (ขั้นที่ 10)</div>
+<div class="shot"><img src="05-form.webp" alt="หน้ากรอกเงินเดือน" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s6"><h2><span class="num">6</span>กรอก OT รายได้เพิ่ม และรายการหัก</h2>
+<p>กดชื่อพนักงานในรายการ ช่องกรอกของคนนั้นจะขึ้นด้านขวา</p>
+<ul class="do">
+<li><b>เดือนนี้มีรายได้เพิ่มไหม?</b> OT 1.5 เท่า · ทำงานวันหยุด · OT วันหยุด 3 เท่า · เบี้ยขยัน · ยอดขาย (คิดคอม %) · ค่าคอม · กดชิป <b>+ โบนัส</b> / <b>+ รายได้อื่น</b> เพื่อเปิดช่องที่ซ่อนไว้</li>
+<li><b>เดือนนี้มีรายการหักไหม?</b> ขาด / ลา · มาสาย · เบิกล่วงหน้า · กยศ. · ผ่อนเงินกู้ · หักอื่น</li>
+<li>ใต้ช่องแต่ละช่องจะบอกยอดเงินที่ได้/ถูกหักทันที และกล่องสรุปด้านล่างแสดง <b>รับสุทธิ</b> พร้อมประกันสังคม ภาษี และกองทุนสำรองฯ ที่คำนวณให้</li>
+</ul>
+<div class="tip">พนักงานรายวัน/รายชั่วโมง/ตามชิ้นงาน ให้ใส่จำนวนวัน ชั่วโมง หรือชิ้นงานของเดือนนั้นก่อน ระบบจึงคิดเงินได้</div>
+<div class="shot"><img src="06-form2.webp" alt="กรอกรายได้เพิ่มและรายการหัก" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s7"><h2><span class="num">7</span>กรอกแบบตาราง / คัดลอกจากเดือนก่อน</h2>
+<p>อยู่ในเมนู <span class="k">งานเดือนนี้ › เครื่องมือกรอกเพิ่มเติม</span></p>
+<ul class="do">
+<li><b>กรอกทุกคนแบบตาราง</b>: ทุกคนอยู่ในตารางเดียว พิมพ์แล้วกด Tab ไปช่องถัดไป เหมาะกับบริษัทที่มีพนักงานหลายคน</li>
+<li><b>คัดลอกจากเดือนก่อน</b>: ดึงตัวเลขเดือนก่อนมาใส่ทั้งหมด (ไม่รวมโบนัส เบิกล่วงหน้า และจ่ายกลางเดือน) แล้วค่อยแก้เฉพาะที่เปลี่ยน</li>
+</ul>
+<div class="shot"><img src="07-bulk.webp" alt="กรอกทุกคนแบบตาราง" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s8"><h2><span class="num">8</span>คิดโบนัสทั้งบริษัท</h2>
+<p>เมนู <span class="k">เครื่องมือกรอกเพิ่มเติม › คิดโบนัส</span> ใส่โบนัสของงวดนี้ให้ทุกคนในครั้งเดียว</p>
+<ul class="do">
+<li><b>ทุกคน (เท่าของเงินเดือน)</b> เช่น 1 หรือ 1.5 เดือน แล้วกด <b>ใส่ให้ทุกคน</b> (ใช้กับพนักงานรายเดือน)</li>
+<li><b>ทุกคนเท่ากัน (บาท)</b> ใส่จำนวนเงินเดียวให้ทุกคน</li>
+<li>แก้ยอดรายคนในตารางได้ก่อนกด <b>บันทึกโบนัส</b></li>
+</ul>
+<div class="tip">ภาษีของเดือนที่จ่ายโบนัสคิดตามวิธีกรมสรรพากร (คิดภาษีทั้งปีรวมโบนัส แล้วหักส่วนที่เพิ่มในเดือนนั้น) · โบนัสไม่นำไปคิดประกันสังคม · ฟรีแลนซ์ไม่อยู่ในรายการนี้</div>
+<div class="shot"><img src="08-bonus.webp" alt="คิดโบนัส" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s9"><h2><span class="num">9</span>จ่ายงวดกลางเดือน</h2>
+<p>ถ้าจ่ายเงินพนักงานบางส่วนช่วงกลางเดือน ใช้ <span class="k">เครื่องมือกรอกเพิ่มเติม › จ่ายงวดกลางเดือน (1–15)</span> ใส่วันที่จ่ายและยอดของแต่ละคน ระบบจะ<b>หักออกจากเงินเดือนสิ้นเดือนให้อัตโนมัติ</b> ส่วนประกันสังคมและภาษีคิดครั้งเดียวตอนสิ้นเดือน</p>
+<div class="tip">บันทึกแล้วจะมีเมนู <b>จ่ายกลางเดือน</b> เพิ่มในหมวดสลิป · สรุปเงินเดือน ไว้พิมพ์ใบจ่าย</div>
+<div class="shot"><img src="09-mid.webp" alt="จ่ายงวดกลางเดือน" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s10"><h2><span class="num">10</span>ดูสลิป พิมพ์ และส่ง PDF</h2>
+<ol class="do">
+<li>เลือก <b>สลิปคนนี้</b> (คนที่เลือกอยู่) หรือ <b>สลิปทุกคน</b> (2 คนต่อแผ่น A4) จากเมนูซ้าย</li>
+<li>หน้าจอจะเปลี่ยนเป็นหน้าเอกสาร กด <b>พิมพ์ / ส่ง PDF</b> มุมขวาบน เพื่อพิมพ์ หรือบันทึกเป็น PDF ส่งให้พนักงานทาง LINE</li>
+<li>เสร็จแล้วกด <b>← กลับไปกรอกข้อมูล</b> หรือกดชื่อพนักงาน</li>
+</ol>
+<div class="shot"><img src="10-slip.webp" alt="สลิปเงินเดือน" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s11"><h2><span class="num">11</span>สรุปเงินเดือน · รายการโอนเงิน · Excel</h2>
+<ul class="do">
+<li><b>สรุปเงินเดือน</b>: ทุกคนในตารางเดียว รายได้ หัก ประกันสังคม ภาษี รับสุทธิ และต้นทุนค่าแรงรวม</li>
+<li><b>รายการโอนเงิน</b>: ชื่อ ธนาคาร เลขบัญชี ยอดโอน ใช้ตอนโอนเงินเดือน</li>
+<li>ปุ่ม <b>Excel</b> มุมขวาบน ส่งออกตัวเลขทั้งงวดเป็นไฟล์ Excel</li>
+</ul>
+<div class="shot two"><img src="11-month.webp" alt="สรุปเงินเดือน" loading="lazy" width="1280" height="800"><img src="12-bank.webp" alt="รายการโอนเงิน" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s12"><h2><span class="num">12</span>ประกันสังคม และ ภ.ง.ด.1 / ภ.ง.ด.3</h2>
+<p>หมวด <span class="k">ภาษี · ประกันสังคม › ทุกเดือน</span></p>
+<ul class="do">
+<li><b>ประกันสังคม สปส.1-10</b>: ค่าจ้างและเงินสมทบรายคน ลูกจ้าง 5% + นายจ้าง 5% นำส่งภายในวันที่ 15 ของเดือนถัดไป</li>
+<li><b>ภ.ง.ด.1 / ภ.ง.ด.3</b>: ใบแนบภาษีหัก ณ ที่จ่าย ภ.ง.ด.1 สำหรับพนักงาน และ ภ.ง.ด.3 สำหรับฟรีแลนซ์ ยื่นภายในวันที่ 7 ของเดือนถัดไป (ยื่นออนไลน์ได้ถึงวันที่ 15)</li>
+</ul>
+<div class="tip">วันกำหนดนำส่งของงวดที่เลือกแสดงอยู่ที่แดชบอร์ดด้วย</div>
+<div class="shot two"><img src="13-sso.webp" alt="สปส.1-10" loading="lazy" width="1280" height="800"><img src="14-tax.webp" alt="ภ.ง.ด.1" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s13"><h2><span class="num">13</span>สิ้นปี: 50 ทวิ และ ภ.ง.ด.1ก</h2>
+<p>หมวด <span class="k">ภาษี · ประกันสังคม › ทุกปี</span></p>
+<ul class="do">
+<li><b>50 ทวิ (รายปี)</b>: หนังสือรับรองการหักภาษี ณ ที่จ่ายของพนักงานทุกคน ใส่วันที่ออกหนังสือได้ที่แถบด้านบน แล้วพิมพ์แจกพนักงาน</li>
+<li><b>ภ.ง.ด.1ก (สรุปทั้งปี)</b>: ลำดับ เลขผู้เสียภาษี ชื่อ ที่อยู่ เงินได้ทั้งปี และภาษีที่หัก ใช้กรอกแบบหรือยื่นออนไลน์ที่ efiling.rd.go.th ภายในสิ้นเดือนกุมภาพันธ์ของปีถัดไป</li>
+</ul>
+<div class="warn">ถ้าพนักงานคนไหนยังไม่ได้ใส่เลขบัตรประชาชนหรือที่อยู่ จะขึ้นตัวแดงในหน้า ภ.ง.ด.1ก ให้ไปเติมในข้อมูลพนักงานก่อนยื่น · ภ.ง.ด.1ก ในระบบเป็นสรุปเพื่อใช้กรอก ไม่ใช่แบบฟอร์มทางการ</div>
+<div class="shot two"><img src="15-cert.webp" alt="50 ทวิ" loading="lazy" width="1280" height="800"><img src="16-p1k.webp" alt="ภ.ง.ด.1ก" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s14"><h2><span class="num">14</span>กองทุนสงเคราะห์ลูกจ้าง · กองทุนเงินทดแทน</h2>
+<ul class="do">
+<li><b>กองทุนสงเคราะห์ลูกจ้าง</b>: สำหรับกิจการที่มีลูกจ้าง 10 คนขึ้นไป เริ่มหักตั้งแต่งวด ม.ค. 2570 ลูกจ้าง 0.25% + นายจ้างสมทบ 0.25% (พนักงานที่เป็นสมาชิกกองทุนสำรองเลี้ยงชีพไม่ต้องหัก) เปิดใช้ที่ <span class="k">ข้อมูลบริษัท › กองทุนสงเคราะห์ลูกจ้าง</span> ค่าเริ่มต้นคือปิด</li>
+<li><b>กองทุนเงินทดแทน</b>: นายจ้างจ่ายฝ่ายเดียวปีละครั้ง ใส่อัตราและส่วนลดตามใบแจ้งของสำนักงานประกันสังคมใน <span class="k">ข้อมูลบริษัท</span> ระบบจะคำนวณค่าจ้างทั้งปีและเงินสมทบให้ (เพดานค่าจ้าง 240,000 บาท/คน/ปี)</li>
+</ul>
+<div class="shot two"><img src="17-ewf.webp" alt="กองทุนสงเคราะห์ลูกจ้าง" loading="lazy" width="1280" height="800"><img src="18-wcf.webp" alt="กองทุนเงินทดแทน" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s15"><h2><span class="num">15</span>สำรอง / นำเข้าข้อมูล</h2>
+<p>เมนู <span class="k">ตั้งค่า · ข้อมูล › สำรอง / นำเข้า</span></p>
+<ul class="do">
+<li><b>ดาวน์โหลดไฟล์สำรอง</b> เก็บไว้ในคอมหรือ Google Drive เป็นประจำ</li>
+<li><b>นำเข้าไฟล์สำรอง</b> ใช้ย้ายข้อมูลไปเครื่องใหม่ หรือกู้คืน</li>
+<li><b>ล้างข้อมูลเงินเดือนทั้งหมด (เริ่มใหม่)</b> ติ๊กเก็บข้อมูลบริษัทไว้ได้ ต้องยืนยันก่อนล้าง</li>
+</ul>
+<div class="tip">สมาชิกที่เข้าสู่ระบบ ข้อมูลจะสำรองขึ้นระบบออนไลน์ให้อัตโนมัติ เปิดจากเครื่องอื่นด้วยอีเมลเดียวกันได้ · ดาวน์โหลดไฟล์สำรองเก็บไว้อีกชั้นจะปลอดภัยที่สุด</div>
+<div class="shot"><img src="19-backup.webp" alt="สำรองและนำเข้าข้อมูล" loading="lazy" width="1280" height="800"></div>
+</section>
+
+<section class="step" id="s16"><h2><span class="num">16</span>ใช้บนมือถือ</h2>
+<ul class="do">
+<li>เมนูอยู่ด้านบนเป็นปุ่มเลื่อนซ้าย-ขวา</li>
+<li>แท็บล่างมี <b>กรอกข้อมูล</b> และ <b>สลิป / สรุป</b> กดสลับไปดูเอกสารได้ทันที</li>
+<li>กด <b>พิมพ์ / ส่ง PDF</b> ในแท็บสลิปเพื่อแชร์สลิปให้พนักงานทาง LINE</li>
+</ul>
+<div class="shot phone"><img src="m1-edit.webp" alt="มือถือ หน้ากรอกข้อมูล" loading="lazy" width="585" height="1266"><img src="m2-slip.webp" alt="มือถือ หน้าสลิป" loading="lazy" width="585" height="1266"></div>
+</section>
+
+<h2 class="fq" id="faq">คำถามที่พบบ่อย</h2>
+<details><summary>ทำไมบางเดือนภาษีหัก ณ ที่จ่ายเป็น 0</summary><p>ระบบประมาณเงินได้ทั้งปีแล้วหักค่าใช้จ่ายและค่าลดหย่อนตามที่ใส่ไว้ ถ้าเงินได้สุทธิทั้งปีไม่เกิน 150,000 บาท ก็ยังไม่ต้องหักภาษี ระบบจะเขียนเหตุผลไว้ใต้กล่องสรุปของพนักงานคนนั้น</p></details>
+<details><summary>ตัวเลขภาษีถูกต้องแค่ไหน</summary><p>คำนวณตามวิธีของกรมสรรพากรจากข้อมูลที่กรอก แต่เป็นการประมาณการ ถ้าค่าลดหย่อนของพนักงานเปลี่ยนกลางปี ให้แก้ในข้อมูลพนักงาน ระบบจะคิดเดือนถัดไปให้ใหม่ ควรตรวจกับกรมสรรพากรก่อนยื่นจริง</p></details>
+<details><summary>พนักงานลาออก ต้องลบไหม</summary><p>กดชื่อพนักงาน แล้วกด <b>พนักงานออก / ลบ</b> เลือกแบบ "ลาออก" ประวัติเดือนก่อน ๆ ยังอยู่ครบสำหรับ 50 ทวิ และ ภ.ง.ด.1ก ส่วน "ลบถาวร" จะลบทุกเดือน ต้องพิมพ์คำว่า ลบ เพื่อยืนยัน</p></details>
+<details><summary>ฟรีแลนซ์คิดอย่างไร</summary><p>เลือกรูปแบบ "ฟรีแลนซ์" ตอนเพิ่มพนักงาน ระบบหัก ณ ที่จ่าย 3% ไม่หักประกันสังคม และแยกไปอยู่ใน ภ.ง.ด.3 ไม่รวมใน ภ.ง.ด.1ก</p></details>
+<details><summary>ใช้หลายเครื่อง หรือเปลี่ยนเครื่องได้ไหม</summary><p>สมาชิกเข้าสู่ระบบด้วยอีเมลเดียวกัน ข้อมูลจะตามไปทุกเครื่อง ถ้าใช้แบบทดลองโดยไม่สมัคร ข้อมูลอยู่ในเครื่องนั้นเท่านั้น ให้ดาวน์โหลดไฟล์สำรองแล้วนำเข้าที่เครื่องใหม่</p></details>
+<details><summary>ดึงชั่วโมงจากระบบลงเวลาได้ไหม</summary><p>ได้ ถ้าใช้ระบบลงเวลาของร้านด้วย จะมีแถบ "ดึงเวลาจากระบบลงเวลา" ใต้รายชื่อพนักงาน</p></details>
+
+<div class="end"><b style="font-family:var(--h);font-size:20px">พร้อมคิดเงินเดือนแล้ว</b><p style="color:var(--sub);margin-top:6px">มีคำถามเพิ่มเติม ทักได้ที่ LINE @856tvnxs</p><a class="btn" href="/payroll/">เปิดระบบเงินเดือน</a></div>
+</main>
+<footer>© Excel Data Master · exceldatamaster.com</footer>
+</body>
+</html>
