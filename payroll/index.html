@@ -521,6 +521,35 @@ body.hd-on .editor,body.hd-on #previewWrap,body.hd-on .tu-hero,body.hd-on .mtabs
 @media print{.hrd{display:none!important}}
 #hdGo::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A3B40' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='9' rx='2'/%3E%3Crect x='13.5' y='3.5' width='7' height='5' rx='2'/%3E%3Crect x='13.5' y='11.5' width='7' height='9' rx='2'/%3E%3Crect x='3.5' y='15.5' width='7' height='5' rx='2'/%3E%3C/svg%3E")}
 .shome{margin-bottom:4px}
+
+/* ===== เมนูซ้ายแบบพับได้ (16 ธ.ค. 2026) ลดรายการที่เห็นพร้อมกัน ปุ่มเดิม id เดิม ===== */
+.side details.sg>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none}
+.side details.sg>summary::-webkit-details-marker{display:none}
+.side details.sg>summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);margin-right:6px;transition:transform .15s;opacity:.7}
+.side details.sg[open]>summary::after{transform:rotate(45deg)}
+.side details.sg>summary:hover{color:var(--ink)}
+.side .sact details.sg>summary{font-size:.8rem;font-weight:500;text-transform:none;letter-spacing:0;padding:6px 12px;margin:2px 0 0;color:var(--muted)}
+html:not([data-look]) main:has(#emps .emp) .tu-hero{display:none}
+html:not([data-look]) #empCard .row3{grid-template-columns:1fr 1fr;gap:10px 12px}
+html:not([data-look]) #empCard .f label{line-height:1.35}
+.side .ssl{display:block;font-style:normal;font-size:.68rem;color:var(--muted);padding:6px 12px 2px 47px;opacity:.85}
+@media(min-width:981px){.side details.sg>summary.sl{padding-right:4px}.side .sset{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}}
+@media(max-width:980px){.side .snav{align-items:center}.side details.sg{display:inline-block;flex:none;white-space:nowrap}.side details.sg>button,.side details.sg>a{display:inline-flex!important;margin-right:8px;vertical-align:middle}.side details.sg>button[hidden]{display:none!important}.side details.sg>summary,.side .ssl{display:none!important}}
+
+/* ===== คอม: หน้ากรอกไม่มีกระดาษเอกสาร · เอกสารขึ้นเมื่อเลือกรายงาน/พิมพ์ (16 ธ.ค. 2026) หน้าตาอย่างเดียว ===== */
+.pv-back{display:none}
+@media(min-width:981px){
+ html:not([data-look]) body:not(.dk-pv) #previewWrap{display:none}
+ html:not([data-look]) body:not(.dk-pv) .editor{grid-column:2/-1;display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.25fr);gap:16px;align-items:start;grid-auto-flow:row dense;max-width:1180px}
+ html:not([data-look]) body:not(.dk-pv) .editor>*{grid-column:1}
+ html:not([data-look]) body:not(.dk-pv) .editor>#empCard{grid-column:2;grid-row:1/span 4}
+ html:not([data-look]) body:not(.dk-pv) .editor>p.note{grid-column:1/-1}
+ html:not([data-look]) body.dk-pv .editor{display:none}
+ html:not([data-look]) body.dk-pv #previewWrap{grid-column:2/-1}
+ html:not([data-look]) body.dk-pv .pv-back{display:inline-flex;margin-right:auto}
+ html:not([data-look]) body:not(.dk-pv) #viewSeg.snav button.on{background:transparent!important;color:var(--ink)!important;font-weight:500}
+}
+@media print{html:not([data-look]) body #previewWrap{display:block!important}}
 </style>
 <meta name="theme-color" content="#C8582A">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="เงินเดือน">
@@ -537,7 +566,7 @@ body.hd-on .editor,body.hd-on #previewWrap,body.hd-on .tu-hero,body.hd-on .mtabs
 <div class="mtabs"><button data-mt="edit" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A3A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19z" fill="#FFE3D2"/><path d="M13.8 7l3.2 3.2"/></svg>กรอกข้อมูล</button><button data-mt="view"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#4A3A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z" fill="#DCF2E6"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg>สลิป / สรุป</button></div>
 
 <main>
-  <aside class="side no-print" id="side"><div class="snav shome"><button type="button" id="hdGo">แดชบอร์ด</button></div><div class="snav sact"><b class="sl">งานเดือนนี้</b><button type="button" class="pri" id="fillAll">คิดเงินเดือนให้ทุกคน</button><button type="button" class="" id="addEmp">เพิ่มพนักงาน</button><button type="button" class="" id="bulkBtn">กรอกทุกคนแบบตาราง</button><button type="button" class="" id="copyPrev">คัดลอกจากเดือนก่อน</button><button type="button" class="" id="bonusBtn">คิดโบนัส</button><button type="button" class="" id="midBtn">จ่ายงวดกลางเดือน (1–15)</button></div><div class="snav" id="viewSeg"><b class="sl">เงินเดือน</b><button data-v="dash">ภาพรวม</button><button data-v="slip">สลิปคนนี้</button><button data-v="all">สลิปทุกคน</button><button data-v="month">สรุปเงินเดือน</button><button data-v="bank">รายการโอนเงิน</button><button data-v="mid" id="vMid" hidden>จ่ายกลางเดือน</button><b class="sl">ภาษี · ประกันสังคม</b><button data-v="sso">ประกันสังคม สปส.1-10</button><button data-v="ewf">กองทุนสงเคราะห์ลูกจ้าง</button><button data-v="tax">ภ.ง.ด.1 / ภ.ง.ด.3</button><button data-v="cert">50 ทวิ (รายปี)</button><button data-v="p1k">ภ.ง.ด.1ก (สรุปทั้งปี)</button><button data-v="wcf">กองทุนเงินทดแทน</button><b class="sl">รายงาน</b><button data-v="dept">ต้นทุนตามแผนก</button><button data-v="year">สะสมทั้งปี</button></div><div class="snav sset"><b class="sl">ตั้งค่า · ข้อมูล</b><button type="button" class="" id="coLink">ข้อมูลบริษัท (ใช้พิมพ์สลิป)</button><button type="button" class="" id="dataBtn">สำรอง / นำเข้า</button><a id="shopLink" href="/">ร้านเทมเพลต</a></div></aside>
+  <aside class="side no-print" id="side"><div class="snav shome"><button type="button" id="hdGo">แดชบอร์ด</button></div><div class="snav sact"><b class="sl">งานเดือนนี้</b><button type="button" class="pri" id="fillAll">คิดเงินเดือนให้ทุกคน</button><button type="button" class="" id="addEmp">เพิ่มพนักงาน</button><details class="sg"><summary class="sl">เครื่องมือกรอกเพิ่มเติม</summary><button type="button" class="" id="bulkBtn">กรอกทุกคนแบบตาราง</button><button type="button" class="" id="copyPrev">คัดลอกจากเดือนก่อน</button><button type="button" class="" id="bonusBtn">คิดโบนัส</button><button type="button" class="" id="midBtn">จ่ายงวดกลางเดือน (1–15)</button></details></div><div class="snav" id="viewSeg"><details class="sg" open data-fix><summary class="sl">สลิป · สรุปเงินเดือน</summary><button data-v="dash">ภาพรวม</button><button data-v="slip">สลิปคนนี้</button><button data-v="all">สลิปทุกคน</button><button data-v="month">สรุปเงินเดือน</button><button data-v="bank">รายการโอนเงิน</button><button data-v="mid" id="vMid" hidden>จ่ายกลางเดือน</button></details><details class="sg"><summary class="sl">ภาษี · ประกันสังคม</summary><i class="ssl">ทุกเดือน</i><button data-v="sso">ประกันสังคม สปส.1-10</button><button data-v="tax">ภ.ง.ด.1 / ภ.ง.ด.3</button><button data-v="ewf">กองทุนสงเคราะห์ลูกจ้าง</button><i class="ssl">ทุกปี</i><button data-v="cert">50 ทวิ (รายปี)</button><button data-v="p1k">ภ.ง.ด.1ก (สรุปทั้งปี)</button><button data-v="wcf">กองทุนเงินทดแทน</button></details><details class="sg"><summary class="sl">รายงาน</summary><button data-v="dept">ต้นทุนตามแผนก</button><button data-v="year">สะสมทั้งปี</button></details></div><div class="snav sset"><details class="sg"><summary class="sl">ตั้งค่า · ข้อมูล</summary><button type="button" class="" id="coLink">ข้อมูลบริษัท (ใช้พิมพ์สลิป)</button><button type="button" class="" id="dataBtn">สำรอง / นำเข้า</button><a id="shopLink" href="/">ร้านเทมเพลต</a></details></div></aside>
   <section class="hrd no-print" id="hrDash" aria-label="แดชบอร์ด"></section>
   <section class="editor" id="editor">
     <div class="card">
@@ -1421,6 +1450,23 @@ setTimeout(()=>{auto=false},4000);
 })();
 
 $("#bonusBtn").onclick=openBonus;
+/* เมนูพับได้: เปิดกลุ่มของรายงานที่เลือกอยู่เอง · มือถือกางทั้งหมดเป็นชิป */
+const SGM=matchMedia("(max-width:980px)");
+function sgSync(){const D=$$("#side details.sg");if(SGM.matches){D.forEach(d=>d.open=true);return}
+  const on=$("#viewSeg button.on");if(on&&!document.body.classList.contains("hd-on")){const d=on.closest("details.sg");if(d)d.open=true}}
+SGM.addEventListener?SGM.addEventListener("change",sgSync):SGM.addListener(sgSync);
+$("#side").addEventListener("click",()=>setTimeout(sgSync,0));
+{const _rp=renderPaper;renderPaper=function(){_rp.apply(this,arguments);sgSync()}}
+
+/* คอม: โหมดกรอก (ไม่มีกระดาษ) / โหมดดูเอกสาร (เลือกรายงานจากเมนู) */
+{const back=document.createElement("button");back.type="button";back.className="btn sm ghost pv-back no-print";back.textContent="← กลับไปกรอกข้อมูล";
+ const vt=$("#previewWrap .vtabs");vt&&vt.insertBefore(back,vt.firstChild);
+ const pv=v=>document.body.classList.toggle("dk-pv",!!v);
+ back.onclick=()=>{pv(false);scrollTo(0,0)};
+ $("#viewSeg").addEventListener("click",e=>{if(e.target.closest("button"))pv(true)},true);
+ $("#emps").addEventListener("click",e=>{if(e.target.closest(".emp"))pv(false)},true);
+ $$("#side .sact button,#side .sset button").forEach(b=>b.addEventListener("click",()=>pv(false),true));}
+
 renderAll();
 window.__pay={pit,bahtText,calcMonth,calcUpTo,exportExcel,get emps(){return emps},get co(){return co}};
 })();
