@@ -704,6 +704,12 @@ html:not([data-look]) #empCard .f label{line-height:1.35}
             <div class="f"><label>หารวันต่อเดือน (คิดค่าจ้างรายวัน)</label><input class="in-" data-c="dpm" type="number" min="1" step="1"></div>
             <div class="f"><label>ชั่วโมงทำงานต่อวัน</label><input class="in-" data-c="hpd" type="number" min="1" step="0.5"></div>
           </div>
+          <div class="row3" id="otFlat">
+            <div class="f"><label>OT เหมา หลังเลิกงาน (บาท/ชม.)</label><input class="in-" data-c="otF15" inputmode="decimal" placeholder="ว่าง = ตามสูตร"></div>
+            <div class="f"><label>ทำงานวันหยุด เหมา (บาท/ชม.)</label><input class="in-" data-c="otF2" inputmode="decimal" placeholder="ว่าง = ตามสูตร"></div>
+            <div class="f"><label>OT วันหยุด เหมา (บาท/ชม.)</label><input class="in-" data-c="otF3" inputmode="decimal" placeholder="ว่าง = ตามสูตร"></div>
+          </div>
+          <div class="note" style="margin-top:-4px">จ่าย OT อัตราเดียวกันทุกคน ใส่บาท/ชม. ไว้ที่นี่ · เว้นว่าง = คิดจากค่าจ้างตามกฎหมายเหมือนเดิม · ถ้าอัตราต่ำกว่ากฎหมาย ระบบเตือนในหน้าพนักงาน</div>
           <div class="row3">
             <div class="f"><label>ประกันสังคม (%)</label><input class="in-" data-c="ssoRate" type="number" min="0" step="0.1"></div>
             <div class="f"><label>ฐานสูงสุด (กำหนดเอง)</label><input class="in-" data-c="ssoMax" type="number" min="0" step="1" placeholder="อัตโนมัติ"></div>
@@ -815,7 +821,8 @@ function calcMonth(e,r,prev,monthIdx,ctx){
   const base=r2(t==="m"||t==="f"?rate:rate*qty);
   const posA=fr?0:r2(num(e.posA)),fixA=fr?0:r2(num(e.fixA));
   const otOk=t==="m"||t==="d"||t==="h",hwMul=t==="m"?1:2;      // ทำงานวันหยุด: รายเดือนได้เพิ่ม 1 เท่า (ได้ค่าจ้างวันหยุดอยู่แล้ว) · รายวัน/รายชั่วโมง 2 เท่า (ม.62)
-  const ot15=otOk?r2(hourly*1.5*num(r.ot15)):0,ot2=otOk?r2(hourly*hwMul*num(r.ot2)):0,ot3=otOk?r2(hourly*3*num(r.ot3)):0;
+  const oF15=num(co.otF15),oF2=num(co.otF2),oF3=num(co.otF3);   // OT เหมาบาท/ชม. (ตั้งในข้อมูลบริษัท · ว่าง/0 = คิดจากค่าจ้างแบบเดิม)
+  const ot15=otOk?r2((oF15>0?oF15:hourly*1.5)*num(r.ot15)):0,ot2=otOk?r2((oF2>0?oF2:hourly*hwMul)*num(r.ot2)):0,ot3=otOk?r2((oF3>0?oF3:hourly*3)*num(r.ot3)):0;
   const dil=r2(num(r.dil)),comP=r2(num(r.sales)*num(e.comPct)/100),com=r2(num(r.com)+comP),bonus=r2(num(r.bonus)),oth=r2(num(r.oth));
   const absD=t==="m"?r2(daily*num(r.abs)):0,leaveD=t==="m"?r2(daily*num(r.leave)):0,lateD=otOk?r2(hourly/60*num(r.late)):0;
   const earn=r2(base+posA+fixA+ot15+ot2+ot3+dil+com+bonus+oth);
@@ -906,6 +913,9 @@ function renderEmpTotals(){
   let h="";if(t==="m"||t==="d"||t==="h")h=`ค่าจ้างต่อวัน <b>${fmt(c.daily)}</b> · ต่อชั่วโมง <b>${fmt(c.hourly)}</b> · OT ×1.5 = ${fmt(r2(c.hourly*1.5))}/ชม. · ทำงานวันหยุด ×${c.hwMul} = ${fmt(r2(c.hourly*c.hwMul))}/ชม. · OT วันหยุด ×3 = ${fmt(r2(c.hourly*3))}/ชม.`;
   else if(t==="p")h=`ค่าจ้าง = จำนวนชิ้น × ${fmt(c.rate)} บาท`;else h=`หัก ณ ที่จ่าย ${num(co.whtF)||3}% ออกหนังสือรับรอง 50 ทวิ และยื่น ภ.ง.ด.3 · ไม่หักประกันสังคม`;
   const mw=num(co.minWage);if(mw&&(t==="m"||t==="d"||t==="h")&&c.daily>0&&c.daily<mw)h+=`<div class="warn" style="margin-top:6px">⚠️ ค่าจ้างต่อวัน ${fmt(c.daily)} ต่ำกว่าค่าแรงขั้นต่ำที่ตั้งไว้ ${fmt0(mw)} บาท/วัน</div>`;
+  if(t==="m"||t==="d"||t==="h"){const L=[["otF15","OT หลังเลิกงาน",1.5],["otF2","ทำงานวันหยุด",c.hwMul],["otF3","OT วันหยุด",3]].filter(x=>num(co[x[0]])>0);
+    if(L.length){h+=`<div class="note" style="margin-top:6px">ใช้ OT เหมาของบริษัท: ${L.map(x=>`${x[1]} ${fmt(num(co[x[0]]))}/ชม.`).join(" · ")}</div>`;
+      const low=L.filter(x=>num(co[x[0]])<r2(c.hourly*x[2]));if(low.length)h+=`<div class="warn" style="margin-top:6px">⚠️ อัตราเหมาต่ำกว่าขั้นต่ำตามกฎหมายของพนักงานคนนี้: ${low.map(x=>`${x[1]} ต้องไม่ต่ำกว่า ${fmt(r2(c.hourly*x[2]))}/ชม.`).join(" · ")}</div>`}}
   $("#rateHint").innerHTML=h;
   const EQ={ot15:c.ot15,ot2:c.ot2,ot3:c.ot3,abs:-c.absD,leave:-c.leaveD,late:-c.lateD,sales:c.comP};
   $$("[data-eq]").forEach(x=>{const v=EQ[x.dataset.eq]||0;x.textContent=v?(v<0?"หัก ":"ได้ ")+"฿"+fmt(Math.abs(v)):"";x.classList.toggle("n",v<0)});
@@ -941,7 +951,8 @@ function slipHTML(e){
   const er=[],dr=[];const row=(a,l,v,sub)=>a.push(`<tr><td>${l}${sub?` <small>${sub}</small>`:""}</td><td class="r">${fmt(v)}</td></tr>`);
   row(er,{m:"เงินเดือน",d:"ค่าจ้าง",h:"ค่าจ้าง",p:"ค่าจ้างตามชิ้นงาน",f:"ค่าจ้าง"}[t],c.base,t==="d"?`(${fmt0(r.days)} วัน × ${fmt(c.rate)})`:t==="h"?`(${fmt0(r.hrs)} ชม. × ${fmt(c.rate)})`:t==="p"?`(${fmt0(r.pcs)} ชิ้น × ${fmt(c.rate)})`:"");
   if(c.posA)row(er,"ค่าตำแหน่ง",c.posA);if(c.fixA)row(er,"เงินเพิ่มประจำ",c.fixA);
-  if(c.ot15)row(er,"ค่าล่วงเวลา ×1.5",c.ot15,`(${fmtHM(r.ot15)})`);if(c.ot2)row(er,"ทำงานวันหยุด ×"+c.hwMul,c.ot2,`(${fmtHM(r.ot2)})`);if(c.ot3)row(er,"ล่วงเวลาวันหยุด ×3",c.ot3,`(${fmtHM(r.ot3)})`);
+  const oF=k=>num(co[k])>0?` × ${fmt0(co[k])} บาท/ชม.`:"";
+  if(c.ot15)row(er,num(co.otF15)>0?"ค่าล่วงเวลา":"ค่าล่วงเวลา ×1.5",c.ot15,`(${fmtHM(r.ot15)}${oF("otF15")})`);if(c.ot2)row(er,num(co.otF2)>0?"ทำงานวันหยุด":"ทำงานวันหยุด ×"+c.hwMul,c.ot2,`(${fmtHM(r.ot2)}${oF("otF2")})`);if(c.ot3)row(er,num(co.otF3)>0?"ล่วงเวลาวันหยุด":"ล่วงเวลาวันหยุด ×3",c.ot3,`(${fmtHM(r.ot3)}${oF("otF3")})`);
   if(c.dil)row(er,"เบี้ยขยัน",c.dil);if(c.com)row(er,"ค่าคอมมิชชั่น",c.com,c.comP?`(ยอดขาย ${fmt0(r.sales)} × ${fmt0(e.comPct)}%)`:"");if(c.bonus)row(er,"โบนัส",c.bonus);if(c.oth)row(er,esc(r.othL||"รายได้อื่น"),c.oth);
   if(c.absD)row(dr,"ขาดงาน",c.absD,`(${fmt0(r.abs)} วัน)`);if(c.leaveD)row(dr,"ลาไม่รับค่าจ้าง",c.leaveD,`(${fmt0(r.leave)} วัน)`);if(c.lateD)row(dr,"มาสาย",c.lateD,`(${fmt0(r.late)} นาที)`);
   if(t==="f")row(dr,"ภาษีหัก ณ ที่จ่าย "+(num(co.whtF)||3)+"%",c.wht);else{if(e.sso)row(dr,"ประกันสังคม "+fmt0(co.ssoRate)+"%",c.sso);if(e.tax)row(dr,"ภาษีหัก ณ ที่จ่าย",c.tax)}
