@@ -752,6 +752,7 @@ const num=v=>{const n=parseFloat(String(v==null?"":v).replace(/,/g,""));return i
 const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
 const fmt=n=>r2(n).toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt0=n=>(+n||0).toLocaleString("th-TH",{maximumFractionDigits:2});
+const fmtHM=n=>{n=+n||0;let h=Math.floor(n),m=Math.round((n-h)*60);if(m===60){h++;m=0}return !m?fmt0(n)+" ชม.":(h?fmt0(h)+" ชม. ":"")+m+" นาที"};   // OT แสดงชั่วโมง+นาที (จำนวนเต็มเหมือนเดิม)
 const MONTHS=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
 const MS=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
 const pad=n=>String(n).padStart(2,"0");
@@ -940,7 +941,7 @@ function slipHTML(e){
   const er=[],dr=[];const row=(a,l,v,sub)=>a.push(`<tr><td>${l}${sub?` <small>${sub}</small>`:""}</td><td class="r">${fmt(v)}</td></tr>`);
   row(er,{m:"เงินเดือน",d:"ค่าจ้าง",h:"ค่าจ้าง",p:"ค่าจ้างตามชิ้นงาน",f:"ค่าจ้าง"}[t],c.base,t==="d"?`(${fmt0(r.days)} วัน × ${fmt(c.rate)})`:t==="h"?`(${fmt0(r.hrs)} ชม. × ${fmt(c.rate)})`:t==="p"?`(${fmt0(r.pcs)} ชิ้น × ${fmt(c.rate)})`:"");
   if(c.posA)row(er,"ค่าตำแหน่ง",c.posA);if(c.fixA)row(er,"เงินเพิ่มประจำ",c.fixA);
-  if(c.ot15)row(er,"ค่าล่วงเวลา ×1.5",c.ot15,`(${fmt0(r.ot15)} ชม.)`);if(c.ot2)row(er,"ทำงานวันหยุด ×"+c.hwMul,c.ot2,`(${fmt0(r.ot2)} ชม.)`);if(c.ot3)row(er,"ล่วงเวลาวันหยุด ×3",c.ot3,`(${fmt0(r.ot3)} ชม.)`);
+  if(c.ot15)row(er,"ค่าล่วงเวลา ×1.5",c.ot15,`(${fmtHM(r.ot15)})`);if(c.ot2)row(er,"ทำงานวันหยุด ×"+c.hwMul,c.ot2,`(${fmtHM(r.ot2)})`);if(c.ot3)row(er,"ล่วงเวลาวันหยุด ×3",c.ot3,`(${fmtHM(r.ot3)})`);
   if(c.dil)row(er,"เบี้ยขยัน",c.dil);if(c.com)row(er,"ค่าคอมมิชชั่น",c.com,c.comP?`(ยอดขาย ${fmt0(r.sales)} × ${fmt0(e.comPct)}%)`:"");if(c.bonus)row(er,"โบนัส",c.bonus);if(c.oth)row(er,esc(r.othL||"รายได้อื่น"),c.oth);
   if(c.absD)row(dr,"ขาดงาน",c.absD,`(${fmt0(r.abs)} วัน)`);if(c.leaveD)row(dr,"ลาไม่รับค่าจ้าง",c.leaveD,`(${fmt0(r.leave)} วัน)`);if(c.lateD)row(dr,"มาสาย",c.lateD,`(${fmt0(r.late)} นาที)`);
   if(t==="f")row(dr,"ภาษีหัก ณ ที่จ่าย "+(num(co.whtF)||3)+"%",c.wht);else{if(e.sso)row(dr,"ประกันสังคม "+fmt0(co.ssoRate)+"%",c.sso);if(e.tax)row(dr,"ภาษีหัก ณ ที่จ่าย",c.tax)}
