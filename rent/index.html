@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ระบบร้านเช่าชุด จองชุด เช็กชุดว่าง วันรับ-วันคืน มัดจำ คืนมัดจำ ค่าปรับคืนช้า ซักรีด ขายชุด รายงานโอน/เงินสด ใช้บนมือถือ">
+<meta name="theme-color" content="#7564a8">
+<meta name="robots" content="noindex"><!-- เอาออกตอนเปิดขาย -->
+<title>ระบบร้านเช่าชุด จองชุด มัดจำ วันรับ-คืน ซักรีด | Excel Data Master</title>
+<meta property="og:title" content="ระบบร้านเช่าชุด · Excel Data Master">
+<meta property="og:description" content="จองชุด เช็กชุดว่าง มัดจำ คืนมัดจำ ค่าปรับคืนช้า ซักรีด ขายชุด รายงาน ใช้บนมือถือ">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" href="favicon.png?v=1">
+<meta name="apple-mobile-web-app-title" content="ร้านเช่าชุด">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f8,#1b1622);--card:light-dark(#fff,#251e2d);--ink:light-dark(#2f2a33,#f4eefa);--mute:light-dark(#7b7280,#b9adc8);--line:light-dark(#efe9ec,#3a3046);
+--pink:light-dark(#f9e6ec,#4a2a3c);--peach:light-dark(#faece2,#4a3326);--butter:light-dark(#f8f1d9,#45401f);--mint:light-dark(#e2f1e9,#1f4236);--sky:light-dark(#e4edf7,#1f3550);--lav:light-dark(#ece8f6,#352c55);
+--p:light-dark(#b0607e,#e9a6bd);--pt:light-dark(#fff,#2a1020);--ps:light-dark(#f7e9ee,#45273a);
+--b1:light-dark(#e3a9bd,#d495ab);--b2:light-dark(#c5bce3,#9c86e0);--ok:light-dark(#3d7f68,#7fe0b8);--bad:light-dark(#b0485c,#ff9aa9);
+--r:20px;--sh:0 10px 28px -18px light-dark(rgba(140,70,120,.45),rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-tone=mint]{--p:light-dark(#3f8a72,#9fd8c2);--pt:light-dark(#fff,#0d2a20);--ps:light-dark(#e4f2eb,#1f4236);--b1:#a5d5c1}
+body[data-tone=lav]{--p:light-dark(#7564a8,#c3b6ec);--pt:light-dark(#fff,#1e1540);--ps:light-dark(#eeeaf8,#352c55);--b1:#c3b8e6;--b2:#e8bccb}
+body[data-tone=sky]{--p:light-dark(#4f7ea8,#a8c8e8);--pt:light-dark(#fff,#0e2238);--ps:light-dark(#e6eef7,#1f3550);--b1:#a9c7e3}
+body[data-tone=peach]{--p:light-dark(#b06a4c,#e8b9a2);--pt:light-dark(#fff,#3a1a0c);--ps:light-dark(#f8ebe3,#4a3326);--b1:#e8bea8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.num,.brand b{font-family:inherit;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0}
+h1{font-size:clamp(24px,3.4vw,32px)}h2{font-size:19px}h3{font-size:16px}
+p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.scroll{overflow-x:auto}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic .f{fill:var(--card)}
+.ib{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:var(--c,var(--pink));flex:none}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.col{display:flex;flex-direction:column;min-width:0}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 14px;background:var(--card);border-right:1.5px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
+.brand b{font-size:21px;display:block}.brand small{color:var(--mute);font-size:13px}
+.grp{font-size:13px;color:var(--mute);padding:14px 10px 4px}
+.nav a{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:14px;text-decoration:none;min-height:46px;font-weight:500}
+.nav a .ib{width:34px;height:34px;border-radius:11px}
+.nav a:hover{background:var(--ps)}
+.nav a[aria-current=page]{background:var(--ps);color:var(--p)}
+header.top{display:flex;align-items:center;gap:8px;padding:8px clamp(14px,3vw,34px);background:var(--card);border-bottom:1.5px solid var(--line);position:sticky;top:0;z-index:30}
+header.top .hb2{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:Anuphan,sans-serif;font-size:19px}header.top .hb2 .ib{width:34px;height:34px;border-radius:11px}
+header.top .nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+@media(min-width:901px){header.top .hb2{display:none}header.top:has(.nav:empty){display:none}}
+.dbar{background:var(--p);color:#fff;text-align:center;padding:8px 12px;font-size:14px;font-weight:500}.dbar a{color:#fff}
+.ebar{background:var(--lav)!important}
+.sbar{background:var(--butter);padding:8px clamp(14px,3vw,34px);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+main{padding:22px clamp(14px,3vw,34px) 110px;max-width:1240px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.ttl{display:flex;gap:12px;align-items:center}
+.ttl .ib{width:50px;height:50px;border-radius:17px}.ttl .ic{width:28px;height:28px}
+.ttl p{color:var(--mute);font-size:14px}
+.mp{display:flex;align-items:center;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:3px}
+.mp span{padding:0 8px;font-weight:600;white-space:nowrap;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap;text-decoration:none}
+.btn.pr{background:var(--p);color:var(--pt);border-color:transparent}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn.ico{width:44px;padding:0}.btn.ico.sm{width:36px}
+.btn.dg{color:var(--bad)}
+.btn:hover{filter:brightness(.97)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.card>h2{margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.kpi{border-radius:var(--r);padding:16px 18px;background:var(--c);display:flex;flex-direction:column;gap:2px}
+.kpi .l{display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:15px}
+.kpi .l .ic{width:26px;height:26px}
+.kpi .num{font-size:clamp(24px,2.6vw,30px);margin-top:6px}
+.kpi small{font-size:13px;color:var(--mute)}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center;background:var(--pink);border-radius:28px;padding:24px clamp(18px,3vw,34px);margin-bottom:16px;overflow:hidden}
+.hero p{color:var(--ink);opacity:.85;margin:8px 0 16px}
+.hero .row{display:flex;flex-wrap:wrap;gap:8px}
+.hero>svg{width:100%;max-height:250px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:0 14px;min-height:38px;font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--p);color:var(--pt);border-color:transparent}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:0 14px;min-height:44px}
+.search input{border:0;outline:0;background:none;flex:1;font-size:16px;min-height:40px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:500;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:end;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:600;border-top:1.5px solid var(--line)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:500;background:var(--c,var(--lav));white-space:nowrap}
+.mute{color:var(--mute);font-size:14px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:10px}
+.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .pair{display:flex;gap:4px;align-items:flex-end;flex:1;width:100%;justify-content:center}
+.bars i{display:block;width:min(22px,40%);border-radius:8px 8px 4px 4px;background:var(--b1);min-height:3px}
+.bars i+i{background:var(--b2)}
+.bars small{font-size:13px;color:var(--mute)}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--b1);margin-inline-end:5px}
+.leg b.c2{background:var(--b2)}
+.hb{display:grid;gap:10px}
+.hb>div{display:grid;grid-template-columns:minmax(80px,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.track{height:14px;border-radius:99px;background:var(--bg);overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:var(--c,var(--b1))}
+.list{display:grid;gap:8px}
+.li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--bg)}
+.li .ib{width:34px;height:34px;border-radius:11px}
+.li div{flex:1}
+.li b{font-weight:600;display:block;font-size:15px}
+.pcards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.pc{display:flex;flex-direction:column;gap:8px}
+.thumb{height:92px;border-radius:16px;background:var(--c);display:grid;place-items:center}
+.thumb svg{height:70px;width:auto}
+.pc .row b{font-family:Anuphan,sans-serif;font-weight:500;font-size:20px}
+.empty{text-align:center;padding:26px 10px;color:var(--mute)}
+.empty svg{width:120px;height:auto;display:block;margin:0 auto 8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .wd{text-align:center;font-size:13px;color:var(--mute);font-weight:500}
+.cal button{min-height:78px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:6px;text-align:start;display:flex;flex-direction:column;gap:3px;align-items:flex-start;font-size:13px;overflow:hidden}
+.cal button.o{opacity:.35}
+.cal button.t{border-color:var(--p)}
+.cal button.sel{background:var(--ps)}
+.cal .d{font-weight:600;font-size:14px}
+.cal .ev{display:block;width:100%;background:var(--c,var(--butter));border-radius:6px;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.task{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--bg)}
+.task input{width:24px;height:24px;accent-color:var(--p);flex:none}
+.task.done b{text-decoration:line-through;opacity:.55}
+.task div{flex:1}
+.ov{position:fixed;inset:0;background:rgba(40,20,50,.38);display:grid;place-items:center;padding:14px;z-index:50}
+.ov[hidden]{display:none}
+.sheet{background:var(--card);border-radius:24px;width:min(640px,100%);max-height:92vh;overflow-y:auto;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.sheet h2{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+.w{grid-column:1/-1}
+.in,input.in,select.in,textarea.in{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;min-height:44px;font-size:16px;width:100%}
+textarea.in{min-height:80px;resize:vertical}
+.ck{flex-direction:row;align-items:center;gap:8px;min-height:44px}
+.ck input{width:22px;height:22px;accent-color:var(--p)}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) 80px 110px 40px;gap:6px;align-items:center;margin-bottom:6px}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.tot{background:var(--ps);border-radius:14px;padding:12px 14px;margin-top:12px;display:grid;gap:2px;font-size:15px}
+.tot div{display:flex;justify-content:space-between}
+.tot .big{font-family:Anuphan,sans-serif;font-size:20px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:500;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.bnav{display:none}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:48px;height:48px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.stmt td:first-child{padding-inline-start:4px}
+.stmt tr.t td{font-weight:600;background:var(--bg)}
+.stmt tr.g td{font-family:Anuphan,sans-serif;font-size:18px;background:var(--mint)}
+.big{font-family:Anuphan,sans-serif;font-size:clamp(30px,5vw,44px);line-height:1.1}
+.seg{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:12px 0 8px}
+.seg i{display:block;height:100%}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mgrid a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;font-size:13px;text-align:center;padding:10px 4px;border-radius:16px;font-weight:500}
+.mgrid a .ib{width:50px;height:50px;border-radius:17px}
+details{background:var(--bg);border-radius:14px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--mute);font-size:15px}
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,1fr)}.side{display:none}
+.hero{grid-template-columns:minmax(0,1fr)}.hero>svg{max-height:190px;order:-1}
+.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;text-decoration:none;border:0;background:none;padding:4px 0;min-height:52px;font-weight:500}
+.bnav a[aria-current=page]{color:var(--p)}
+.bnav .ib{width:32px;height:32px;border-radius:11px;background:transparent}
+.bnav a[aria-current=page] .ib{background:var(--c)}
+.bnav .add .ib{background:var(--p);color:var(--pt);width:44px;height:44px;border-radius:50%}
+.bnav .add .ib .f{fill:none}
+.top .mp{order:3;width:100%;justify-content:space-between}
+}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tfoot tr{border:0}
+.irow{grid-template-columns:minmax(0,1fr) 64px 90px 36px}.cal button{min-height:56px;padding:4px}.cal .ev{font-size:0;height:6px;padding:0}.card{padding:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dpick{display:grid;gap:6px;max-height:330px;overflow-y:auto;padding:2px}
+.dpick label{flex-direction:row;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--bg);border:1.5px solid transparent;font-weight:400;min-height:52px}
+.dpick label:has(input:checked){border-color:var(--p);background:var(--ps)}
+.dpick label.no{opacity:.5}
+.dpick input{width:22px;height:22px;accent-color:var(--p);flex:none}
+.dpick .dn2{flex:1}.dpick .dn2 b{font-weight:600;display:block;font-size:15px}
+.dpick small{color:var(--mute);font-size:13px}
+.xrow{display:grid;grid-template-columns:minmax(0,1fr) 110px 40px;gap:6px;align-items:center;margin-bottom:6px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.tl{display:grid;gap:8px}
+.late{color:var(--bad);font-weight:600}
+.code{font-size:12px;color:var(--mute);background:var(--bg);border-radius:6px;padding:0 6px;margin-inline-start:4px}
+.avl{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-top:12px}
+.avl div{background:var(--bg);border-radius:14px;padding:10px 12px}
+.avl b{display:block;font-weight:600}
+@media(min-width:601px){.rt td:nth-child(1),.rt td:nth-child(2),.rt td:nth-child(4),.rt td:nth-child(7){white-space:nowrap}.rt td:nth-child(3){min-width:200px}}
+@media(min-width:601px) and (max-width:1500px){.rt .btn.pr .t{display:none}.rt .btn.pr{width:36px;padding:0}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="app">
+<aside class="side" id="side"></aside>
+<div class="col"><header class="top"><a class="hb2" href="#overview"><span class="ib" style="--c:var(--lav)" id="hbIc"></span><b id="hbName">ร้านเช่าชุด</b></a><div class="nav"></div></header>
+<div id="demoBar"></div>
+<main id="main"><p class="mute">กำลังเปิดร้าน...</p></main></div>
+</div>
+<nav class="bnav" id="bnav"></nav>
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
+<div id="toast" role="status"></div>
+<script src="../assets/safedel.js"></script>
+<script>
+{
+/* ระบบร้านเช่าชุด · ข้อมูลก้อนเดียว edm_rent_data (v1) · เพิ่มช่องใหม่ = ใส่ค่าเริ่มต้นใน blank()/normR()/normD() ไม่แก้รูปแบบเดิม */
+const KEY='edm_rent_data',KU='edm_rent_ui',DEMO=/[?&]demo=1/.test(location.search),MEMBER=0;/* MEMBER=1 เมื่อเพิ่ม sys rent ใน member.js + หลังบ้านแล้ว */
+const I={
+home:'<path class="f" d="M6 10.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8.5"/><path d="M4 11.5 12 5l8 6.5"/><path d="M12 17.2s-2.6-1.5-2.6-3.2a1.3 1.3 0 0 1 2.6-.4 1.3 1.3 0 0 1 2.6.4c0 1.7-2.6 3.2-2.6 3.2z"/>',
+dress:'<path d="M9.6 3v3.2M14.4 3v3.2"/><path class="f" d="M9.6 6.2h4.8l-.9 3.6 5 10.2H5.5l5-10.2z"/><path d="M9 9.8h6M9.5 15.5c1.5.8 3.5.8 5 0"/>',
+hanger:'<path d="M12 8a2.1 2.1 0 1 1 2.1-2.1"/><path class="f" d="M12 8 3.6 15.2a1.6 1.6 0 0 0 1 2.8h14.8a1.6 1.6 0 0 0 1-2.8z"/>',
+clip:'<rect class="f" x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 3.5h6v3H9z"/><path d="m8.5 12 1.6 1.6 3.4-3.4M8.5 17h7"/>',
+cal:'<rect class="f" x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/><path d="M12 18s-2.4-1.3-2.4-2.9a1.2 1.2 0 0 1 2.4-.3 1.2 1.2 0 0 1 2.4.3c0 1.6-2.4 2.9-2.4 2.9z"/>',
+wash:'<rect class="f" x="4.5" y="3.5" width="15" height="17" rx="3"/><path d="M4.5 7.5h15M7.5 5.5h.01M10 5.5h.01"/><circle cx="12" cy="13.8" r="4"/><path d="M9.6 14.2c.9-.7 1.6-.7 2.4 0s1.5.7 2.4 0"/>',
+tag:'<path class="f" d="M11.5 3.5H19a1.5 1.5 0 0 1 1.5 1.5v7.5l-8.6 8.6a1.4 1.4 0 0 1-2 0l-6.5-6.5a1.4 1.4 0 0 1 0-2z"/><circle cx="16" cy="8" r="1.5"/><path d="M9.5 14.5l3.5-3.5"/>',
+people:'<circle class="f" cx="9" cy="9" r="3.2"/><path class="f" d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6z"/><circle cx="16.5" cy="8" r="2.6"/><path d="M16 13.6c2.4 0 4 1.3 4.6 3.9"/>',
+coin:'<ellipse class="f" cx="12" cy="7" rx="7" ry="3"/><path class="f" d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+wallet:'<rect class="f" x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M6 7l9-3 1.2 3M3.5 10.5h17"/><circle cx="16.5" cy="15" r="1.2"/>',
+chart:'<rect class="f" x="4" y="13" width="3.5" height="7" rx="1"/><rect class="f" x="10.2" y="10" width="3.5" height="10" rx="1"/><rect class="f" x="16.5" y="7" width="3.5" height="13" rx="1"/><path d="M4 9 9 5.5l3 2 5.5-4.5M15 3h2.8v2.8"/>',
+knobs:'<rect class="f" x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 7v10M12 7v10M16 7v10"/><circle class="f" cx="8" cy="10" r="1.7"/><circle class="f" cx="12" cy="14.5" r="1.7"/><circle class="f" cx="16" cy="9" r="1.7"/>',
+bag:'<path class="f" d="M5 8h14l-1 11.2a1 1 0 0 1-1 .8H7a1 1 0 0 1-1-.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/><path d="M10 14.5c1 1 3 1 4 0"/>',
+back:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+clock:'<circle class="f" cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+edit:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>',
+trash:'<path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+l:'<path d="M14.5 6 8.5 12l6 6"/>',r:'<path d="M9.5 6l6 6-6 6"/>',
+menu:'<circle class="f" cx="7" cy="7" r="2.6"/><circle class="f" cx="17" cy="7" r="2.6"/><circle class="f" cx="7" cy="17" r="2.6"/><circle class="f" cx="17" cy="17" r="2.6"/>',
+copy:'<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+down:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',up:'<path d="M12 16V5M7 9.5l5-5 5 5M5 20h14"/>',
+warn:'<path class="f" d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17h.01"/>',
+msg:'<path class="f" d="M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-9l-4.5 3.5V17H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/>',
+tool:'<path class="f" d="M14.5 4.5a4 4 0 0 0-4.8 5.2L4 15.4a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.2-4.8l-2.4 2.4-2.3-.6-.6-2.3z"/>'
+};
+const ic=(n,s)=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"'+(s?' style="'+s+'"':'')+'>'+(I[n]||'')+'</svg>';
+const PAL=['--lav','--pink','--butter','--sky','--mint','--peach'];
+const MENU=[
+['overview','ภาพรวม','home','ร้านของฉัน'],
+['rentals','รายการเช่า','clip','งานเช่า'],['calendar','ปฏิทิน & เช็กชุดว่าง','cal','งานเช่า'],['laundry','ซักรีด & ซ่อม','wash','งานเช่า'],
+['dresses','ชุดทั้งหมด','dress','ชุดและลูกค้า'],['sales','ขายชุด','tag','ชุดและลูกค้า'],['customers','ลูกค้า','people','ชุดและลูกค้า'],
+['deposits','มัดจำ','coin','การเงิน'],['costs','รายจ่าย','wallet','การเงิน'],['reports','รายงาน','chart','การเงิน'],
+['setup','ตั้งค่าร้าน','knobs','ตั้งค่า']];
+const SUB={overview:'วันนี้ใครมารับชุด ใครต้องคืน ดูได้ในหน้าเดียว',rentals:'จองชุด ลูกค้ารับชุด รับชุดคืน คืนมัดจำ',calendar:'วันรับ-วันคืนทั้งเดือน และเช็กว่าชุดไหนว่าง',laundry:'ชุดที่รอซัก ส่งซ่อม และพร้อมให้เช่าต่อ',dresses:'รายการชุด ราคาเช่า มัดจำ ราคาขาย และคุ้มทุนหรือยัง',sales:'ขายชุดออก ชุดที่ขายแล้วจะไม่ให้เช่าอีก',customers:'ลูกค้าประจำ เบอร์ สัดส่วน และประวัติเช่า',deposits:'มัดจำที่ถืออยู่ คืนแล้ว และหักไว้',costs:'ค่าซัก ค่าซ่อม ซื้อชุดใหม่ และค่าใช้จ่ายร้าน',reports:'รายได้ ค่าใช้จ่าย กำไร แยกโอน/เงินสด',setup:'ชื่อร้าน ค่าปรับ สีร้าน และสำรองข้อมูล'};
+const CATS=['ชุดไทย','ชุดราตรี','ชุดเจ้าสาว','ชุดครุย','ชุดแฟนซี/คอสเพลย์','สูท/ชุดผู้ชาย','ชุดเด็ก','อุปกรณ์เสริม','อื่น ๆ'];
+const RS=['รอลูกค้ารับ','เช่าอยู่','คืนแล้ว','ยกเลิก'];
+const RSC={'รอลูกค้ารับ':'--butter','เช่าอยู่':'--sky','คืนแล้ว':'--mint','ยกเลิก':'--line'};
+const DSC={'ว่าง':'--mint','รอลูกค้ารับ':'--butter','เช่าอยู่':'--sky','ซักรีด':'--lav','ซ่อม':'--peach','ขายแล้ว':'--line'};
+const PAY=['โอน','เงินสด'];
+const HOW=['รับที่ร้าน','ส่งพัสดุ'];
+const EXC=['ค่าซักรีด','ค่าซ่อม/แก้ชุด','ซื้อชุดใหม่','ค่าส่งพัสดุ','ค่าเช่าร้าน','ค่าน้ำ ไฟ เน็ต','ค่าแรง','ค่าการตลาด','อื่น ๆ'];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const today=()=>iso(new Date());
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const thd=s=>s?pd(s).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'';
+const thds=s=>s?pd(s).toLocaleDateString('th-TH',{day:'numeric',month:'short'}):'';
+const thm=ym=>pd(ym+'-01').toLocaleDateString('th-TH',{month:'long',year:'numeric'});
+const thms=ym=>pd(ym+'-01').toLocaleDateString('th-TH',{month:'short'});
+const addM=(ym,k)=>{const d=pd(ym+'-01');d.setMonth(d.getMonth()+k);return iso(d).slice(0,7)};
+const addD=(s,k)=>{const d=pd(s);d.setDate(d.getDate()+k);return iso(d)};
+const dd=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
+const nf=n=>(Math.round((+n||0)*100)/100).toLocaleString('th-TH',{maximumFractionDigits:2});
+const baht=n=>(n<0?'−฿':'฿')+nf(Math.abs(n));
+const num=v=>{const x=parseFloat(String(v??'').replace(/,/g,''));return isFinite(x)?x:0};
+
+/* ---------- data ---------- */
+let S;
+const ui={page:'overview',month:today().slice(0,7),q:'',f:'all',day:null,chk:null,rf:null};
+function blank(){return {v:1,sample:false,shop:{name:'ร้านเช่าชุดของฉัน',owner:'',phone:'',line:'',promptpay:'',lateFee:100,buf:1,tone:'lav',terms:'กรุณาคืนชุดตามวันที่นัด หากคืนช้าคิดค่าปรับตามวัน ชุดเสียหายหักจากมัดจำ',lastBackup:''},dresses:[],rentals:[],sales:[],custs:[],costs:[]}}
+const normD=d=>({id:uid(),code:'',name:'',cat:'อื่น ๆ',size:'',color:'',rent:0,dep:0,sale:0,cost:0,wash:'',repair:'',sold:'',note:'',...d});
+const normR=r=>({id:uid(),no:'',created:today(),cust:'',phone:'',idcard:'',items:[],extras:[],pickup:today(),ret:today(),how:'รับที่ร้าน',ship:0,track:'',disc:0,booked:0,pay:'โอน',paid:false,status:'รอลูกค้ารับ',picked:'',back:'',late:0,dmg:0,dmgNote:'',depRet:0,depPay:'',staff:'',note:'',...r,items:(r.items||[]),extras:(r.extras||[])});
+function norm(d){const b=blank();const o={...b,...d,shop:{...b.shop,...(d.shop||{})}};for(const k of ['dresses','rentals','sales','custs','costs'])if(!Array.isArray(o[k]))o[k]=[];o.dresses=o.dresses.map(normD);o.rentals=o.rentals.map(normR);return o}
+function sample(){
+  const b=blank(),t=today(),D=k=>addD(t,k);b.sample=true;b.shop.name='ร้านชุดสวยวันดี';b.shop.owner='คุณพลอย';b.shop.phone='089-000-1234';b.shop.line='@chudsuay';
+  const dr=[['TH01','ชุดไทยจักรพรรดิ สีทอง','ชุดไทย','M','ทอง',1500,2000,6500,4200],['TH02','ชุดไทยบรมพิมาน สีชมพู','ชุดไทย','S','ชมพู',1200,1500,5200,3500],['TH03','ชุดไทยจิตรลดา สีฟ้า','ชุดไทย','L','ฟ้า',900,1000,3800,2500],
+    ['EV01','ราตรียาวปักเลื่อม สีเงิน','ชุดราตรี','M','เงิน',1200,1500,4900,3200],['EV02','ราตรีเปิดไหล่ สีแดง','ชุดราตรี','S','แดง',990,1000,3900,2600],['EV03','ราตรีผ้าซาติน สีเขียวมรกต','ชุดราตรี','L','เขียว',890,1000,3500,2300],
+    ['WD01','ชุดเจ้าสาวหางยาว ลูกไม้','ชุดเจ้าสาว','M','ขาว',4500,5000,18000,12000],['WD02','ชุดเจ้าสาวทรงเจ้าหญิง','ชุดเจ้าสาว','S','งาช้าง',3900,5000,15000,9800],
+    ['GR01','ชุดครุยบัณฑิต ชุดที่ 1','ชุดครุย','M','ดำ',450,500,0,900],['GR02','ชุดครุยบัณฑิต ชุดที่ 2','ชุดครุย','L','ดำ',450,500,0,900],
+    ['SU01','สูทชายสลิมฟิต สีกรม','สูท/ชุดผู้ชาย','L','กรม',800,1000,3500,2200],['CS01','ชุดแฟนซีเจ้าหญิงหิมะ','ชุดแฟนซี/คอสเพลย์','S','ฟ้า',590,500,0,1500],
+    ['KD01','ชุดไทยเด็ก (4-6 ปี)','ชุดเด็ก','XS','ชมพู',350,300,0,800],['AC01','ชุดเครื่องประดับไทย ทอง','อุปกรณ์เสริม','-','ทอง',300,500,0,1200]];
+  b.dresses=dr.map((a,i)=>normD({id:'d'+i,code:a[0],name:a[1],cat:a[2],size:a[3],color:a[4],rent:a[5],dep:a[6],sale:a[7],cost:a[8]}));
+  const dz=i=>b.dresses[i];let n=0;
+  const mk=(cust,phone,ix,pk,rt,st,pay,x)=>{const it=ix.map(i=>({did:dz(i).id,code:dz(i).code,name:dz(i).name,rent:dz(i).rent,dep:dz(i).dep}));n++;const r=normR({id:'r'+n,no:'R'+String(n).padStart(4,'0'),created:D(pk-7),cust,phone,items:it,pickup:D(pk),ret:D(rt),status:st,pay,paid:st!=='รอลูกค้ารับ',...(x||{})});
+    if(st==='คืนแล้ว'){r.picked=r.pickup;r.back=r.back||r.ret;const dep=it.reduce((a,i)=>a+i.dep,0);r.depRet=Math.max(0,dep-r.late-r.dmg);r.depPay=r.depPay||pay}if(st==='เช่าอยู่')r.picked=r.pickup;b.rentals.push(r)};
+  mk('คุณแพรว','081-111-2222',[0,13],-62,-60,'คืนแล้ว','โอน');mk('คุณมายด์','082-222-3333',[3],-55,-53,'คืนแล้ว','เงินสด');mk('คุณบีม','083-333-4444',[6],-48,-46,'คืนแล้ว','โอน',{extras:[{name:'แต่งหน้า ทำผม',amt:2500}]});
+  mk('คุณฝน','084-444-5555',[8,9],-40,-38,'คืนแล้ว','โอน');mk('คุณนุ่น','085-555-6666',[1],-33,-31,'คืนแล้ว','โอน',{back:D(-29),late:200});mk('คุณเจน','086-666-7777',[4],-26,-24,'คืนแล้ว','เงินสด',{dmg:300,dmgNote:'ซิปหลังชำรุด'});
+  mk('คุณปอ','087-777-8888',[10],-20,-18,'คืนแล้ว','โอน');mk('คุณแพรว','081-111-2222',[2,13],-14,-12,'คืนแล้ว','โอน');mk('คุณแก้ม','088-888-9999',[7],-9,-7,'คืนแล้ว','โอน',{how:'ส่งพัสดุ',ship:120,track:'TH12345678'});
+  mk('คุณอิง','089-123-4567',[5],-3,-1,'คืนแล้ว','เงินสด');mk('คุณต้นข้าว','090-234-5678',[11],-2,0,'เช่าอยู่','โอน');mk('คุณมายด์','082-222-3333',[0],-4,-2,'เช่าอยู่','เงินสด');mk('คุณบีม','083-333-4444',[12],-1,1,'เช่าอยู่','โอน');
+  mk('คุณฟ้า','091-345-6789',[1,13],0,2,'รอลูกค้ารับ','โอน',{booked:1000});mk('คุณใบเตย','092-456-7890',[3],1,3,'รอลูกค้ารับ','เงินสด',{booked:500});mk('คุณมุก','093-567-8901',[6],6,8,'รอลูกค้ารับ','โอน',{booked:2000,extras:[{name:'แต่งหน้า ทำผม',amt:2500}],idcard:'เก็บสำเนาบัตรแล้ว'});
+  mk('คุณเอม','094-678-9012',[4],10,12,'ยกเลิก','โอน');
+  dz(5).wash=D(-1);dz(9).wash=D(-38);dz(9).wash='';dz(4).repair=D(-24);
+  b.sales.push({id:'s1',date:D(-6),did:dz(2).id,name:dz(2).name,price:3500,pay:'โอน',cust:'คุณแพรว',note:'ลูกค้าเช่าแล้วชอบ ขอซื้อ'});dz(2).sold='s1';
+  const seen={};for(const r of b.rentals)if(!seen[r.cust]){seen[r.cust]=1;b.custs.push({id:uid(),name:r.cust,phone:r.phone,line:'',size:r.cust==='คุณมุก'?'อก 32 เอว 26 สะโพก 36 สูง 160':'',note:''})}
+  for(let k=0;k<3;k++){const m=addM(t.slice(0,7),-k);b.costs.push({id:uid(),date:m+'-05',cat:'ค่าซักรีด',amt:1200+k*200,note:'ร้านซักแห้งประจำ'},{id:uid(),date:m+'-01',cat:'ค่าเช่าร้าน',amt:3000,note:''})}
+  b.costs.push({id:uid(),date:D(-24),cat:'ค่าซ่อม/แก้ชุด',amt:250,note:'เปลี่ยนซิป EV02'});
+  return b}
+function load(){if(DEMO){S=sample();return}try{const t=localStorage.getItem(KEY);if(t){S=norm(JSON.parse(t));return}}catch(e){}S=blank()}
+let dw=0;function save(){if(DEMO){if(!dw){dw=1;toast('โหมดตัวอย่าง ข้อมูลไม่ถูกบันทึก')}return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('บันทึกไม่ได้ พื้นที่ในเครื่องเต็ม')}}
+try{const m=JSON.parse(localStorage.getItem(KU)||'{}').m;if(m)ui.month=m}catch(e){}
+
+/* ---------- calc ---------- */
+const DR=id=>S.dresses.find(d=>d.id===id);
+const ACT=r=>r.status==='รอลูกค้ารับ'||r.status==='เช่าอยู่';
+const rentSum=r=>r.items.reduce((a,i)=>a+num(i.rent),0);
+const exSum=r=>r.extras.reduce((a,x)=>a+num(x.amt),0);
+const rentAmt=r=>rentSum(r)+exSum(r)+num(r.ship)-num(r.disc); /* รายได้ค่าเช่า (รวมบริการเสริม ค่าส่ง หักส่วนลด) */
+const depAmt=r=>r.items.reduce((a,i)=>a+num(i.dep),0);
+const grand=r=>rentAmt(r)+depAmt(r);
+const owe=r=>r.paid?0:Math.max(0,grand(r)-num(r.booked)); /* ยอดที่ต้องเก็บวันรับชุด */
+const fine=r=>num(r.late)+num(r.dmg);
+const lateDays=(r,on)=>Math.max(0,dd(on||today(),r.ret));
+const isLate=r=>r.status==='เช่าอยู่'&&r.ret<today();
+function clash(did,from,to,ex){const b=num(S.shop.buf);return S.rentals.find(r=>r.id!==ex&&ACT(r)&&r.items.some(i=>i.did===did)&&from<=addD(r.status==='เช่าอยู่'&&r.ret<today()?today():r.ret,b)&&addD(to,b)>=r.pickup)} /* ชุดที่ลูกค้ายังไม่คืน (เกินกำหนด) นับว่าไม่ว่างถึงวันนี้ */
+function dst(d){if(d.sold)return 'ขายแล้ว';const rs=S.rentals.filter(r=>ACT(r)&&r.items.some(i=>i.did===d.id));if(rs.some(r=>r.status==='เช่าอยู่'))return 'เช่าอยู่';if(d.repair)return 'ซ่อม';if(d.wash)return 'ซักรีด';if(rs.some(r=>r.pickup<=today()))return 'รอลูกค้ารับ';return 'ว่าง'}
+const nextQ=d=>S.rentals.filter(r=>ACT(r)&&r.status==='รอลูกค้ารับ'&&r.items.some(i=>i.did===d.id)).sort((a,b)=>a.pickup<b.pickup?-1:1)[0];
+const timesRented=id=>S.rentals.filter(r=>r.status!=='ยกเลิก'&&r.items.some(i=>i.did===id)).length;
+const earned=id=>S.rentals.filter(r=>r.status!=='ยกเลิก').reduce((a,r)=>a+r.items.filter(i=>i.did===id).reduce((b,i)=>b+num(i.rent),0),0)+S.sales.filter(s=>s.did===id).reduce((a,s)=>a+num(s.price),0);
+function agg(m){const a={rent:0,sale:0,fine:0,n:0,tr:0,cash:0,depOut:0,dedu:0,cost:0};
+  for(const r of S.rentals){if(r.status==='ยกเลิก')continue;
+    if(r.pickup.slice(0,7)===m){const v=rentAmt(r);a.rent+=v;a.n++;r.pay==='เงินสด'?a.cash+=v:a.tr+=v}
+    if(r.status==='คืนแล้ว'&&(r.back||'').slice(0,7)===m){const x=fine(r);a.fine+=x;(r.depPay||r.pay)==='เงินสด'?a.cash+=x:a.tr+=x;a.depOut+=num(r.depRet)}}
+  for(const s of S.sales)if((s.date||'').slice(0,7)===m){a.sale+=num(s.price);s.pay==='เงินสด'?a.cash+=num(s.price):a.tr+=num(s.price)}
+  for(const c of S.costs)if((c.date||'').slice(0,7)===m)a.cost+=num(c.amt);
+  a.total=a.rent+a.sale+a.fine;a.profit=a.total-a.cost;return a}
+const held=()=>S.rentals.filter(r=>ACT(r)).reduce((a,r)=>a+(r.paid?depAmt(r):Math.min(depAmt(r),num(r.booked))),0);
+function nextNo(){let mx=0;for(const r of S.rentals){const k=parseInt(String(r.no).replace(/\D/g,''))||0;if(k>mx)mx=k}return 'R'+String(mx+1).padStart(4,'0')}
+function custUpsert(name,phone){name=String(name||'').trim();if(!name)return;let c=S.custs.find(x=>x.name===name&&(!phone||!x.phone||x.phone===phone));if(!c){c={id:uid(),name,phone:phone||'',line:'',size:'',note:''};S.custs.push(c)}else if(phone&&!c.phone)c.phone=phone}
+
+/* ---------- ui parts ---------- */
+const art='<svg viewBox="0 0 220 170" aria-hidden="true"><g stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="110" cy="160" rx="92" ry="6" fill="var(--ps)" stroke="none"/><path d="M22 30h176M32 30v126M188 30v126" fill="none"/>'
+ +[[64,'var(--b1)'],[110,'var(--b2)'],[156,'var(--butter)']].map(([x,c])=>'<path d="M'+x+' 30v10" fill="none"/><path d="M'+(x-9)+' 48h18l-3 14 20 70h-52l20-70z" fill="'+c+'"/><path d="M'+(x-9)+' 48q9-9 18 0" fill="none"/><path d="M'+(x-11)+' 62h22" fill="none"/><path d="M'+(x-14)+' 110q14 6 28 0" fill="none"/>').join('')
+ +'</g></svg>';
+const empty=t=>'<div class="empty"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="60" cy="82" rx="40" ry="5" fill="var(--ps)" stroke="none"/><path d="M60 14a5 5 0 1 1 5-5"/><path d="M60 14 34 34h52z" fill="var(--card)"/><path d="M52 34h16l-2 8 14 34H40l14-34z" fill="var(--b2)"/><path d="M53 42h14"/></g></svg><p>'+t+'</p></div>';
+const mi=id=>MENU.findIndex(m=>m[0]===id);
+const col=id=>'var('+PAL[mi(id)%6]+')';
+const pill=(t,c)=>'<span class="pill" style="--c:var('+c+')">'+esc(t)+'</span>';
+const kpi=(l,v,sub,c,i)=>'<div class="kpi" style="--c:var('+c+')"><div class="l">'+l+ic(i)+'</div><div class="num">'+v+'</div><small>'+(sub||'&nbsp;')+'</small></div>';
+const acts=(colN,id)=>'<span class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn ico sm" data-act="edit" data-c="'+colN+'" data-id="'+id+'" aria-label="แก้ไข">'+ic('edit')+'</button><button class="btn ico sm dg" data-act="del" data-c="'+colN+'" data-id="'+id+'" aria-label="ลบ">'+ic('trash')+'</button></span>';
+const searchBox=ph=>'<label class="search" style="flex-direction:row;font-weight:400">'+ic('search')+'<input id="q" type="search" placeholder="'+ph+'" value="'+esc(ui.q)+'" aria-label="ค้นหา"></label>';
+const chips=(arr,cur,act)=>'<div class="chips">'+arr.map(a=>'<button class="chip" data-act="'+act+'" data-v="'+esc(a[0])+'" aria-pressed="'+(cur===a[0])+'">'+esc(a[1])+'</button>').join('')+'</div>';
+const sampleNote=()=>S.sample&&!DEMO?'<p class="note">ตัวเลขในหน้านี้เป็นข้อมูลตัวอย่างของร้านสมมุติ</p>':'';
+const dlabel=r=>r.items.map(i=>esc(i.name)).join(', ')||'-';
+function stepBtn(r){
+  if(r.status==='รอลูกค้ารับ')return '<button class="btn sm pr" data-act="pick" data-id="'+r.id+'" title="ลูกค้ารับชุด">'+ic('bag')+'<span class="t">ลูกค้ารับชุด</span></button>';
+  if(r.status==='เช่าอยู่')return '<button class="btn sm pr" data-act="ret" data-id="'+r.id+'" title="รับชุดคืน">'+ic('back')+'<span class="t">รับชุดคืน</span></button>';
+  return '';}
+function shell(){
+  let h='<div class="brand"><span class="ib" style="--c:var(--lav)">'+ic('dress')+'</span><div><b>'+esc(S.shop.name)+'</b><small>ระบบร้านเช่าชุด</small></div></div><nav class="nav">';let g='';
+  MENU.forEach(m=>{if(m[3]!==g){g=m[3];h+='<div class="grp">'+g+'</div>'}h+='<a href="#'+m[0]+'"'+(ui.page===m[0]?' aria-current="page"':'')+'><span class="ib" style="--c:'+col(m[0])+'">'+ic(m[2])+'</span>'+m[1]+'</a>'});
+  $('#side').innerHTML=h+'</nav><p class="note" style="padding:8px">by Excel Data Master</p>';
+  const b=(id,t)=>'<a href="#'+id+'"'+(ui.page===id?' aria-current="page"':'')+' style="--c:'+col(id)+'"><span class="ib">'+ic(MENU[mi(id)][2])+'</span>'+t+'</a>';
+  $('#bnav').innerHTML=b('overview','ภาพรวม')+b('rentals','รายการเช่า')+'<button class="add" data-act="newrent" aria-label="เช่าใหม่"><span class="ib">'+ic('plus')+'</span>เช่าใหม่</button>'+b('dresses','ชุด')+'<button data-act="allmenu"><span class="ib">'+ic('menu')+'</span>เมนูทั้งหมด</button>';
+  $('#hbName').textContent=S.shop.name;}
+function top(id,extra){const m=MENU[mi(id)];const mp=['reports','costs','deposits','calendar','sales'].includes(id);
+  return '<div class="top"><div class="ttl"><span class="ib" style="--c:'+col(id)+'">'+ic(m[2])+'</span><div><h1>'+m[1]+'</h1><p>'+SUB[id]+'</p></div></div><div class="row">'
+  +(mp?'<div class="mp"><button class="btn ico sm" data-act="m-1" aria-label="เดือนก่อน" style="border:0">'+ic('l')+'</button><span>'+thm(ui.month)+'</span><button class="btn ico sm" data-act="m1" aria-label="เดือนถัดไป" style="border:0">'+ic('r')+'</button></div>':'')+(extra||'')+'</div></div>'}
+function isBlank(){return !S.dresses.length&&!S.rentals.length&&!S.sales.length&&!S.costs.length}
+function bars(){$('#demoBar').innerHTML=DEMO?'<div class="dbar">ข้อมูลตัวอย่าง ไม่บันทึก · <a href="./">ไปหน้าใช้งานจริง</a></div>':S.sample?'<div class="sbar"><span>กำลังดูข้อมูลตัวอย่าง ลองกดเล่นได้เต็มที่</span><button class="btn sm pr" data-act="fresh">ลบตัวอย่าง เริ่มใช้จริง</button></div>':isBlank()?'<div class="sbar ebar"><span>ร้านยังว่างอยู่ · อยากเห็นหน้าตาตอนมีงานเช่าจริงก่อนไหมคะ</span><button class="btn sm pr" data-act="demo">โหลดข้อมูลตัวอย่าง</button></div>':''}
+const welcome=()=>'<div class="card" style="margin-bottom:16px;background:var(--lav)"><h2 style="margin-bottom:8px">เริ่มใช้ใน 3 ขั้น</h2><div class="grid g4">'
+ +[['1','ตั้งชื่อร้าน ค่าปรับคืนช้า','setup'],['2','เพิ่มชุดที่ให้เช่า ราคาเช่า มัดจำ','dresses'],['3','กด "เช่าใหม่" เมื่อมีลูกค้าจอง','rentals']].map(s=>'<a class="li" href="#'+s[2]+'" style="text-decoration:none;background:var(--card)"><span class="ib" style="--c:var(--butter)"><b>'+s[0]+'</b></span><div><b>'+s[1]+'</b></div></a>').join('')+'</div></div>';
+
+/* ---------- pages ---------- */
+const PG={};
+PG.overview=()=>{const t=today(),a=agg(t.slice(0,7));
+  const pk=S.rentals.filter(r=>r.status==='รอลูกค้ารับ').sort((x,y)=>x.pickup<y.pickup?-1:1);
+  const rt=S.rentals.filter(r=>r.status==='เช่าอยู่').sort((x,y)=>x.ret<y.ret?-1:1);
+  const wash=S.dresses.filter(d=>!d.sold&&(d.wash||d.repair));
+  const li=(r,k)=>'<div class="li"><span class="ib" style="--c:var('+(k==='p'?'--butter':isLate(r)?'--pink':'--sky')+')">'+ic(k==='p'?'bag':'back')+'</span><div><b>'+esc(r.cust)+' <span class="code">'+esc(r.no)+'</span></b><span class="mute">'+dlabel(r)+'</span><br><span class="mute">'+(k==='p'?'รับ '+thds(r.pickup)+(r.pickup<t?' <span class="late">เลยวันนัดรับ</span>':r.pickup===t?' · วันนี้':''):'คืน '+thds(r.ret)+(isLate(r)?' <span class="late">เกิน '+lateDays(r)+' วัน</span>':r.ret===t?' · วันนี้':''))+(k==='p'&&owe(r)?' · เก็บเพิ่ม '+baht(owe(r)):'')+'</span></div>'+stepBtn(r)+'</div>';
+  return (isBlank()?welcome():'')+'<div class="hero"><div><h1>สวัสดีค่ะ'+(S.shop.owner?' '+esc(S.shop.owner):'')+'</h1><p>วันนี้มีลูกค้ามารับชุด '+pk.filter(r=>r.pickup<=t).length+' ราย และต้องคืนชุด '+rt.filter(r=>r.ret<=t).length+' ราย</p><div class="row"><button class="btn pr" data-act="newrent">'+ic('plus')+'เช่าใหม่</button><a class="btn" href="#calendar">'+ic('search')+'เช็กชุดว่าง</a></div></div>'+art+'</div>'
+  +'<div class="grid g4" style="margin:16px 0">'+kpi('รับชุดวันนี้',pk.filter(r=>r.pickup<=t).length+' ราย','จองรอรับทั้งหมด '+pk.length,'--butter','bag')+kpi('ต้องคืนวันนี้',rt.filter(r=>r.ret===t).length+' ราย',rt.filter(isLate).length?'<span class="late">เกินกำหนด '+rt.filter(isLate).length+' ราย</span>':'ไม่มีชุดค้างคืน','--sky','back')+kpi('ซักรีด / ซ่อม',wash.length+' ชุด','ชุดว่างพร้อมเช่า '+S.dresses.filter(d=>dst(d)==='ว่าง').length,'--lav','wash')+kpi('รายได้เดือนนี้',baht(a.total),'มัดจำที่ถืออยู่ '+baht(held()),'--mint','coin')+'</div>'
+  +'<div class="grid g2"><div class="card"><h2>รอลูกค้ารับชุด<a class="btn sm" href="#rentals">ดูทั้งหมด</a></h2><div class="list">'+(pk.slice(0,6).map(r=>li(r,'p')).join('')||empty('ยังไม่มีคิวจอง'))+'</div></div>'
+  +'<div class="card"><h2>ชุดที่อยู่กับลูกค้า</h2><div class="list">'+(rt.slice(0,6).map(r=>li(r,'r')).join('')||empty('ไม่มีชุดค้างอยู่กับลูกค้า'))+'</div></div></div>'+sampleNote()};
+
+PG.rentals=()=>{const cnt=s=>S.rentals.filter(r=>s==='all'||(s==='late'?isLate(r):r.status===s)).length;
+  return top('rentals','<button class="btn pr" data-act="newrent">'+ic('plus')+'เช่าใหม่</button>')
+  +'<div class="card"><div class="row" style="margin-bottom:12px">'+searchBox('ค้นหาลูกค้า เบอร์ ชุด เลขที่')+'</div>'
+  +chips([['all','ทั้งหมด '+cnt('all')],['รอลูกค้ารับ','รอลูกค้ารับ '+cnt('รอลูกค้ารับ')],['เช่าอยู่','เช่าอยู่ '+cnt('เช่าอยู่')],['late','เกินกำหนดคืน '+cnt('late')],['คืนแล้ว','คืนแล้ว '+cnt('คืนแล้ว')],['ยกเลิก','ยกเลิก '+cnt('ยกเลิก')]],ui.f,'f')
+  +'<div id="list">'+PG.rentals.list()+'</div></div>'+sampleNote()};
+PG.rentals.list=()=>{const q=ui.q.trim().toLowerCase();
+  const rows=S.rentals.filter(r=>(ui.f==='all'||(ui.f==='late'?isLate(r):r.status===ui.f))&&(!q||[r.no,r.cust,r.phone,...r.items.map(i=>i.name+' '+i.code)].join(' ').toLowerCase().includes(q))).sort((a,b)=>(RS.indexOf(a.status)-RS.indexOf(b.status))||(a.status==='คืนแล้ว'?(a.back<b.back?1:-1):(a.pickup<b.pickup?-1:1)));
+  if(!rows.length)return empty(S.rentals.length?'ไม่พบรายการที่ค้นหา':'ยังไม่มีรายการเช่า กด "เช่าใหม่" ได้เลย');
+  return '<div class="scroll"><table class="stack rt"><thead><tr><th>เลขที่</th><th>ลูกค้า</th><th>ชุด</th><th>วันรับ → วันคืน</th><th class="n">ค่าเช่า</th><th class="n">มัดจำ</th><th>ชำระ</th><th>สถานะ</th><th></th></tr></thead><tbody>'
+  +rows.map(r=>'<tr><td>'+esc(r.no)+'</td><td><b>'+esc(r.cust)+'</b><br><span class="mute">'+esc(r.phone)+'</span></td><td>'+dlabel(r)+(r.extras.length?'<br><span class="mute">+ '+r.extras.map(x=>esc(x.name)).join(', ')+'</span>':'')+(r.how==='ส่งพัสดุ'?'<br><span class="mute">ส่งพัสดุ '+esc(r.track)+'</span>':'')+'</td><td>'+thds(r.pickup)+' → '+thds(r.ret)+(isLate(r)?'<br><span class="late">เกิน '+lateDays(r)+' วัน</span>':'')+'</td><td class="n">'+baht(rentAmt(r))+'</td><td class="n">'+baht(depAmt(r))+(r.status==='คืนแล้ว'?'<br><span class="mute">คืน '+baht(r.depRet)+(fine(r)?' · หัก '+baht(fine(r)):'')+'</span>':'')+'</td><td>'+esc(r.pay)+(owe(r)&&r.status!=='ยกเลิก'?'<br><span class="late">ค้าง '+baht(owe(r))+'</span>':'')+'</td><td>'+pill(isLate(r)?'เกินกำหนดคืน':r.status,isLate(r)?'--pink':RSC[r.status])+'</td><td><span class="row" style="flex-wrap:nowrap;gap:4px">'+stepBtn(r)+'<button class="btn ico sm" data-act="msg" data-id="'+r.id+'" aria-label="คัดลอกข้อความส่งลูกค้า">'+ic('msg')+'</button>'+acts('rentals',r.id)+'</span></td></tr>').join('')+'</tbody></table></div>'};
+
+PG.calendar=()=>{const m=ui.month,f=pd(m+'-01'),st=(f.getDay()+6)%7,dim=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),t=today();
+  const ev=d=>{const o=[];for(const r of S.rentals){if(r.status==='ยกเลิก')continue;if(r.pickup===d)o.push(['รับ '+r.cust,'--butter',r]);if(r.ret===d&&r.status!=='คืนแล้ว')o.push(['คืน '+r.cust,'--sky',r]);if(r.back===d&&r.status==='คืนแล้ว')o.push(['คืนแล้ว '+r.cust,'--mint',r])}return o};
+  let g='<div class="cal">'+['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'].map(w=>'<div class="wd">'+w+'</div>').join('');
+  for(let i=0;i<st;i++)g+='<div></div>';
+  for(let k=1;k<=dim;k++){const d=m+'-'+p2(k),e=ev(d);g+='<button data-act="day" data-v="'+d+'" class="'+(d===t?'t ':'')+(ui.day===d?'sel':'')+'"><span class="d">'+k+'</span>'+e.slice(0,3).map(x=>'<span class="ev" style="--c:var('+x[1]+')">'+esc(x[0])+'</span>').join('')+(e.length>3?'<span class="mute" style="font-size:12px">+'+(e.length-3)+'</span>':'')+'</button>'}
+  g+='</div>';const sel=ui.day?ev(ui.day):[];
+  const c=ui.chk||{from:t,to:addD(t,2),cat:''};
+  return top('calendar')+'<div class="card" style="margin-bottom:16px"><h2>เช็กชุดว่าง</h2><div class="fg" id="chk"><label>วันรับชุด<input class="in" type="date" data-k="from" value="'+c.from+'"></label><label>วันคืนชุด<input class="in" type="date" data-k="to" value="'+c.to+'"></label><label>ประเภท<select class="in" data-k="cat"><option value="">ทุกประเภท</option>'+CATS.map(x=>'<option'+(c.cat===x?' selected':'')+'>'+x+'</option>').join('')+'</select></label></div><div id="chkout">'+PG.calendar.chk()+'</div></div>'
+  +'<div class="grid g2"><div class="card"><div class="leg" style="margin-bottom:10px"><span><b style="background:var(--butter)"></b>วันรับชุด</span><span><b style="background:var(--sky)"></b>วันคืนชุด</span><span><b style="background:var(--mint)"></b>คืนแล้ว</span></div>'+g+'</div>'
+  +'<div class="card"><h2>'+(ui.day?thd(ui.day):'แตะวันที่เพื่อดูรายละเอียด')+'</h2><div class="list">'+(ui.day?(sel.map(x=>'<div class="li"><span class="ib" style="--c:var('+x[1]+')">'+ic(x[0].startsWith('รับ')?'bag':'back')+'</span><div><b>'+esc(x[0])+' <span class="code">'+esc(x[2].no)+'</span></b><span class="mute">'+dlabel(x[2])+'</span></div>'+stepBtn(x[2])+'</div>').join('')||empty('วันนี้ไม่มีนัดรับ-คืนชุด')):'')+'</div></div></div>'};
+PG.calendar.chk=()=>{const c=ui.chk||{from:today(),to:addD(today(),2),cat:''};if(!c.from||!c.to||c.to<c.from)return '<p class="note">เลือกวันคืนให้หลังวันรับ</p>';
+  const ds=S.dresses.filter(d=>!d.sold&&(!c.cat||d.cat===c.cat));const ok=[],no=[];
+  for(const d of ds){const k=clash(d.id,c.from,c.to);k?no.push([d,k]):ok.push(d)}
+  return '<p class="note">ว่าง '+ok.length+' ชุด · ไม่ว่าง '+no.length+' ชุด (เผื่อซักรีด '+num(S.shop.buf)+' วันก่อน-หลังคิวอื่น)</p><div class="avl">'+ok.map(d=>'<div><b>'+esc(d.name)+'</b><span class="mute">'+esc(d.code)+' · ไซซ์ '+esc(d.size||'-')+' · เช่า '+baht(d.rent)+'</span>'+(d.wash||d.repair?'<br><span class="mute">ตอนนี้'+(d.repair?'ส่งซ่อม':'รอซัก')+' ต้องเสร็จก่อนวันรับ</span>':'')+'</div>').join('')+no.map(([d,k])=>'<div style="opacity:.5"><b>'+esc(d.name)+'</b><span class="mute">ติดคิว '+esc(k.cust)+' '+thds(k.pickup)+'–'+thds(k.ret)+'</span></div>').join('')+'</div>'};
+
+PG.laundry=()=>{const t=today();const w=S.dresses.filter(d=>!d.sold&&(d.wash||d.repair));
+  const ready=S.dresses.filter(d=>dst(d)==='ว่าง');
+  const urg=d=>{const q=nextQ(d);return q&&dd(q.pickup,t)<=3?'<br><span class="late">ลูกค้า '+esc(q.cust)+' มารับ '+thds(q.pickup)+'</span>':q?'<br><span class="mute">คิวถัดไป '+thds(q.pickup)+'</span>':''};
+  return top('laundry','<button class="btn" data-act="towash">'+ic('wash')+'ส่งชุดไปซัก/ซ่อม</button>')
+  +'<div class="grid g4" style="margin-bottom:16px">'+kpi('รอซักรีด',S.dresses.filter(d=>!d.sold&&d.wash&&!d.repair).length+' ชุด','','--lav','wash')+kpi('ส่งซ่อม',S.dresses.filter(d=>!d.sold&&d.repair).length+' ชุด','','--peach','tool')+kpi('พร้อมให้เช่า',ready.length+' ชุด','','--mint','check')+'</div>'
+  +'<div class="card"><h2>ชุดที่ยังไม่พร้อมให้เช่า</h2><div class="list">'+(w.sort((a,b)=>{const qa=nextQ(a),qb=nextQ(b);return (qa?qa.pickup:'9')<(qb?qb.pickup:'9')?-1:1}).map(d=>'<div class="li"><span class="ib" style="--c:var('+(d.repair?'--peach':'--lav')+')">'+ic(d.repair?'tool':'wash')+'</span><div><b>'+esc(d.name)+' <span class="code">'+esc(d.code)+'</span></b><span class="mute">'+(d.repair?'ส่งซ่อมตั้งแต่ '+thds(d.repair):'รอซักตั้งแต่ '+thds(d.wash))+'</span>'+urg(d)+'</div><button class="btn sm pr" data-act="washdone" data-id="'+d.id+'">'+ic('check')+(d.repair?'ซ่อมเสร็จ':'ซักเสร็จ')+'</button></div>').join('')||empty('ทุกชุดสะอาด พร้อมให้เช่าแล้ว'))+'</div><p class="note">รับชุดคืนแล้ว ระบบส่งชุดเข้าซักรีดให้เอง กด "ซักเสร็จ" เมื่อพร้อมให้เช่าต่อ ใส่ค่าซักได้ จะลงรายจ่ายให้</p></div>'};
+
+PG.dresses=()=>{return top('dresses','<button class="btn pr" data-act="add" data-c="dresses">'+ic('plus')+'เพิ่มชุด</button>')
+  +'<div class="card"><div class="row" style="margin-bottom:12px">'+searchBox('ค้นหาชื่อชุด รหัส สี ไซซ์')+'</div>'
+  +chips([['all','ทั้งหมด'],...Object.keys(DSC).map(k=>[k,k+' '+S.dresses.filter(d=>dst(d)===k).length])],ui.f,'f')+'<div id="list">'+PG.dresses.list()+'</div></div>'+sampleNote()};
+PG.dresses.list=()=>{const q=ui.q.trim().toLowerCase();const ds=S.dresses.filter(d=>(ui.f==='all'||dst(d)===ui.f)&&(!q||[d.code,d.name,d.cat,d.size,d.color].join(' ').toLowerCase().includes(q)));
+  if(!ds.length)return empty(S.dresses.length?'ไม่พบชุดที่ค้นหา':'ยังไม่มีชุด กด "เพิ่มชุด" ได้เลย');
+  return '<div class="pcards">'+ds.map((d,i)=>{const s=dst(d),e=earned(d.id),q=nextQ(d);return '<div class="card pc"><div class="thumb" style="--c:var('+PAL[i%6]+')"><svg viewBox="0 0 24 24" style="height:70px;width:auto;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round">'+I[d.cat==='สูท/ชุดผู้ชาย'||d.cat==='อุปกรณ์เสริม'?'hanger':'dress']+'</svg></div><div class="row sp"><b style="font-weight:600">'+esc(d.name)+'</b>'+pill(s,DSC[s])+'</div><span class="mute">'+esc(d.code)+' · '+esc(d.cat)+' · ไซซ์ '+esc(d.size||'-')+(d.color?' · '+esc(d.color):'')+'</span><div class="row sp"><span>เช่า <b style="font-weight:600">'+baht(d.rent)+'</b></span><span class="mute">มัดจำ '+baht(d.dep)+(num(d.sale)?' · ขาย '+baht(d.sale):'')+'</span></div><span class="mute">เช่าไปแล้ว '+timesRented(d.id)+' ครั้ง'+(num(d.cost)?' · '+(e>=num(d.cost)?'<span class="up">คุ้มทุนแล้ว</span>':'คืนทุน '+Math.round(e/num(d.cost)*100)+'%'):'')+(q?' · คิวถัดไป '+thds(q.pickup):'')+'</span><div class="row sp">'+(s==='ว่าง'?'<button class="btn sm" data-act="newrent" data-id="'+d.id+'">'+ic('plus')+'เช่าชุดนี้</button>':'<span></span>')+acts('dresses',d.id)+'</div></div>'}).join('')+'</div>'};
+
+PG.sales=()=>{const m=ui.month,rows=S.sales.filter(s=>(s.date||'').slice(0,7)===m).sort((a,b)=>a.date<b.date?1:-1);
+  return top('sales','<button class="btn pr" data-act="add" data-c="sales">'+ic('plus')+'ขายชุด</button>')+'<div class="grid g4" style="margin-bottom:16px">'+kpi('ขายเดือนนี้',baht(rows.reduce((a,s)=>a+num(s.price),0)),rows.length+' ชุด','--pink','tag')+kpi('ชุดที่ตั้งราคาขาย',S.dresses.filter(d=>!d.sold&&num(d.sale)).length+' ชุด','พร้อมขายถ้าลูกค้าสนใจ','--butter','dress')+'</div>'
+  +'<div class="card">'+(rows.length?'<div class="scroll"><table class="stack"><thead><tr><th>วันที่</th><th>ชุด</th><th>ลูกค้า</th><th>ชำระ</th><th class="n">ราคาขาย</th><th></th></tr></thead><tbody>'+rows.map(s=>'<tr><td>'+thd(s.date)+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.cust)+'</td><td>'+esc(s.pay)+'</td><td class="n">'+baht(s.price)+'</td><td>'+acts('sales',s.id)+'</td></tr>').join('')+'</tbody></table></div>':empty('เดือนนี้ยังไม่มีการขายชุด'))+'</div>'};
+
+PG.customers=()=>top('customers','<button class="btn pr" data-act="add" data-c="custs">'+ic('plus')+'เพิ่มลูกค้า</button>')+'<div class="card"><div class="row" style="margin-bottom:12px">'+searchBox('ค้นหาชื่อ เบอร์ LINE')+'</div><div id="list">'+PG.customers.list()+'</div></div>';
+PG.customers.list=()=>{const q=ui.q.trim().toLowerCase();const cs=S.custs.filter(c=>!q||[c.name,c.phone,c.line].join(' ').toLowerCase().includes(q)).map(c=>{const rs=S.rentals.filter(r=>r.cust===c.name&&r.status!=='ยกเลิก');return [c,rs.length,rs.reduce((a,r)=>a+rentAmt(r),0),rs.map(r=>r.pickup).sort().pop()||'',rs.filter(ACT).length]}).sort((a,b)=>b[2]-a[2]);
+  if(!cs.length)return empty('ยังไม่มีลูกค้า (เพิ่มเองอัตโนมัติเมื่อบันทึกการเช่า)');
+  return '<div class="scroll"><table class="stack"><thead><tr><th>ลูกค้า</th><th>ติดต่อ</th><th>สัดส่วน</th><th class="n">เช่า</th><th class="n">ยอดรวม</th><th>ล่าสุด</th><th></th></tr></thead><tbody>'+cs.map(([c,n,tot,last,act])=>'<tr><td><b>'+esc(c.name)+'</b>'+(n>=2?' '+pill('ลูกค้าประจำ','--pink'):'')+(act?' '+pill('มีชุดค้าง','--sky'):'')+'</td><td>'+esc(c.phone)+(c.line?'<br><span class="mute">LINE '+esc(c.line)+'</span>':'')+'</td><td><span class="mute">'+esc(c.size)+'</span></td><td class="n">'+n+' ครั้ง</td><td class="n">'+baht(tot)+'</td><td>'+thd(last)+'</td><td>'+acts('custs',c.id)+'</td></tr>').join('')+'</tbody></table></div>'};
+
+PG.deposits=()=>{const m=ui.month,a=agg(m);const h=S.rentals.filter(r=>ACT(r)&&(r.paid||num(r.booked)));const rt=S.rentals.filter(r=>r.status==='คืนแล้ว'&&(r.back||'').slice(0,7)===m);
+  return top('deposits')+'<div class="grid g4" style="margin-bottom:16px">'+kpi('มัดจำที่ถืออยู่',baht(held()),h.length+' รายการ (ต้องคืนลูกค้า)','--butter','coin')+kpi('คืนมัดจำเดือนนี้',baht(a.depOut),rt.length+' รายการ','--mint','back')+kpi('หักค่าปรับ/เสียหาย',baht(a.fine),'นับเป็นรายได้','--pink','warn')+'</div>'
+  +'<div class="grid g2"><div class="card"><h2>มัดจำที่ยังไม่คืน</h2>'+(h.length?'<div class="list">'+h.map(r=>'<div class="li"><span class="ib" style="--c:var(--butter)">'+ic('coin')+'</span><div><b>'+esc(r.cust)+' '+baht(r.paid?depAmt(r):Math.min(depAmt(r),num(r.booked)))+'</b><span class="mute">'+dlabel(r)+' · คืน '+thds(r.ret)+(r.idcard?' · '+esc(r.idcard):'')+'</span></div>'+stepBtn(r)+'</div>').join('')+'</div>':empty('ไม่มีมัดจำค้าง'))+'</div>'
+  +'<div class="card"><h2>คืนมัดจำ '+thm(m)+'</h2>'+(rt.length?'<div class="scroll"><table class="stack"><thead><tr><th>ลูกค้า</th><th class="n">มัดจำ</th><th class="n">หัก</th><th class="n">คืน</th><th>วิธีคืน</th></tr></thead><tbody>'+rt.map(r=>'<tr><td>'+esc(r.cust)+'<br><span class="mute">'+thds(r.back)+(r.dmgNote?' · '+esc(r.dmgNote):'')+(num(r.late)?' · คืนช้า':'')+'</span></td><td class="n">'+baht(depAmt(r))+'</td><td class="n">'+baht(fine(r))+'</td><td class="n">'+baht(r.depRet)+'</td><td>'+esc(r.depPay||'-')+'</td></tr>').join('')+'</tbody></table></div>':empty('เดือนนี้ยังไม่มีคืนมัดจำ'))+'</div></div>'};
+
+PG.costs=()=>{const m=ui.month,rows=S.costs.filter(c=>(c.date||'').slice(0,7)===m).sort((a,b)=>a.date<b.date?1:-1);const by={};rows.forEach(c=>by[c.cat]=(by[c.cat]||0)+num(c.amt));
+  return top('costs','<button class="btn pr" data-act="add" data-c="costs">'+ic('plus')+'เพิ่มรายจ่าย</button>')+'<div class="grid g2"><div class="card"><h2>รายจ่าย '+thm(m)+' <span>'+baht(rows.reduce((a,c)=>a+num(c.amt),0))+'</span></h2>'+(rows.length?'<div class="scroll"><table class="stack"><thead><tr><th>วันที่</th><th>หมวด</th><th>รายละเอียด</th><th class="n">จำนวน</th><th></th></tr></thead><tbody>'+rows.map(c=>'<tr><td>'+thds(c.date)+'</td><td>'+esc(c.cat)+'</td><td>'+esc(c.note)+'</td><td class="n">'+baht(c.amt)+'</td><td>'+acts('costs',c.id)+'</td></tr>').join('')+'</tbody></table></div>':empty('เดือนนี้ยังไม่มีรายจ่าย'))+'</div>'
+  +'<div class="card"><h2>แยกตามหมวด</h2>'+(rows.length?hbar(Object.entries(by).sort((a,b)=>b[1]-a[1])):empty('ยังไม่มีข้อมูล'))+'</div></div>'};
+const hbar=rows=>{const mx=Math.max(1,...rows.map(r=>r[1]));return '<div class="hb">'+rows.map((r,i)=>'<div><span>'+esc(r[0])+'</span><div class="track" style="--c:var('+(['--b1','--b2'][i%2])+')"><i style="width:'+(r[1]/mx*100)+'%"></i></div><b>'+baht(r[1])+'</b></div>').join('')+'</div>'};
+
+PG.reports=()=>{const m=ui.month,a=agg(m);const ms=[];for(let k=5;k>=0;k--)ms.push(addM(m,-k));const d=ms.map(x=>{const g=agg(x);return [g.total,g.cost,x]});const mx=Math.max(1,...d.map(x=>Math.max(x[0],x[1])));
+  const top5=S.dresses.map(x=>[x.name,timesRented(x.id),earned(x.id)]).filter(x=>x[1]||x[2]).sort((a,b)=>b[2]-a[2]).slice(0,6);
+  return top('reports','<button class="btn" data-act="csv">'+ic('copy')+'คัดลอกทั้งปีไป Excel</button>')+'<div class="grid g4" style="margin-bottom:16px">'+kpi('รายได้รวม',baht(a.total),a.n+' งานเช่า','--mint','coin')+kpi('ค่าใช้จ่าย',baht(a.cost),'','--peach','wallet')+kpi('กำไร',baht(a.profit),'','--lav','chart')+kpi('รับโอน / เงินสด',baht(a.tr),'เงินสด '+baht(a.cash),'--sky','wallet')+'</div>'
+  +'<div class="grid g2"><div class="card"><h2>รายได้แยกประเภท</h2><table class="stmt"><tbody><tr><td>ค่าเช่าชุด (รวมบริการเสริม ค่าส่ง หักส่วนลด)</td><td class="n">'+baht(a.rent)+'</td></tr><tr><td>ขายชุด</td><td class="n">'+baht(a.sale)+'</td></tr><tr><td>ค่าปรับคืนช้า / ค่าเสียหาย</td><td class="n">'+baht(a.fine)+'</td></tr><tr class="t"><td>รายได้รวม</td><td class="n">'+baht(a.total)+'</td></tr><tr><td>หัก ค่าใช้จ่าย</td><td class="n">'+baht(-a.cost)+'</td></tr><tr class="g"><td>กำไร</td><td class="n">'+baht(a.profit)+'</td></tr></tbody></table><p class="note">มัดจำไม่นับเป็นรายได้ (เป็นเงินที่ต้องคืนลูกค้า) · ค่าเช่านับตามเดือนที่ลูกค้ารับชุด</p></div>'
+  +'<div class="card"><h2>6 เดือนล่าสุด</h2><div class="leg"><span><b></b>รายได้</span><span><b class="c2"></b>ค่าใช้จ่าย</span></div><div class="bars">'+d.map(x=>'<div><div class="pair"><i style="height:'+(x[0]/mx*100)+'%" title="'+baht(x[0])+'"></i><i style="height:'+(x[1]/mx*100)+'%" title="'+baht(x[1])+'"></i></div><small>'+thms(x[2])+'</small></div>').join('')+'</div></div>'
+  +'<div class="card"><h2>ชุดทำเงินสูงสุด (ตลอดการใช้งาน)</h2>'+(top5.length?hbar(top5.map(x=>[x[0]+' ('+x[1]+' ครั้ง)',x[2]])):empty('ยังไม่มีข้อมูล'))+'</div>'
+  +'<div class="card"><h2>รับเงินแยกช่องทาง</h2>'+hbar([['โอน',a.tr],['เงินสด',a.cash]])+'</div></div>'+sampleNote()};
+
+PG.setup=()=>{const s=S.shop;const f=(k,l,t,ph)=>'<label>'+l+'<input class="in" data-k="'+k+'" type="'+(t||'text')+'" value="'+esc(s[k])+'"'+(ph?' placeholder="'+ph+'"':'')+(t==='number'?' inputmode="decimal"':'')+'></label>';
+  return top('setup')+'<div class="grid g2"><div class="card"><h2>ข้อมูลร้าน</h2><div class="fg" id="shopf">'+f('name','ชื่อร้าน')+f('owner','ชื่อเจ้าของ (ใช้ทักทาย)')+f('phone','เบอร์ร้าน')+f('line','LINE ร้าน','','@')+f('promptpay','พร้อมเพย์ (ใส่ในข้อความถึงลูกค้า)')+f('lateFee','ค่าปรับคืนช้า (บาท/วัน/รายการเช่า)','number')+f('buf','เผื่อวันซักรีดระหว่างคิว (วัน)','number')+'<label class="w">เงื่อนไขการเช่า (ต่อท้ายข้อความถึงลูกค้า)<textarea class="in" data-k="terms">'+esc(s.terms)+'</textarea></label></div></div>'
+  +'<div class="card"><h2>สีร้าน</h2><div class="sw">'+[['lav','#c3b8e6'],['pink','#e3a9bd'],['mint','#a5d5c1'],['sky','#a9c7e3'],['peach','#e8bea8']].map(t=>'<button data-act="tone" data-v="'+t[0]+'" style="background:'+t[1]+'" aria-pressed="'+(s.tone===t[0])+'" aria-label="'+t[0]+'"></button>').join('')+'</div>'
+  +'<h2 style="margin-top:20px">สำรองข้อมูล</h2><p class="mute">'+(s.lastBackup?'สำรองล่าสุด '+thd(s.lastBackup):'ยังไม่เคยสำรอง')+'</p><div class="row" style="margin-top:10px"><button class="btn" data-act="dl">'+ic('down')+'ดาวน์โหลดไฟล์</button><button class="btn" data-act="cp">'+ic('copy')+'คัดลอกเป็นข้อความ</button><label class="btn" style="flex-direction:row">'+ic('up')+'กู้คืนจากไฟล์<input type="file" id="rf" accept=".json,application/json" hidden></label></div>'
+  +'<details style="margin-top:12px"><summary>กู้คืนจากข้อความ</summary><textarea class="in" id="rt" style="margin-top:8px" placeholder="วางข้อความสำรองที่นี่"></textarea><button class="btn sm" data-act="rtx" style="margin-top:8px">กู้คืน</button></details>'
+  +'<div class="row" style="margin-top:16px">'+(isBlank()?'<button class="btn" data-act="demo">โหลดข้อมูลตัวอย่าง</button>':'')+'<button class="btn dg" data-act="fresh">ล้างข้อมูล เริ่มใหม่</button></div></div></div>'};
+
+/* ---------- forms ---------- */
+const F={
+ dresses:[['code','รหัสชุด','text'],['name','ชื่อชุด','text','w'],['cat','ประเภท','sel',CATS],['size','ไซซ์','text'],['color','สี','text'],['rent','ราคาเช่า (บาท)','num'],['dep','มัดจำ (บาท)','num'],['sale','ราคาขาย (ถ้าขาย)','num'],['cost','ต้นทุนชุด (ไว้ดูคุ้มทุน)','num'],['note','หมายเหตุ','area']],
+ custs:[['name','ชื่อลูกค้า','text'],['phone','เบอร์โทร','tel'],['line','LINE','text'],['size','สัดส่วน (อก เอว สะโพก สูง)','text','w'],['note','หมายเหตุ','area']],
+ costs:[['date','วันที่','date'],['cat','หมวด','sel',EXC],['amt','จำนวนเงิน','num'],['note','รายละเอียด','text','w']],
+ sales:[['date','วันที่ขาย','date'],['did','ชุดที่ขาย','dress'],['price','ราคาขาย','num'],['pay','วิธีชำระ','sel',PAY],['cust','ลูกค้า','text'],['note','หมายเหตุ','text','w']]
+};
+const TT={dresses:['ชุด','dress'],custs:['ลูกค้า','people'],costs:['รายจ่าย','wallet'],sales:['ขายชุด','tag']};
+function openM(html){const sh=$('#sheet');sh.innerHTML=html;$('#ov').hidden=false;setTimeout(()=>{const f=sh.querySelector('input:not([type=checkbox]):not([type=hidden]),select');f&&f.focus()},30);return sh}
+function closeM(){$('#ov').hidden=true;$('#sheet').innerHTML='';ui.rf=null}
+const mhead=(t,i,c)=>'<h2><span class="ib" style="--c:'+c+'">'+ic(i)+'</span><span style="flex:1">'+t+'</span><button class="btn ico sm" data-x aria-label="ปิด">'+ic('x')+'</button></h2>';
+function form(c,id){const it=id?S[c].find(x=>x.id===id):null;const v=it||{date:today(),cat:c==='dresses'?CATS[0]:EXC[0],pay:'โอน'};
+  const fl=F[c].map(f=>{const val=v[f[0]]??'';let inp;
+    if(f[2]==='sel')inp='<select class="in" name="'+f[0]+'">'+f[3].map(o=>'<option'+(val===o?' selected':'')+'>'+o+'</option>').join('')+'</select>';
+    else if(f[2]==='area')inp='<textarea class="in" name="'+f[0]+'">'+esc(val)+'</textarea>';
+    else if(f[2]==='dress'){const ds=S.dresses.filter(d=>d.id===val||(!d.sold&&!S.rentals.some(r=>ACT(r)&&r.items.some(i=>i.did===d.id))));inp='<select class="in" name="did" required><option value="">เลือกชุด</option>'+ds.map(d=>'<option value="'+d.id+'" data-p="'+num(d.sale)+'"'+(val===d.id?' selected':'')+'>'+esc(d.code+' '+d.name)+'</option>').join('')+'</select>'}
+    else inp='<input class="in" name="'+f[0]+'" type="'+(f[2]==='num'?'text':f[2])+'"'+(f[2]==='num'?' inputmode="decimal"':'')+' value="'+esc(val)+'"'+(f[0]==='name'||f[0]==='amt'||f[0]==='price'?' required':'')+'>';
+    return '<label'+(f[3]==='w'||f[2]==='area'?' class="w"':'')+'>'+f[1]+inp+'</label>'}).join('');
+  openM(mhead((id?'แก้ไข':'เพิ่ม')+TT[c][0],TT[c][1],'var(--lav)')+'<form id="gf" data-c="'+c+'" data-id="'+(id||'')+'"><div class="fg">'+fl+'</div>'+(c==='sales'?'<p class="note">ขายแล้วชุดนี้จะไม่แสดงให้เช่าอีก (ลบรายการขายเพื่อนำกลับมาให้เช่า)</p>':'')+(c==='dresses'?'<p class="note">ชุดที่มีหลายตัวแบบเดียวกัน เพิ่มแยกเป็นรหัส เช่น GR01, GR02 เพื่อเช็กว่างได้ตรงตัว</p>':'')+'<div class="foot"><button type="button" class="btn" data-x>ยกเลิก</button><button class="btn pr">บันทึก</button></div></form>')}
+function saveForm(fm){const c=fm.dataset.c,id=fm.dataset.id,o={};new FormData(fm).forEach((v,k)=>o[k]=['rent','dep','sale','cost','amt','price'].includes(k)?num(v):String(v).trim());
+  if(c==='sales'){const d=DR(o.did);if(!d){toast('เลือกชุดก่อนนะคะ');return}o.name=d.name}
+  if(id){const it=S[c].find(x=>x.id===id);if(c==='sales'&&it.did!==o.did){const od=DR(it.did);if(od)od.sold=''}Object.assign(it,o);if(c==='sales')DR(o.did).sold=id}
+  else{const it=c==='dresses'?normD(o):{id:uid(),...o};S[c].push(it);if(c==='sales'){DR(o.did).sold=it.id;if(o.cust)custUpsert(o.cust)}}
+  save();closeM();render();toast('บันทึกแล้ว')}
+
+/* rental form */
+function rentForm(id,did){const r=id?S.rentals.find(x=>x.id===id):normR({pickup:today(),ret:addD(today(),2)});
+  ui.rf={id:id||'',sel:new Set(r.items.map(i=>i.did).concat(did?[did]:[])),items:Object.fromEntries(r.items.map(i=>[i.did,i])),extras:r.extras.map(x=>({...x}))};
+  const o=(arr,v)=>arr.map(x=>'<option'+(v===x?' selected':'')+'>'+x+'</option>').join('');
+  openM(mhead(id?'แก้ไขรายการเช่า '+esc(r.no):'เช่าชุดใหม่','clip','var(--lav)')+'<form id="rf2"><div class="fg">'
+  +'<label>ชื่อลูกค้า<input class="in" name="cust" list="cl" required value="'+esc(r.cust)+'"><datalist id="cl">'+S.custs.map(c=>'<option value="'+esc(c.name)+'">'+esc(c.phone)+'</option>').join('')+'</datalist></label><label>เบอร์โทร<input class="in" name="phone" type="tel" value="'+esc(r.phone)+'"></label>'
+  +'<label>วันรับชุด<input class="in" name="pickup" type="date" required value="'+r.pickup+'"></label><label>วันคืนชุด<input class="in" name="ret" type="date" required value="'+r.ret+'"></label>'
+  +'<div class="w"><b style="font-weight:500;font-size:14px">เลือกชุด (แสดงว่าง/ไม่ว่างตามวันที่เลือก)</b><input class="in" id="dq" placeholder="ค้นหาชุด" style="margin:6px 0"><div class="dpick" id="dl"></div></div>'
+  +'<details class="w"'+(r.extras.length||num(r.ship)||num(r.disc)||r.how!=='รับที่ร้าน'?' open':'')+'><summary>บริการเสริม · ส่งพัสดุ · ส่วนลด</summary><div id="xl" style="margin-top:10px"></div><button type="button" class="btn sm" data-act="addx">'+ic('plus')+'บริการเสริม เช่น แต่งหน้า ทำผม เครื่องประดับ</button>'
+  +'<div class="fg" style="margin-top:10px"><label>การรับชุด<select class="in" name="how">'+o(HOW,r.how)+'</select></label><label>ค่าส่ง (ไป-กลับ)<input class="in" name="ship" inputmode="decimal" value="'+(num(r.ship)||'')+'"></label><label>เลขพัสดุ<input class="in" name="track" value="'+esc(r.track)+'"></label><label>ส่วนลด (บาท)<input class="in" name="disc" inputmode="decimal" value="'+(num(r.disc)||'')+'"></label></div></details>'
+  +'<label>วิธีชำระ<select class="in" name="pay">'+o(PAY,r.pay)+'</select></label><label>จ่ายจองแล้ว (บาท)<input class="in" name="booked" inputmode="decimal" value="'+(num(r.booked)||'')+'" placeholder="0"></label>'
+  +'<label class="ck w"><input type="checkbox" name="paid"'+(r.paid?' checked':'')+'> รับเงินครบแล้ว (ค่าเช่า + มัดจำ)</label>'
+  +'<label>หลักฐานลูกค้า<input class="in" name="idcard" value="'+esc(r.idcard)+'" placeholder="เช่น เก็บสำเนาบัตรแล้ว"></label><label>ผู้ทำรายการ<input class="in" name="staff" value="'+esc(r.staff)+'"></label>'
+  +(id?'<label>สถานะ<select class="in" name="status">'+o(RS,r.status)+'</select></label>':'')
+  +'<label class="w">หมายเหตุ<textarea class="in" name="note" placeholder="เช่น ขอแก้ความยาวกระโปรง">'+esc(r.note)+'</textarea></label></div><div class="tot" id="rtot"></div>'
+  +'<div class="foot"><button type="button" class="btn" data-x>ยกเลิก</button><button class="btn pr">บันทึก</button></div></form>');
+  drawDL();drawX();drawTot()}
+function rfv(n){const e=$('#rf2 [name='+n+']');return e?(e.type==='checkbox'?e.checked:e.value):''}
+function drawDL(){const pk=rfv('pickup'),rt=rfv('ret'),q=($('#dq').value||'').trim().toLowerCase();const rf=ui.rf;
+  const ds=S.dresses.filter(d=>(!d.sold||rf.sel.has(d.id))&&(rf.sel.has(d.id)||!q||[d.code,d.name,d.cat,d.size,d.color].join(' ').toLowerCase().includes(q))).map(d=>[d,pk&&rt&&!rf.sel.has(d.id)&&clash(d.id,pk,rt,rf.id)?1:0]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  $('#dl').innerHTML=ds.length?ds.map(d=>{const k=pk&&rt?clash(d.id,pk,rt,rf.id):null;const on=rf.sel.has(d.id);const it=rf.items[d.id]||d;return '<label class="'+(k&&!on?'no':'')+'"><input type="checkbox" data-d="'+d.id+'"'+(on?' checked':'')+(k&&!on?' disabled':'')+'><span class="dn2"><b>'+esc(d.name)+' <span class="code">'+esc(d.code)+'</span></b><small>ไซซ์ '+esc(d.size||'-')+' · เช่า '+baht(it.rent)+' · มัดจำ '+baht(it.dep)+(k?' · <span class="late">ติดคิว '+esc(k.cust)+' '+thds(k.pickup)+'–'+thds(k.ret)+'</span>':'')+(d.wash||d.repair?' · '+(d.repair?'ส่งซ่อมอยู่':'รอซัก'):'')+'</small></span></label>'}).join(''):'<p class="note">ยังไม่มีชุด <a href="#dresses" data-x>เพิ่มชุดก่อน</a></p>'}
+function drawX(){$('#xl').innerHTML=ui.rf.extras.map((x,i)=>'<div class="xrow"><input class="in" data-xi="'+i+'" data-xk="name" value="'+esc(x.name)+'" placeholder="รายการ"><input class="in" data-xi="'+i+'" data-xk="amt" inputmode="decimal" value="'+(num(x.amt)||'')+'" placeholder="บาท"><button type="button" class="btn ico sm dg" data-act="delx" data-v="'+i+'" aria-label="ลบ">'+ic('x')+'</button></div>').join('')}
+function rfObj(){const rf=ui.rf;const items=[...rf.sel].map(id=>{const d=DR(id),o=rf.items[id];return o?{...o}:{did:id,code:d.code,name:d.name,rent:num(d.rent),dep:num(d.dep)}});
+  return normR({items,extras:rf.extras.filter(x=>x.name||num(x.amt)).map(x=>({name:x.name,amt:num(x.amt)})),ship:num(rfv('ship')),disc:num(rfv('disc')),booked:num(rfv('booked')),paid:rfv('paid')})}
+function drawTot(){const r=rfObj();$('#rtot').innerHTML='<div><span>ค่าเช่า '+r.items.length+' ชุด</span><b>'+baht(rentSum(r))+'</b></div>'+(exSum(r)?'<div><span>บริการเสริม</span><b>'+baht(exSum(r))+'</b></div>':'')+(num(r.ship)?'<div><span>ค่าส่ง</span><b>'+baht(r.ship)+'</b></div>':'')+(num(r.disc)?'<div><span>ส่วนลด</span><b>'+baht(-r.disc)+'</b></div>':'')+'<div><span>มัดจำ (คืนเมื่อคืนชุด)</span><b>'+baht(depAmt(r))+'</b></div><div class="big"><span>รวมรับจากลูกค้า</span><b>'+baht(grand(r))+'</b></div>'+(num(r.booked)&&!r.paid?'<div><span>จ่ายจองแล้ว '+baht(r.booked)+' · เก็บเพิ่มวันรับชุด</span><b>'+baht(owe(r))+'</b></div>':'')}
+function saveRent(){const rf=ui.rf,pk=rfv('pickup'),rt=rfv('ret'),cust=rfv('cust').trim();
+  if(!cust){toast('ใส่ชื่อลูกค้าก่อนนะคะ');return}if(!pk||!rt||rt<pk){toast('วันคืนต้องไม่ก่อนวันรับ');return}if(!rf.sel.size){toast('เลือกชุดอย่างน้อย 1 ชุด');return}
+  for(const did of rf.sel){const k=clash(did,pk,rt,rf.id);if(k){toast(DR(did).name+' ติดคิว '+k.cust+' แล้ว');drawDL();return}}
+  const o=rfObj();Object.assign(o,{cust,phone:rfv('phone').trim(),pickup:pk,ret:rt,how:rfv('how'),track:rfv('track').trim(),pay:rfv('pay'),idcard:rfv('idcard').trim(),staff:rfv('staff').trim(),note:rfv('note').trim()});
+  if(rf.id){const r=S.rentals.find(x=>x.id===rf.id);const st=rfv('status')||r.status;Object.assign(r,{...o,id:r.id,no:r.no,created:r.created,status:st,picked:r.picked,back:r.back,late:r.late,dmg:r.dmg,dmgNote:r.dmgNote,depRet:r.depRet,depPay:r.depPay})}
+  else{o.no=nextNo();o.created=today();o.status='รอลูกค้ารับ';S.rentals.push(o)}
+  custUpsert(cust,o.phone);save();closeM();render();toast('บันทึกการเช่าแล้ว');if(!rf.id)setTimeout(()=>toast('กดไอคอนข้อความ เพื่อคัดลอกใบยืนยันส่งลูกค้า'),1900)}
+
+/* steps */
+function pickDlg(id){const r=S.rentals.find(x=>x.id===id);const ow=owe(r);
+  openM(mhead('ลูกค้ารับชุด','bag','var(--butter)')+'<form id="pf" data-id="'+id+'"><p><b>'+esc(r.cust)+'</b> · '+dlabel(r)+'</p><p class="mute">คืนชุดวันที่ '+thd(r.ret)+'</p><div class="tot"><div><span>ยอดทั้งหมด (ค่าเช่า + มัดจำ)</span><b>'+baht(grand(r))+'</b></div>'+(num(r.booked)?'<div><span>จ่ายจองแล้ว</span><b>'+baht(r.booked)+'</b></div>':'')+'<div class="big"><span>เก็บเงินวันนี้</span><b>'+baht(ow)+'</b></div></div>'
+  +'<div class="fg" style="margin-top:12px"><label>วิธีชำระ<select class="in" name="pay">'+PAY.map(p=>'<option'+(r.pay===p?' selected':'')+'>'+p+'</option>').join('')+'</select></label><label>หลักฐานลูกค้า<input class="in" name="idcard" value="'+esc(r.idcard)+'" placeholder="เช่น เก็บสำเนาบัตรแล้ว"></label></div>'
+  +'<div class="foot"><button type="button" class="btn" data-x>ยกเลิก</button><button class="btn pr">'+ic('check')+'ลูกค้ารับชุด + รับเงินครบแล้ว</button></div></form>')}
+function retDlg(id){const r=S.rentals.find(x=>x.id===id),t=today(),ld=lateDays(r,t);
+  openM(mhead('รับชุดคืน · คืนมัดจำ','back','var(--sky)')+'<form id="bf" data-id="'+id+'"><p><b>'+esc(r.cust)+'</b> · '+dlabel(r)+'</p><p class="mute">นัดคืน '+thd(r.ret)+'</p><div class="fg" style="margin-top:12px"><label>วันที่คืนจริง<input class="in" type="date" name="back" value="'+t+'"></label><label>ค่าปรับคืนช้า<input class="in" name="late" inputmode="decimal" value="'+(ld*num(S.shop.lateFee)||'')+'" placeholder="0"></label><label>ค่าเสียหาย<input class="in" name="dmg" inputmode="decimal" placeholder="0"></label><label>รายละเอียดความเสียหาย<input class="in" name="dmgNote" placeholder="เช่น คราบเครื่องสำอาง ซิปเสีย"></label><label>คืนมัดจำโดย<select class="in" name="depPay">'+PAY.map(p=>'<option'+(r.pay===p?' selected':'')+'>'+p+'</option>').join('')+'</select></label><label class="ck"><input type="checkbox" name="wash" checked> ส่งชุดเข้าซักรีด</label></div><div class="tot" id="btot"></div>'
+  +'<div class="foot"><button type="button" class="btn" data-x>ยกเลิก</button><button class="btn pr">'+ic('check')+'บันทึกรับคืน</button></div></form>');retTot()}
+function retTot(){const fm=$('#bf');if(!fm)return;const r=S.rentals.find(x=>x.id===fm.dataset.id);const g=n=>fm.querySelector('[name='+n+']');
+  const ld=lateDays(r,g('back').value);const dep=r.paid?depAmt(r):Math.min(depAmt(r),num(r.booked));const x=num(g('late').value)+num(g('dmg').value);const back=dep-x;
+  $('#btot').innerHTML='<div><span>มัดจำที่รับไว้</span><b>'+baht(dep)+'</b></div>'+(ld?'<div><span>คืนช้า '+ld+' วัน × '+baht(S.shop.lateFee)+'</span><b></b></div>':'')+'<div><span>หักค่าปรับ + เสียหาย</span><b>'+baht(-x)+'</b></div><div class="big"><span>'+(back>=0?'คืนมัดจำลูกค้า':'ลูกค้าต้องจ่ายเพิ่ม')+'</span><b>'+baht(Math.abs(back))+'</b></div>'}
+function msg(r){const s=S.shop;const L=['สรุปการเช่าชุด '+s.name,'เลขที่ '+r.no+' · คุณ'+r.cust.replace(/^คุณ/,''),'',...r.items.map(i=>'• '+i.name+' ค่าเช่า '+nf(i.rent)+' บาท'),...r.extras.map(x=>'• '+x.name+' '+nf(x.amt)+' บาท'),num(r.ship)?'• ค่าส่ง '+nf(r.ship)+' บาท':'',num(r.disc)?'• ส่วนลด −'+nf(r.disc)+' บาท':'','มัดจำ '+nf(depAmt(r))+' บาท (คืนเมื่อคืนชุด)','รวม '+nf(grand(r))+' บาท'+(num(r.booked)&&!r.paid?' · จ่ายจองแล้ว '+nf(r.booked)+' เหลือ '+nf(owe(r))+' บาท':r.paid?' (ชำระแล้ว)':''),'',
+  (r.how==='ส่งพัสดุ'?'ส่งชุดถึงลูกค้า ':'รับชุด ')+thd(r.pickup),'คืนชุด '+thd(r.ret),s.promptpay&&!r.paid?'พร้อมเพย์ '+s.promptpay:'',num(s.lateFee)?'คืนช้าปรับวันละ '+nf(s.lateFee)+' บาท':'',s.terms||'',s.phone?'โทร '+s.phone:'',s.line?'LINE '+s.line:''];
+  return L.filter((x,i)=>x!==''||L[i-1]!=='').join('\n').replace(/\n{3,}/g,'\n\n')}
+const remind=(r,k)=>k==='p'?'สวัสดีค่ะ คุณ'+r.cust.replace(/^คุณ/,'')+' ร้าน'+S.shop.name.replace(/^ร้าน/,'')+' แจ้งนัดรับชุด '+dlabel(r).replace(/&amp;/g,'&')+' วันที่ '+thd(r.pickup)+(owe(r)?' ยอดคงเหลือ '+nf(owe(r))+' บาท':'')+' ค่ะ':'สวัสดีค่ะ คุณ'+r.cust.replace(/^คุณ/,'')+' ร้าน'+S.shop.name.replace(/^ร้าน/,'')+' ขอแจ้งกำหนดคืนชุดวันที่ '+thd(r.ret)+(isLate(r)?' (เลยกำหนดมา '+lateDays(r)+' วัน ค่าปรับวันละ '+nf(S.shop.lateFee)+' บาท)':'')+' ขอบคุณค่ะ';
+function msgDlg(id){const r=S.rentals.find(x=>x.id===id);openM(mhead('ข้อความส่งลูกค้า','msg','var(--mint)')+'<div class="chips"><button class="chip" data-act="mt" data-v="sum" data-id="'+id+'" aria-pressed="true">สรุปการเช่า</button><button class="chip" data-act="mt" data-v="p" data-id="'+id+'" aria-pressed="false">เตือนนัดรับ</button><button class="chip" data-act="mt" data-v="r" data-id="'+id+'" aria-pressed="false">เตือนคืนชุด</button></div><textarea class="in" id="mtx" style="min-height:260px">'+esc(msg(r))+'</textarea><div class="foot"><button class="btn pr" data-act="cpm">'+ic('copy')+'คัดลอกไปวางใน LINE</button></div>')}
+
+/* ---------- render ---------- */
+function applyTone(){document.body.dataset.tone=S.shop.tone||'lav'}
+function render(){const h=location.hash.slice(1);ui.page=PG[h]?h:'overview';shell();bars();$('#main').innerHTML=PG[ui.page]();document.title=MENU[mi(ui.page)][1]+' · '+S.shop.name}
+function renderList(){const l=$('#list');if(l&&PG[ui.page].list)l.innerHTML=PG[ui.page].list()}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+function ask(msgT,yes,label){openM(mhead('ยืนยันอีกครั้ง','warn','var(--pink)')+'<p>'+msgT+'</p><div class="foot"><button class="btn" data-x>ยกเลิก</button><button class="btn pr" id="yes">'+(label||'ยืนยัน')+'</button></div>');$('#yes').onclick=()=>{closeM();yes()}}
+function copy(t,m){navigator.clipboard.writeText(t).then(()=>toast(m),()=>{const ta=openM(mhead('คัดลอกข้อความนี้','copy','var(--sky)')+'<textarea class="in" style="min-height:220px" readonly>'+esc(t)+'</textarea><p class="note">กดค้างแล้วเลือกคัดลอก</p>').querySelector('textarea');ta.select()})}
+function allMenu(){openM(mhead('เมนูทั้งหมด','menu','var(--lav)')+'<div class="mgrid">'+MENU.map(m=>'<a href="#'+m[0]+'" data-x><span class="ib" style="--c:'+col(m[0])+'">'+ic(m[2],'width:26px;height:26px')+'</span>'+m[1]+'</a>').join('')+'</div>')}
+function restore(txt){try{const d=JSON.parse(txt);if(!d||!Array.isArray(d.rentals)||!Array.isArray(d.dresses))throw 0;ask('ข้อมูลปัจจุบันจะถูกแทนที่ด้วยข้อมูลสำรอง ('+d.rentals.length+' รายการเช่า, '+d.dresses.length+' ชุด)',()=>{S=norm(d);save();applyTone();render();toast('กู้คืนเรียบร้อย')},'กู้คืน')}catch(e){toast('ไฟล์นี้ไม่ใช่ข้อมูลสำรองของร้านเช่าชุด')}}
+function washDlg(){const ds=S.dresses.filter(d=>!d.sold&&!d.wash&&!d.repair&&dst(d)==='ว่าง');openM(mhead('ส่งชุดไปซัก / ซ่อม','wash','var(--lav)')+(ds.length?'<form id="wf"><div class="dpick">'+ds.map(d=>'<label><input type="checkbox" value="'+d.id+'"><span class="dn2"><b>'+esc(d.name)+' <span class="code">'+esc(d.code)+'</span></b></span></label>').join('')+'</div><div class="fg" style="margin-top:12px"><label>ส่งไป<select class="in" name="k"><option value="wash">ซักรีด</option><option value="repair">ซ่อม / แก้ชุด</option></select></label></div><div class="foot"><button type="button" class="btn" data-x>ยกเลิก</button><button class="btn pr">บันทึก</button></div></form>':empty('ไม่มีชุดว่างที่ส่งได้'))) }
+function washDone(id){const d=DR(id);openM(mhead((d.repair?'ซ่อมเสร็จ':'ซักเสร็จ')+' พร้อมให้เช่า','check','var(--mint)')+'<form id="wd" data-id="'+id+'"><p><b>'+esc(d.name)+'</b></p><div class="fg" style="margin-top:10px"><label>ค่า'+(d.repair?'ซ่อม':'ซัก')+' (ไม่บังคับ)<input class="in" name="amt" inputmode="decimal" placeholder="0"></label></div><p class="note">ใส่ค่าใช้จ่าย ระบบลงในเมนูรายจ่ายให้</p><div class="foot"><button type="button" class="btn" data-x>ยกเลิก</button><button class="btn pr">'+ic('check')+'พร้อมให้เช่า</button></div></form>')}
+
+window.addEventListener('hashchange',()=>{ui.q='';ui.f='all';ui.day=null;render();scrollTo(0,0)});
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-x]')){closeM();if(!e.target.closest('a'))e.preventDefault();return}
+  if(e.target.id==='ov'){closeM();return}
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,c=b.dataset.c;
+  if(a==='newrent'){if(!S.dresses.length){toast('เพิ่มชุดก่อนนะคะ');location.hash='dresses';return}rentForm('',id)}
+  else if(a==='allmenu')allMenu();
+  else if(a==='add')form(c);
+  else if(a==='edit')c==='rentals'?rentForm(id):form(c,id);
+  else if(a==='del'&&c==='dresses'&&S.rentals.some(r=>r.items.some(i=>i.did===id))){const d=DR(id);if(S.rentals.some(r=>ACT(r)&&r.items.some(i=>i.did===id))){toast('ชุดนี้มีคิวเช่าอยู่ ลบไม่ได้');return}const go=()=>{S.dresses=S.dresses.filter(x=>x.id!==id);save();render();toast('ลบแล้ว')};window.EDM_SAFEDEL?EDM_SAFEDEL({name:d.name,lose:'ชุดนี้ (ประวัติการเช่าเดิมยังอยู่)',del:go}):ask('ลบชุดนี้ใช่ไหม',go,'ลบ')}
+  else if(a==='del'&&c==='rentals'){const r=S.rentals.find(x=>x.id===id);ask('ลบรายการเช่า '+esc(r.no)+' ของ '+esc(r.cust)+' ใช่ไหม (ถ้าลูกค้าไม่มา แนะนำแก้สถานะเป็น "ยกเลิก" แทน)',()=>{S.rentals=S.rentals.filter(x=>x.id!==id);save();render();toast('ลบแล้ว')},'ลบ')}
+  else if(a==='del')ask('ลบรายการนี้ใช่ไหม ลบแล้วกู้กลับไม่ได้',()=>{if(c==='sales'){const s=S.sales.find(x=>x.id===id),d=s&&DR(s.did);if(d)d.sold=''}S[c]=S[c].filter(x=>x.id!==id);save();render();toast('ลบแล้ว')},'ลบ');
+  else if(a==='pick')pickDlg(id);
+  else if(a==='ret')retDlg(id);
+  else if(a==='msg')msgDlg(id);
+  else if(a==='mt'){const r=S.rentals.find(x=>x.id===id);document.querySelectorAll('[data-act=mt]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#mtx').value=b.dataset.v==='sum'?msg(r):remind(r,b.dataset.v)}
+  else if(a==='cpm')copy($('#mtx').value,'คัดลอกแล้ว วางในแชตลูกค้าได้เลย');
+  else if(a==='addx'){ui.rf.extras.push({name:'',amt:''});drawX();const l=$('#xl input:last-of-type');document.querySelectorAll('#xl [data-xk=name]').forEach((x,i,all)=>{if(i===all.length-1)x.focus()})}
+  else if(a==='delx'){ui.rf.extras.splice(+b.dataset.v,1);drawX();drawTot()}
+  else if(a==='towash')washDlg();
+  else if(a==='washdone')washDone(id);
+  else if(a==='m-1'||a==='m1'){ui.month=addM(ui.month,a==='m1'?1:-1);ui.day=null;try{localStorage.setItem(KU,JSON.stringify({m:ui.month}))}catch(e){}render()}
+  else if(a==='f'){ui.f=b.dataset.v;render();const q=$('#q');if(q&&ui.q)q.focus()}
+  else if(a==='day'){ui.day=b.dataset.v;render()}
+  else if(a==='tone'){S.shop.tone=b.dataset.v;save();applyTone();render()}
+  else if(a==='csv'){const y=ui.month.slice(0,4);const rows=[['เดือน','งานเช่า','ค่าเช่า','ขายชุด','ค่าปรับ/เสียหาย','รายได้รวม','ค่าใช้จ่าย','กำไร','รับโอน','รับเงินสด','คืนมัดจำ']];for(let i=1;i<=12;i++){const m=y+'-'+p2(i),r=agg(m);rows.push([thm(m),r.n,r.rent,r.sale,r.fine,r.total,r.cost,r.profit,r.tr,r.cash,r.depOut])}copy(rows.map(r=>r.join('\t')).join('\n'),'คัดลอกแล้ว วางใน Excel ได้เลย')}
+  else if(a==='dl'){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='ร้านเช่าชุด-สำรอง-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);S.shop.lastBackup=today();save();render();toast('ดาวน์โหลดแล้ว')}
+  else if(a==='cp'){copy(JSON.stringify(S),'คัดลอกแล้ว วางเก็บใน LINE Keep หรือโน้ตได้เลย');S.shop.lastBackup=today();save()}
+  else if(a==='rtx'){const t=$('#rt').value.trim();t&&restore(t)}
+  else if(a==='fresh')ask('ล้างข้อมูลทั้งหมด แล้วเริ่มร้านใหม่แบบว่างเปล่า',()=>{const tone=S.shop.tone;S=blank();S.shop.tone=tone;save();try{localStorage.setItem('edm_sync_wipe','1')}catch(e){}if(window.EDM_MEMBER&&EDM_MEMBER.me&&EDM_MEMBER.push)EDM_MEMBER.push(true);location.hash='setup';render();toast('พร้อมเริ่มใหม่แล้ว ใส่ชื่อร้านได้เลย')},'ล้างและเริ่มใหม่');
+  else if(a==='demo'){const go=()=>{S=sample();save();applyTone();render();toast('โหลดข้อมูลตัวอย่างแล้ว ลองกดดูทุกเมนูได้เลย')};if(isBlank())go();else ask('แทนที่ข้อมูลปัจจุบันด้วยข้อมูลตัวอย่าง (ข้อมูลที่กรอกไว้จะหายไป แนะนำสำรองไฟล์ก่อน)',go)}
+});
+document.addEventListener('submit',e=>{const f=e.target;e.preventDefault();
+  if(f.id==='gf')saveForm(f);
+  else if(f.id==='rf2')saveRent();
+  else if(f.id==='pf'){const r=S.rentals.find(x=>x.id===f.dataset.id);r.status='เช่าอยู่';r.paid=true;r.picked=today();r.pay=f.pay.value;r.idcard=f.idcard.value.trim();save();closeM();render();toast('ลูกค้ารับชุดแล้ว นัดคืน '+thd(r.ret))}
+  else if(f.id==='bf'){const r=S.rentals.find(x=>x.id===f.dataset.id);const dep=r.paid?depAmt(r):Math.min(depAmt(r),num(r.booked));Object.assign(r,{status:'คืนแล้ว',back:f.back.value||today(),late:num(f.late.value),dmg:num(f.dmg.value),dmgNote:f.dmgNote.value.trim(),depPay:f.depPay.value});r.depRet=Math.max(0,dep-fine(r));if(f.wash.checked)for(const i of r.items){const d=DR(i.did);if(d)d.wash=r.back}save();closeM();render();toast(r.depRet?'คืนมัดจำ '+baht(r.depRet)+' แล้ว':'รับชุดคืนแล้ว')}
+  else if(f.id==='wf'){const ids=[...f.querySelectorAll('input:checked')].map(x=>x.value);if(!ids.length){toast('เลือกชุดก่อนนะคะ');return}for(const id of ids){const d=DR(id);d[f.k.value]=today()}save();closeM();render();toast('บันทึกแล้ว '+ids.length+' ชุด')}
+  else if(f.id==='wd'){const d=DR(f.dataset.id),amt=num(f.amt.value);if(amt)S.costs.push({id:uid(),date:today(),cat:d.repair?'ค่าซ่อม/แก้ชุด':'ค่าซักรีด',amt,note:d.code+' '+d.name});d.wash='';d.repair='';save();closeM();render();toast(d.name+' พร้อมให้เช่าแล้ว')}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.closest('#rf2')){if(t.dataset.d){t.checked?ui.rf.sel.add(t.dataset.d):ui.rf.sel.delete(t.dataset.d);drawTot()}else if(t.name==='pickup'||t.name==='ret'){if(t.name==='pickup'&&rfv('ret')<t.value)$('#rf2 [name=ret]').value=addD(t.value,2);drawDL()}else drawTot()}
+  if(t.closest('#bf'))retTot();
+  if(t.closest('#chk')){ui.chk=ui.chk||{from:today(),to:addD(today(),2),cat:''};ui.chk[t.dataset.k]=t.value;$('#chkout').innerHTML=PG.calendar.chk()}
+  if(t.closest('#gf')&&t.name==='did'){const p=t.selectedOptions[0]?.dataset.p;const pr=$('#gf [name=price]');if(pr&&!pr.value&&+p)pr.value=p}
+  if(t.id==='rf'&&t.files[0]){const r=new FileReader();r.onload=()=>restore(r.result);r.readAsText(t.files[0]);t.value=''}
+  if(t.closest('#shopf'))render();
+});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='q'){ui.q=t.value;renderList()}
+  if(t.id==='dq')drawDL();
+  if(t.dataset.xi!=null){ui.rf.extras[+t.dataset.xi][t.dataset.xk]=t.value;drawTot()}
+  if(t.closest('#rf2')&&['ship','disc','booked'].includes(t.name))drawTot();
+  if(t.closest('#bf'))retTot();
+  if(t.closest('#shopf')){const k=t.dataset.k;S.shop[k]=['lateFee','buf'].includes(k)?num(t.value):t.value;save();if(k==='name'||k==='owner')shell()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeM()});
+
+load();applyTone();render();$('#hbIc').innerHTML=ic('dress');
+if(MEMBER&&!DEMO){const ms=document.createElement('script');ms.src='../assets/member.js?v=125';document.head.appendChild(ms)}
+}
+</script>
+<script src="../assets/track.js?v=6" defer></script>
+</body>
+</html>
