@@ -43,13 +43,13 @@ p{color:var(--mut);margin:6px 0}
     const has=String(me.sys||'').toLowerCase().split(/[\s,|]+/).includes('practice');let exp=Number(me.exp)||0;if(me.sx&&me.sx.practice)exp=Number(me.sx.practice)||exp;
     const esc=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
     const msg=has?'สมาชิกฝึก Excel ของบัญชีนี้หมดอายุแล้ว ต่ออายุเพื่อปลดล็อกทุกข้อ':'บัญชี '+esc(me.email||'')+' ยังไม่ได้เปิดระบบฝึก Excel (สมาชิกเรียนออนไลน์) สมาชิกระบบอื่นหรือแพ็กรวมใช้ปลดล็อกข้อของสมาชิกไม่ได้';
-    st.innerHTML='<h1>สมาชิกฝึก Excel</h1><p>'+msg+'</p><a class="btn" href="'+API+'?buy=1&sys=practice&plan=y" target="_blank" rel="noopener">สมัครรายปี 1,490 บาท</a> <a class="btn" style="background:#fff;color:var(--rd,#B8264B);border:1.5px solid currentColor" href="'+API+'?buy=1&sys=practice&plan=m" target="_blank" rel="noopener">รายเดือน 199 บาท</a><p style="margin-top:16px;font-size:14px">จ่ายแล้วกลับมาที่หน้านี้ในแท็บเดิม ระบบจะตรวจให้อัตโนมัติ · <a href="/practice/">กลับไปฝึกข้อฟรี</a></p>';
+    st.innerHTML='<h1>สมาชิกฝึก Excel</h1><p>'+msg+'</p><a class="btn" href="'+API+'?buy=1&sys=practice&plan=y" target="_blank" rel="noopener">สมัครรายปี 1,490 บาท</a> <a class="btn" style="background:#fff;color:var(--rd,#B8264B);border:1.5px solid currentColor" href="'+API+'?buy=1&sys=practice&plan=m" target="_blank" rel="noopener">รายเดือน 149 บาท</a><p style="margin-top:16px;font-size:14px">จ่ายแล้วกลับมาที่หน้านี้ในแท็บเดิม ระบบจะตรวจให้อัตโนมัติ · <a href="/practice/">กลับไปฝึกข้อฟรี</a></p>';
     setInterval(()=>{const m=window.EDM_MEMBER&&window.EDM_MEMBER.ping;if(m&&!done)m()},60000)}
   const API='https://script.google.com/macros/s/AKfycbylmvweKvqw7t8snmpWOFm3Gr6TlN4eKZYX5_CCM_MUvwcgROoNkzwBdVb0DPb2Sqi4/exec';
   setInterval(()=>{tick();why()},600);
 })();
 </script>
-<script src="/assets/member.js?v=127"></script>
+<script src="/assets/member.js?v=128"></script>
 <script src="/assets/track.js?v=6" defer></script>
 </body>
 </html>
