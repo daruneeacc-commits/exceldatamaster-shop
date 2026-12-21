@@ -98,8 +98,8 @@
     "body.edm-ro #saveBtn,body.edm-ro #convertBtn,body.edm-ro #newBtn,body.edm-ro #addEmp,body.edm-ro #delEmp,body.edm-ro #demo,body.edm-ro #empCard{display:none!important}" +
     "body.edm-locked main,body.edm-locked .mtabs{filter:blur(2px);pointer-events:none}" +
     ".edm-rvask{position:fixed;left:14px;bottom:14px;z-index:30;max-width:320px;background:#fff;border:1px solid #E6E1E3;border-radius:14px;box-shadow:0 10px 30px rgba(27,27,47,.14);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:#1B1B2F;line-height:1.5}.edm-rvask span{color:#5E5E70}.edm-rvask div{display:flex;gap:12px;align-items:center;margin-top:4px}.edm-rvask .edm-btn{padding:7px 14px;font-size:.86rem;text-decoration:none}" +
-    ".edm-try{font-size:.84rem;padding:6px 12px;gap:8px 12px}.edm-try .edm-btn{padding:5px 12px;font-size:.82rem}.edm-try .edm-try-in{background:#1B1B2F;color:#fff;font-weight:700;padding:6px 16px}.edm-try .edm-btn.ghost{background:#fff}.edm-try-t b{font-weight:700}@media(max-width:559px){.edm-try{justify-content:center}.edm-try-t{flex-basis:100%;text-align:center}}" +
-    "@media print{.edm-gate,.edm-bar,.edm-chip,.edm-rvask{display:none!important}}";
+    ".edm-try{font-size:.84rem;padding:6px 12px;gap:8px 12px}.edm-try .edm-btn{padding:5px 12px;font-size:.82rem}.edm-try .edm-try-in{background:#1B1B2F;color:#fff;font-weight:700;padding:6px 16px}.edm-try .edm-btn.ghost{background:#fff}.edm-try-t b{font-weight:700}.edm-tnote{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;width:min(440px,calc(100% - 24px));background:#fff;border:1px solid #E6E1E3;border-left:4px solid #E2466C;border-radius:14px;box-shadow:0 12px 32px rgba(27,27,47,.18);padding:14px 16px;display:flex;flex-direction:column;gap:5px;font-size:.9rem;color:#1B1B2F;line-height:1.55}.edm-tnote>b{color:#E2466C}.edm-tnote .edm-tn-s{color:#5E5E70;font-size:.82rem}.edm-tnote div{display:flex;gap:14px;align-items:center;margin-top:6px;flex-wrap:wrap}.edm-tnote .edm-try-in{background:#1B1B2F;color:#fff;font-weight:700;padding:7px 18px;width:auto}@media(max-width:559px){.edm-try{justify-content:center}.edm-try-t{flex-basis:100%;text-align:center}}" +
+    "@media print{.edm-gate,.edm-bar,.edm-chip,.edm-rvask,.edm-tnote{display:none!important}}";
   css += ".edm-embed header.top{position:static}.edm-embed header.top .brand,.edm-embed header.top .nav>a{display:none!important}.edm-embed header.top .nav{margin-left:auto}.edm-embed .tabs{top:8px!important}" +
     // ในระบบร้านค้า: ปุ่มตัวอย่าง / สำรองข้อมูล / โฆษณาเทมเพลต มีที่หน้าหลักแล้ว ไม่ต้องซ้ำในแต่ละหน้า
     ".edm-embed #demoBtn,.edm-embed [data-act=demo],.edm-embed #demo,.edm-embed #dataBtn,.edm-embed #exp,.edm-embed label:has(#imp),.edm-embed .cta,.edm-embed #sellerCard{display:none!important}" +
@@ -146,6 +146,22 @@
       '<button class="edm-btn edm-try-in" type="button" data-t="login">เข้าสู่ระบบ</button><button class="edm-btn ghost" type="button" data-t="signup">' + (nar ? "สมัครใหม่" : "สมัครทดลองฟรี 7 วัน") + '</button>';
     tryBarEl.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { openGate(b.getAttribute("data-t")); }; });
     var hd = document.querySelector("header.top"); if (hd) hd.parentNode.insertBefore(tryBarEl, hd.nextSibling); else document.body.insertBefore(tryBarEl, document.body.firstChild);
+    tryNote();
+  }
+  // คำแจ้งเตือนสมาชิกเดิม (ครั้งแรกบนเครื่องนี้ · ไม่บังหน้า · กดรับทราบแล้วไม่ขึ้นอีก คีย์ใหม่ edm_try_note)
+  var tryNoteEl = null;
+  function tryNote() {
+    try { if (localStorage.getItem("edm_try_note")) return; } catch (e) { return; }
+    if (tryNoteEl) return;
+    tryNoteEl = document.createElement("div"); tryNoteEl.className = "edm-tnote"; tryNoteEl.setAttribute("role", "status");
+    tryNoteEl.innerHTML = '<b>แจ้งสมาชิกรายเดือน</b><span>ถ้าสมัครใช้งานอยู่แล้ว กด <b>เข้าสู่ระบบ</b> ก่อนกรอกข้อมูล ข้อมูลเดิมของคุณยังอยู่ครบ ไม่หาย</span><span class="edm-tn-s">ถ้ากรอกก่อนเข้าสู่ระบบ ข้อมูลจะเก็บไว้ในเครื่องนี้เท่านั้น</span>' +
+      '<div><button class="edm-btn edm-try-in" type="button" data-n="login">เข้าสู่ระบบ</button><button class="edm-link" type="button" data-n="ok">ยังไม่เป็นสมาชิก ลองใช้เลย</button></div>';
+    tryNoteEl.querySelectorAll("[data-n]").forEach(function (b) { b.onclick = function () {
+      try { localStorage.setItem("edm_try_note", String(Date.now())); } catch (e) {}
+      tryNoteEl.remove(); tryNoteEl = null;
+      if (b.getAttribute("data-n") === "login") openGate("login");
+    }; });
+    document.body.appendChild(tryNoteEl);
   }
   function buyUrl(k, plan) { return API + "?buy=1&sys=" + encodeURIComponent(k || curSys() || "shop") + (plan ? "&plan=" + plan : ""); }
   function perk() { var k = curSys(); return k === "shop" || !k ? "ครบในระบบเดียว: เปิดบิล · ภาษี · สต๊อก · บัญชี" : "บัญชีนี้ใช้กับระบบ " + SYS[k].n; }
