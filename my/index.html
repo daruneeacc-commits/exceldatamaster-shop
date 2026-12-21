@@ -5,74 +5,89 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ระบบของฉัน · Excel Data Master</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#17784a">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="/app/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ระบบของฉัน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <script>/* หน้านี้สำหรับสมาชิกเท่านั้น: ยังไม่เข้าสู่ระบบ = เปิดหน้าเข้าสู่ระบบ (ไม่ใช่หน้าสมัคร) */try{if(!/[?&]start=/.test(location.search)&&!sessionStorage.getItem("edm_member"))history.replaceState(null,"",location.pathname+"?start=login"+location.hash)}catch(e){}</script>
 <style>
-:root{--g:#17784a;--g2:#0f5c38;--gl:#eaf5ef;--tx:#16201b;--mut:#5b6762;--bd:#e3e8e5;--bg:#f5f7f6;--red:#c0392b;--amb:#b7791f;--fh:"Anuphan","IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;--fb:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif}
+/* 21 ธ.ค. 2026 ธีมเดียวกับหน้าแรก: พื้นขาว · กุหลาบ #E2466C เป็นจุดเน้น · ตัวเข้ม #1B1B2F · Anuphan (เปลี่ยนแค่หน้าตา ลิงก์/สิทธิ์/วันหมดอายุเหมือนเดิม) */
+:root{--pk:#E2466C;--pk2:#C8325A;--tint:#FFF0F3;--ink:#1B1B2F;--mut:#5F6172;--line:#ECE8EC;--soft:#FBF8F6;--ok:#137A52;--okb:#E3F5EE;--amb:#9A6A0B;--ambb:#FFF4DC;--red:#C2334D;--redb:#FDECEF;--f:"Anuphan","IBM Plex Sans Thai",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 var(--fb);color:var(--tx);background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.6 var(--f);color:var(--ink);background:#fff;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.w{max-width:960px;margin:0 auto;padding:0 18px}
-header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top)}
-header.top .w{display:flex;align-items:center;gap:12px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font:700 17px var(--fh);flex:1;min-width:0}
-.brand i{width:32px;height:32px;border-radius:8px;background:var(--g);color:#fff;display:grid;place-items:center;font:700 12px var(--fh);font-style:normal;flex:none}
-.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header.top .w{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand img{width:34px;height:34px;border-radius:50%;background:var(--tint);flex:none}
+.brand span{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand b{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:12.5px;color:var(--mut)}
 .nav{display:flex;align-items:center;gap:8px}
-main{padding:24px 0 48px}
-h1,h2,h3{font-family:var(--fh);line-height:1.3;margin:0}
-.hi{margin-bottom:22px}.hi h1{font-size:26px}.hi p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
-.sec{font:600 15px var(--fh);color:var(--mut);margin:26px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.card .art{display:block;margin:-16px -16px 0;height:112px;border-radius:14px 14px 0 0;overflow:hidden}.card .art svg{display:block;width:100%;height:100%}.card .art{height:150px;background:#F3F5F4;border-bottom:1px solid var(--bd)}.card .art img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
-.card .top{display:flex;gap:12px;align-items:flex-start}
-.card .ic{width:44px;height:44px;flex:none;display:grid;place-items:center}.card .ic svg{width:44px;height:44px}
-.card h3{font-size:16.5px}
-.st{font-size:13.5px;color:var(--mut);margin-top:2px}.st.warn{color:var(--amb)}.st.bad{color:var(--red)}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:99px;background:var(--gl);color:var(--g);margin-right:6px}
-.tag.tr{background:#fff4e0;color:var(--amb)}.tag.ex{background:#fdecea;color:var(--red)}
-.acts{display:flex;gap:8px;margin-top:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:10px;font:600 15px var(--fb);border:1px solid transparent;cursor:pointer;flex:1}
-.bp{background:var(--g);color:#fff}.bp:active{background:var(--g2)}
-.bs{background:#fff;color:var(--tx);border-color:var(--bd);flex:0 0 auto}
-.box{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px 18px}
-.box summary{font-weight:600;cursor:pointer}
-.box ol{margin:10px 0 0;padding-left:20px;color:var(--mut);font-size:14.5px}
-.help{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
-.help p{margin:0;flex:1;min-width:200px;color:var(--mut);font-size:14.5px}
-.help .btn{flex:0 0 auto;background:#06C755;color:#fff}
-.empty{color:var(--mut);font-size:14.5px}
-.wait{color:var(--mut);text-align:center;padding:60px 0}
-footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}footer a{color:var(--g);font-weight:600}
+main{padding:34px 0 56px}
+h1,h2,h3{line-height:1.3;margin:0;letter-spacing:-.01em}
+/* โปรไฟล์ */
+.hi{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#FFF6F8 0,#fff 70%)}
+.av{width:64px;height:64px;border-radius:50%;background:var(--pk);color:#fff;display:grid;place-items:center;font-weight:700;font-size:26px;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line)}
+.hi .eb{font-size:13px;font-weight:600;color:var(--pk2);margin:0 0 2px}
+.hi h1{font-size:26px;font-weight:700}
+.hi .em{margin:2px 0 0;color:var(--mut);font-size:14.5px;word-break:break-all}
+.kp{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;margin-top:4px}
+.kp div{padding:12px 16px;border-left:1px solid var(--line)}.kp div:first-child{border-left:0}
+.kp b{display:block;font-size:22px;font-weight:700;line-height:1.2}
+.kp span{font-size:13px;color:var(--mut)}
+.kp .k-w b{color:var(--amb)}.kp .k-b b{color:var(--red)}.kp .k-o b{color:var(--ok)}
+/* หัวข้อ */
+.sec{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin:38px 0 14px}
+.sec em{font-style:normal;font-weight:600;font-size:13px;color:var(--pk2);background:var(--tint);border-radius:999px;padding:1px 10px}
+/* การ์ดระบบ */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:hover{border-color:#E2D8DE;box-shadow:0 16px 34px -24px rgba(27,27,47,.4);transform:translateY(-1px)}
+.card .main{display:flex;align-items:center;gap:14px;padding:16px;flex:1}
+.card .ic{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--soft)}.card .ic svg{width:34px;height:34px}
+.card .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.card .tx b{font-weight:600;font-size:15.5px;line-height:1.35}
+.st{font-size:13px;color:var(--mut);display:flex;align-items:center;flex-wrap:wrap;gap:6px}.st.warn{color:var(--amb)}.st.bad{color:var(--red)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--okb);color:var(--ok)}
+.tag.tr{background:var(--ambb);color:var(--amb)}.tag.ex{background:var(--redb);color:var(--red)}
+.card .go{flex:none;display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 16px;border-radius:10px;background:var(--pk);color:#fff;font-weight:600;font-size:14.5px;box-shadow:0 6px 16px -10px rgba(226,70,108,.9)}
+.card .main:hover .go{background:var(--pk2)}.card .go i{font-style:normal;font-size:18px;line-height:1}
+.card .rn{margin:0 16px;padding:10px 0 12px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--mut)}
+.card .rn a{color:var(--pk2);font-weight:600}
+.empty{color:var(--mut);font-size:14.5px;padding:22px;border:1px dashed var(--line);border-radius:16px;text-align:center}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.box summary{font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.box summary::-webkit-details-marker{display:none}
+.box summary::after{content:"+";font-size:20px;font-weight:500;color:var(--pk2);line-height:1}.box[open] summary::after{content:"–"}
+.box ol{margin:12px 0 0;padding-left:20px;color:var(--mut);font-size:14.5px}.box li{margin:4px 0}.box li b{color:var(--ink)}
+.more{margin-top:16px}.more .grid{margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.help{display:flex;flex-direction:column;gap:12px;background:var(--soft)}
+.help h3{font-size:16px}.help p{margin:0;color:var(--mut);font-size:14.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;font:600 15px var(--f);border:0;cursor:pointer;align-self:flex-start}
+.help .btn{background:#06C755;color:#fff}
+.wait{color:var(--mut);text-align:center;padding:80px 0}
+footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 34px}footer a{color:var(--pk2);font-weight:600}
+.edm-box,.edm-gate{font-family:var(--f)}
 /* หน้านี้เข้าสู่ระบบอย่างเดียว ไม่เปิดสมัครใหม่ (สมัครจากหน้าระบบแต่ละตัวตามเดิม) */
 .edm-tabs button[data-go="signup"]{display:none!important}.edm-gate .edm-badge,.edm-gate a[href*="buy=1"]{display:none!important}
-@media(max-width:560px){.hi h1{font-size:22px}.grid{grid-template-columns:1fr}}
-/* 13 ธ.ค. แบบเรียบ (ชุดเดียวกับหน้าแรก) · เปลี่ยนแค่หน้าตา */
-:root{--g:#191918;--g2:#000;--gl:#F1F1EF;--tx:#191918;--mut:#6F6E69;--bd:#E9E8E4;--bg:#fff;--fh:"Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif;--fb:"Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif}
-.w{max-width:720px}.brand i{background:#191918;border-radius:6px}
-.hi h1{font-size:30px;font-weight:700;letter-spacing:-.01em}.sec{font-size:13px;letter-spacing:.02em;margin:30px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
-.grid{display:block}.card{background:none;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:0;gap:0}
-.card .main{display:flex;align-items:center;gap:14px;padding:14px 6px}.card .main:hover{background:#F7F6F3}
-.card .ic{width:36px;height:36px;filter:grayscale(1) contrast(1.1);opacity:.85}.card .ic svg{width:36px;height:36px}
-.card .tx{flex:1;min-width:0;display:flex;flex-direction:column}.card .tx b{font-weight:600;font-size:16px;line-height:1.35}
-.card .go{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;background:#191918;color:#fff;font-weight:600;font-size:14.5px}.card .go i{font-style:normal;font-size:18px;line-height:1}
-.card .st{font-size:13px}.tag{font-size:11.5px}
-.card .rn{padding:0 6px 12px 56px;font-size:13.5px}.card .rn a{color:#0F7B4B;font-weight:600}
-.tag{background:#F1F1EF;color:#37352F;border-radius:4px}.tag.tr{background:#FBF3DB;color:#8A6A12}.tag.ex{background:#FDEBEC;color:#B4373C}
-.box{border-radius:10px;border-color:var(--bd);box-shadow:none}.help .btn{border-radius:8px}footer a{color:#0F7B4B}
-.edm-box,.edm-gate{font-family:var(--fb)}
+@media(max-width:640px){
+ main{padding:20px 0 44px}.w{padding:0 16px}
+ .hi{grid-template-columns:auto 1fr;padding:18px;gap:14px;border-radius:18px}.av{width:52px;height:52px;font-size:21px}.hi h1{font-size:21px}
+ .kp div{padding:10px 12px}.kp b{font-size:19px}.kp span{font-size:12px}
+ .grid,.two{grid-template-columns:1fr}.sec{margin:30px 0 12px;font-size:17px}
+ .card .main{padding:14px}.card .go{padding:0 13px}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="w"><a class="brand" href="/"><i>EDM</i><span>ระบบของฉัน</span></a><div class="nav"></div></div></header>
+<header class="top"><div class="w"><a class="brand" href="/"><img src="/assets/shop/avatar.webp" alt="" width="34" height="34"><span><b>Excel Data Master</b><small>ระบบของฉัน</small></span></a><div class="nav"></div></div></header>
 <main><div class="w" id="root"><div class="wait">กำลังโหลด…</div></div></main>
 <footer><a href="/">← ไปหน้าร้าน Excel Data Master</a></footer>
 
@@ -119,24 +134,27 @@ footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}f
     return '<div class="card"><a class="main" href="'+SYS[k][1]+'"><span class="ic">'+icon(k)+'</span><span class="tx"><b>'+esc(SYS[k][0])+'</b><span class="st '+(ex?"bad":left<=7?"warn":"")+'">'+tag+esc(st)+'</span></span><span class="go">เปิด<i>›</i></span></a>'+
       (renew?'<div class="rn">'+renew+'</div>':"")+'</div>';
   }
+  // ตัวเลขสรุปบนโปรไฟล์ (แสดงผลอย่างเดียว ใช้ expOf เดียวกับการ์ด)
+  function kp(me,ks){var ok=0,soon=0,ex=0;ks.forEach(function(k){var e=expOf(me,k),l=e?Math.ceil((e-Date.now())/864e5):0;if(!e||l<=0)ex++;else if(l<=7)soon++;else ok++});
+    return '<div class="kp"><div class="k-o"><b>'+ok+'</b><span>ใช้งานได้</span></div><div class="k-w"><b>'+soon+'</b><span>ใกล้หมดอายุ</span></div><div class="k-b"><b>'+ex+'</b><span>หมดอายุแล้ว</span></div></div>'}
   var last="";
   function render(){
     var R=document.getElementById("root"),M=window.EDM_MEMBER,me=M&&M.me;
     var sig=me?JSON.stringify([me.email,me.sys,me.exp,me.sx,me.status,me.paid,me.name]):"-";
     if(sig===last)return;last=sig;
     if(!me||!me.token){R.innerHTML='<div class="wait">กรุณาเข้าสู่ระบบด้วยอีเมลและรหัสผ่านที่สมัครไว้</div>';return}
-    var L=M.sysList(),h='<div class="hi"><h1>สวัสดีค่ะ'+(me.name?" คุณ"+esc(me.name):"")+'</h1><p>'+esc(me.email)+'</p></div>';
+    var L=M.sysList(),ini=String(me.name||me.email||"?").trim().charAt(0).toUpperCase(),h='<section class="hi"><div class="av" aria-hidden="true">'+esc(ini)+'</div><div><p class="eb">บัญชีสมาชิก</p><h1>สวัสดีค่ะ'+(me.name?" คุณ"+esc(me.name):"")+'</h1><p class="em">'+esc(me.email)+'</p></div>@@KP@@</section>';
     if(L){
       var mine=collapse(L);
-      h+='<div class="sec">ระบบของคุณ ('+mine.length+')</div>'+(mine.length?'<div class="grid">'+mine.map(function(k){return card(me,k)}).join("")+'</div>':'<p class="empty">ยังไม่มีระบบในบัญชีนี้ ทัก LINE ร้านได้เลยค่ะ</p>');
+      h=h.replace("@@KP@@",kp(me,mine));h+='<div class="sec">ระบบของคุณ <em>'+mine.length+' ระบบ</em></div>'+(mine.length?'<div class="grid">'+mine.map(function(k){return card(me,k)}).join("")+'</div>':'<p class="empty">ยังไม่มีระบบในบัญชีนี้ ทัก LINE ร้านได้เลยค่ะ</p>');
     }else{
       // บัญชีรุ่นเดิม (ใช้ได้ทุกระบบ): ขึ้นระบบที่เคยใช้ในเครื่องนี้ก่อน
       var all=Object.keys(SYS).filter(function(k){return ["bill","stock","account","edmacc"].indexOf(k)<0}),used=all.filter(has),rest=all.filter(function(k){return used.indexOf(k)<0});
-      h+='<div class="sec">ระบบที่คุณใช้อยู่</div>'+(used.length?'<div class="grid">'+used.map(function(k){return card(me,k)}).join("")+'</div>':'<p class="empty">ยังไม่พบข้อมูลในเครื่องนี้ เลือกระบบด้านล่างได้เลยค่ะ</p>')+
-        '<details class="box" style="margin-top:16px"'+(used.length?"":" open")+'><summary>ระบบอื่นที่บัญชีนี้ใช้ได้ ('+rest.length+')</summary><div class="grid" style="margin-top:14px">'+rest.map(function(k){return card(me,k)}).join("")+'</div></details>';
+      h=h.replace("@@KP@@",kp(me,used));h+='<div class="sec">ระบบที่คุณใช้อยู่'+(used.length?' <em>'+used.length+' ระบบ</em>':'')+'</div>'+(used.length?'<div class="grid">'+used.map(function(k){return card(me,k)}).join("")+'</div>':'<p class="empty">ยังไม่พบข้อมูลในเครื่องนี้ เลือกระบบด้านล่างได้เลยค่ะ</p>')+
+        '<details class="box more"'+(used.length?"":" open")+'><summary>ระบบอื่นที่บัญชีนี้ใช้ได้ ('+rest.length+')</summary><div class="grid">'+rest.map(function(k){return card(me,k)}).join("")+'</div></details>';
     }
-    h+='<div class="sec">เคล็ดลับ</div><details class="box"><summary>📱 ใส่ไอคอน "ระบบของฉัน" ไว้บนหน้าจอมือถือ</summary><ol><li><b>iPhone:</b> เปิดหน้านี้ใน Safari → กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศร) → "เพิ่มไปยังหน้าจอโฮม"</li><li><b>Android:</b> เปิดใน Chrome → เมนู ⋮ → "เพิ่มลงในหน้าจอหลัก" หรือ "ติดตั้งแอป"</li><li>ครั้งต่อไปแตะไอคอนเดียว เข้าระบบของคุณได้ทันที</li></ol></details>'+
-      '<div class="box help"><p>เข้าใช้งานไม่ได้ หรือสงสัยตรงไหน ทักร้านได้ทุกวัน 8:00–22:00</p><a class="btn" href="https://line.me/R/ti/p/%40856tvnxs" target="_blank" rel="noopener">ทัก LINE ร้าน</a></div>';
+    h+='<div class="sec">ช่วยเหลือ</div><div class="two"><details class="box"><summary>ใส่ไอคอน "ระบบของฉัน" ไว้บนหน้าจอมือถือ</summary><ol><li><b>iPhone:</b> เปิดหน้านี้ใน Safari → กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศร) → "เพิ่มไปยังหน้าจอโฮม"</li><li><b>Android:</b> เปิดใน Chrome → เมนู ⋮ → "เพิ่มลงในหน้าจอหลัก" หรือ "ติดตั้งแอป"</li><li>ครั้งต่อไปแตะไอคอนเดียว เข้าระบบของคุณได้ทันที</li></ol></details>'+
+      '<div class="box help"><h3>ติดตรงไหน ทักถามได้เลย</h3><p>เข้าใช้งานไม่ได้ หรือสงสัยตรงไหน ทักร้านได้ทุกวัน 8:00–22:00</p><a class="btn" href="https://line.me/R/ti/p/%40856tvnxs" target="_blank" rel="noopener">ทัก LINE ร้าน</a></div></div>';
     R.innerHTML=h;
   }
   // หัวหน้าต่างเข้าสู่ระบบ: ใช้ชื่อหน้านี้ (member.js ตั้งชื่อระบบตามหน้าที่เปิด)
