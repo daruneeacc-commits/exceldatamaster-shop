@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="โปรแกรมสรุปการลาพนักงาน กรอกการลา ขาด มาสาย รายเดือน แล้วสรุปรายปีอัตโนมัติ แปลงชั่วโมง นาที เป็นวัน เช็กสิทธิ์ลาป่วย ลากิจ ลาพักร้อนคงเหลือ ใช้ออนไลน์">
+<meta name="theme-color" content="#4f7ea8">
+<title>โปรแกรมสรุปการลา ขาด มาสาย รายเดือน รวมรายปีอัตโนมัติ ใช้ออนไลน์ | Excel Data Master</title>
+<meta property="og:title" content="สรุปการลาพนักงาน รายเดือน รวมรายปี · Excel Data Master">
+<meta property="og:description" content="กรอกการลา ขาด มาสาย ทีละเดือน ระบบรวมทั้งปี แปลง ชม./นาที เป็นวัน และเตือนคนลาเกินสิทธิ์ให้เอง">
+<link rel="icon" type="image/png" href="../app/icon-192.png">
+<link rel="apple-touch-icon" href="../app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#28313b;--mute:#6f7a86;--line:#e3e8ef;--p:#4f7ea8;--ps:#e6eef7;--pd:#3b6488;--ok:#3d7f68;--bad:#b0485c;--warn:#b07a1f;--in:#fffbea;--r:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Anuphan,"Noto Sans Thai",Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 14px;background:#fff;border-bottom:1px solid var(--line)}
+header.top .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600}
+header.top .brand i{width:30px;height:30px;border-radius:9px;background:var(--p);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+header.top .nav{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;padding:10px 14px 0;overflow-x:auto;position:sticky;top:47px;z-index:15;background:var(--bg)}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--p);border-color:var(--p);color:#fff}
+main{padding:12px 14px 60px;max-width:1500px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar h2{font-size:18px;margin:0 auto 0 0}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer}
+.btn.p{background:var(--p);border-color:var(--p);color:#fff}.btn.d{color:var(--bad)}
+.btn:hover{filter:brightness(.97)}
+.mchips{display:flex;gap:4px;flex-wrap:wrap}.mchips button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;cursor:pointer;font-size:13px}
+.mchips button.on{background:var(--ps);border-color:var(--p);color:var(--pd);font-weight:600}
+.mchips button.has::after{content:"•";color:var(--p);margin-left:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-left:4px solid var(--p);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:22px}.kpi span{color:var(--mute);font-size:13px}
+.kpi.bad{border-left-color:var(--bad)}.kpi.bad b{color:var(--bad)}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:72vh}
+table.g{border-collapse:separate;border-spacing:0;font-size:12.5px;white-space:nowrap}
+table.g th,table.g td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 5px;text-align:center}
+table.g thead th{background:var(--ps);position:sticky;z-index:3;font-weight:600}
+table.g thead tr:nth-child(1) th{top:0}table.g thead tr:nth-child(2) th{top:24px}table.g thead tr:nth-child(3) th{top:48px}
+table.g thead th{height:24px}
+table.g .sk{position:sticky;left:0;z-index:2;background:#fff;text-align:left;min-width:150px}
+table.g thead .sk{z-index:4;background:var(--ps)}
+table.g tr.dp td{background:#eef1f5;font-weight:600;text-align:left}
+table.g td.n{text-align:left}
+table.g td.in{background:var(--in);padding:0}
+table.g td.in input{width:38px;border:0;background:transparent;text-align:center;padding:4px 2px;outline:none}
+table.g td.in input.w{width:60px}table.g td.in input.nt{width:170px;text-align:left}
+table.g td.in input:focus{background:#fff3b8}
+table.g td.rm{background:#eef7f1}table.g td.neg{color:var(--bad);font-weight:600}
+table.g .red{color:var(--bad)}
+table.g td.fl{color:var(--bad);font-weight:600;text-align:left}
+.mute{color:var(--mute);font-size:13px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.frm label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
+.frm input,.frm select,textarea{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#fff;color:var(--ink)}
+.wd{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.wd label{font-size:13px;color:var(--mute);display:flex;flex-direction:column}
+.wd input{border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+table.e{width:100%;border-collapse:collapse;font-size:14px}table.e th,table.e td{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+table.e th{color:var(--mute);font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#f1e3e6;color:var(--bad)}
+#ov{position:fixed;inset:0;background:rgba(20,30,40,.35);display:grid;place-items:center;z-index:50;padding:12px}
+#ov[hidden]{display:none}
+.dlg{background:#fff;border-radius:16px;padding:16px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.dlg h3{margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#28313b;color:#fff;padding:8px 16px;border-radius:999px;z-index:60;font-size:14px}
+.demo{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+.ptitle{display:none}
+@media (max-width:640px){header.top .brand span{display:none}.tabs{top:47px}}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ body{background:#fff;font-size:11px}
+ header.top,.tabs,.bar .btn,.mchips,.noprint,.demo,.kpis,#edmTry,.edm-try{display:none!important}
+ main{padding:0;max-width:none}.card{border:0;padding:0}
+ .tw{max-height:none;overflow:visible;border:0}
+ table.g{font-size:9px;width:100%}table.g thead th,table.g .sk{position:static}
+ table.g td.in{background:#fff}table.g td.in input{width:100%;font-size:9px}
+ .ptitle{display:block;text-align:center;font-weight:700;font-size:14px;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="#month"><i>ลา</i><span>สรุปการลา รายเดือน · รายปี</span></a><div class="nav"></div></header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<div id="ov" hidden><div class="dlg" id="dlg"></div></div>
+<script>
+'use strict';
+const KEY='edm_leave_data',KU='edm_leave_ui',DEMO=/[?&]demo=1/.test(location.search),MEMBER=1;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MN=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const MS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+/* ช่องกรอกต่อคนต่อเดือน: ชุด วัน/ชม./นาที */
+const TRI=['sw','sn','vac','pk','pd'];
+const NUMF=['bonus','abs','mat','lh','lm','lc'];
+let S,ui={tab:'month',m:new Date().getMonth()},IX=null;
+try{const u=JSON.parse(localStorage.getItem(KU)||'{}');if(u.tab)ui.tab=u.tab;if(u.m!=null)ui.m=u.m}catch(e){}
+const saveUi=()=>{try{localStorage.setItem(KU,JSON.stringify({tab:ui.tab,m:ui.m}))}catch(e){}};
+
+function blank(){return{v:1,cfg:{name:'',year:new Date().getFullYear()+543,hpd:8,q:{sick:30,pers:9,vac:6,mat:98},wd:{}},emps:[],rec:{}}}
+function norm(o){const b=blank();o=o&&typeof o==='object'?o:{};o.cfg=Object.assign(b.cfg,o.cfg||{});o.cfg.q=Object.assign(b.cfg.q,(o.cfg&&o.cfg.q)||{});o.cfg.wd=o.cfg.wd||{};o.emps=Array.isArray(o.emps)?o.emps:[];o.rec=o.rec&&typeof o.rec==='object'?o.rec:{};o.v=1;return o}
+function sample(){
+ const s=blank();s.sample=true;s.cfg.name='บริษัท ตัวอย่าง จำกัด';s.cfg.year=2570;
+ const E=[['321001','สมชาย ใจดี','ฝ่ายบัญชี','9.00-16.00',6],['321005','สมหญิง รักงาน','ฝ่ายบัญชี','8.00-17.00'],['321006','วิชัย มั่นคง','ฝ่ายบัญชี','8.00-17.00'],['321007','มาลี ศรีสุข','ฝ่ายบัญชี','8.00-17.00'],['421001','ประเสริฐ ยิ่งยง','ฝ่ายขาย','8.30-17.30'],['421002','กาญจนา แสงทอง','ฝ่ายขาย','8.30-17.30'],['421003','อนุชา พรมมา','ฝ่ายขาย','8.30-17.30'],['421004','นภา สายสุข','ฝ่ายขาย','8.30-17.30']];
+ s.emps=E.map((e,i)=>({id:'e'+(i+1),code:e[0],name:e[1],dept:e[2],time:e[3],hpd:e[4]||''}));
+ const y=s.cfg.year,R=(m,id,o)=>{const k=y+'-'+String(m).padStart(2,'0');(s.rec[k]=s.rec[k]||{})[id]=o};
+ R(1,'e1',{pk:[1,4,0],lm:39,lc:2,note:'ลากิจ 26,28 ม.ค.'});R(1,'e2',{bonus:500});R(1,'e3',{bonus:500});R(1,'e4',{sn:[1,0,0]});R(1,'e5',{pk:[2,0,0]});R(1,'e6',{pk:[4,0,0]});R(1,'e7',{sw:[3,0,0],lm:53,lc:3});R(1,'e8',{vac:[1,0,0],abs:1});
+ R(2,'e1',{lm:45,lc:2});R(2,'e2',{bonus:500});R(2,'e6',{pk:[3,0,0]});R(2,'e4',{sn:[0,4,30]});R(2,'e7',{lh:1,lm:20,lc:4});R(2,'e8',{vac:[2,0,0]});
+ R(3,'e6',{pk:[2,0,0],pd:[1,0,0],note:'ลากิจเกินสิทธิ์ หักเงิน'});R(3,'e3',{bonus:500});R(3,'e8',{vac:[4,0,0]});
+ return s}
+function load(){if(DEMO){S=sample();return}try{const t=localStorage.getItem(KEY);if(t){S=norm(JSON.parse(t));return}}catch(e){}S=blank()}
+let dw=0;function save(){if(DEMO){if(!dw){dw=1;toast('โหมดตัวอย่าง ข้อมูลไม่ถูกบันทึก')}return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('บันทึกไม่ได้ พื้นที่ในเครื่องเต็ม')}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+/* ---------- คำนวณ ---------- */
+const mk=m=>S.cfg.year+'-'+String(m+1).padStart(2,'0');
+const hpdOf=e=>+e.hpd>0?+e.hpd:(+S.cfg.hpd>0?+S.cfg.hpd:8);
+const N=v=>+v||0;
+const tri=t=>Array.isArray(t)?[N(t[0]),N(t[1]),N(t[2])]:[0,0,0];
+const minsOf=(t,h)=>{t=tri(t);return t[0]*h*60+t[1]*60+t[2]};
+function dhm(M,h){M=Math.round(M);const D=h*60;return[Math.floor(M/D),Math.floor((M%D)/60),M%60]}
+const r2=x=>Math.round(x*100)/100;
+const recOf=(m,id)=>((S.rec[mk(m)]||{})[id])||{};
+/* รวมของพนักงานตั้งแต่เดือน 0 ถึง upTo (รวม) ของปีที่เลือก */
+function agg(e,upTo){
+ const h=hpdOf(e),a={sw:0,sn:0,vac:0,pk:0,pd:0,late:0,lc:0,abs:0,mat:0,bonus:0};
+ for(let m=0;m<=upTo;m++){const r=recOf(m,e.id);TRI.forEach(k=>a[k]+=minsOf(r[k],h));a.late+=N(r.lh)*60+N(r.lm);a.lc+=N(r.lc);a.abs+=N(r.abs);a.mat+=N(r.mat);a.bonus+=N(r.bonus)}
+ const q=S.cfg.q,D=h*60,pers=a.pk+a.pd,pin=Math.min(pers,N(q.pers)*D);
+ a.h=h;a.pers=pers;a.pin=pin;a.pov=pers-pin;
+ a.remS=r2(N(q.sick)-(a.sw+a.sn)/D);a.remP=r2(N(q.pers)-pers/D);a.remV=r2(N(q.vac)-a.vac/D);
+ a.flags=[];if(a.remS<0)a.flags.push('ลาป่วยเกินสิทธิ์');if(a.pov>0)a.flags.push('ลากิจเกินเกณฑ์');if(a.remV<0)a.flags.push('พักร้อนเกินสิทธิ์');if(a.abs>0)a.flags.push('มีขาดงาน');if(N(q.mat)&&a.mat>N(q.mat))a.flags.push('ลาคลอดเกินสิทธิ์');
+ return a}
+const z=v=>v?v:'';
+const fmtR=v=>v<0?'<td class="rm neg">'+v.toFixed(2)+'</td>':'<td class="rm">'+(Number.isInteger(v)?v:v.toFixed(2))+'</td>';
+const activeEmps=()=>S.emps.filter(e=>!e.x||monthHasRec(e));
+function monthHasRec(e){for(let m=0;m<12;m++)if(Object.keys(recOf(m,e.id)).length)return true;return false}
+/* เรียงตามแผนก (ตามลำดับที่เจอครั้งแรก) */
+function grouped(list){const order=[],g={};list.forEach(e=>{const d=e.dept||'ไม่ระบุแผนก';if(!g[d]){g[d]=[];order.push(d)}g[d].push(e)});return order.map(d=>[d,g[d]])}
+
+/* ---------- หน้า ---------- */
+const TABS=[['month','กรอกรายเดือน'],['year','สรุปรายปี'],['emps','พนักงาน'],['set','ตั้งค่า']];
+function render(){
+ $('#tabs').innerHTML=TABS.map(t=>'<button data-tab="'+t[0]+'" class="'+(ui.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('');
+ const demo=DEMO?'<div class="demo">โหมดตัวอย่าง ลองกรอกได้ แต่ข้อมูลจะไม่ถูกบันทึก</div>':'';
+ $('#main').innerHTML=demo+({month:vMonth,year:vYear,emps:vEmps,set:vSet}[ui.tab]||vMonth)();
+}
+function title(t){return '<div class="ptitle">'+esc(t)+'</div>'}
+function noEmp(){return '<div class="card empty">ยังไม่มีรายชื่อพนักงาน<br><br><button class="btn p" data-a="addEmp">+ เพิ่มพนักงาน</button> <button class="btn" data-a="paste">วางรายชื่อจาก Excel</button> <button class="btn" data-a="loadSample">ลองข้อมูลตัวอย่าง</button></div>'}
+
+function vMonth(){
+ const m=ui.m,L=activeEmps(),wd=S.cfg.wd[m+1];
+ const t='สรุปการมาทำงาน ประจำเดือน'+MN[m]+' '+S.cfg.year+(wd?'  ทำงาน '+wd+' วัน':'')+(S.cfg.name?'  '+S.cfg.name:'');
+ let h='<div class="card"><div class="bar"><h2>กรอกรายเดือน ปี '+S.cfg.year+'</h2><button class="btn" data-a="print">พิมพ์</button><button class="btn" data-a="csvM">ดาวน์โหลด CSV</button></div>'
+  +'<div class="mchips">'+MS.map((s,i)=>'<button data-m="'+i+'" class="'+(i===m?'on ':'')+(Object.keys(S.rec[mk(i)]||{}).length?'has':'')+'">'+s+'</button>').join('')+'</div>'
+  +'<p class="mute noprint">กรอกเฉพาะช่องสีเหลือง เว้นว่าง = 0 · ชั่วโมงหรือนาทีเกินได้ ระบบปัดรวมเป็นวันให้ในสรุปรายปี · กด Tab หรือ Enter เพื่อไปช่องถัดไป</p></div>';
+ if(!L.length)return h+noEmp();
+ h+='<div class="card">'+title(t)+'<div class="tw"><table class="g" id="mt"><thead>'
+  +'<tr><th rowspan="3">ลำดับ</th><th rowspan="3">รหัส</th><th rowspan="3" class="sk">ชื่อ - นามสกุล</th><th rowspan="3">เวลาเข้างาน</th><th rowspan="2" class="red">เบี้ยขยัน</th><th rowspan="2">ขาด</th><th colspan="6">ลาป่วย</th><th colspan="3" rowspan="2">ลาพักร้อน</th><th colspan="6">ลากิจ</th><th rowspan="2">ลาคลอด</th><th colspan="3" rowspan="2" class="red">เข้าสาย</th><th rowspan="3">หมายเหตุ</th><th colspan="3">คงเหลือสะสม (วัน)</th></tr>'
+  +'<tr><th colspan="3">มีใบแพทย์</th><th colspan="3">ไม่มีใบแพทย์</th><th colspan="3">ตามเกณฑ์</th><th colspan="3">หักเงิน</th><th rowspan="2">ป่วย</th><th rowspan="2">กิจ</th><th rowspan="2">พักร้อน</th></tr>'
+  +'<tr><th>บาท</th><th>วัน</th>'+'<th>วัน</th><th>ชม.</th><th>น.</th>'.repeat(5)+'<th>วัน</th><th class="red">ชม.</th><th class="red">นาที</th><th class="red">ครั้ง</th></tr></thead><tbody>';
+ let no=0;
+ grouped(L).forEach(([d,es])=>{
+  h+='<tr class="dp"><td></td><td></td><td class="sk" style="background:#eef1f5">'+esc(d)+'</td><td colspan="26"></td></tr>';
+  es.forEach(e=>{no++;const r=recOf(m,e.id),a=agg(e,m);
+   const inp=(f,i,cls)=>{const v=i==null?r[f]:tri(r[f])[i];return '<td class="in"><input inputmode="decimal" '+(cls?'class="'+cls+'" ':'')+'data-e="'+e.id+'" data-f="'+f+'"'+(i!=null?' data-i="'+i+'"':'')+' value="'+(v?esc(v):'')+'"></td>'};
+   h+='<tr><td>'+no+'</td><td>'+esc(e.code)+'</td><td class="sk n">'+esc(e.name)+(e.x?' <span class="tag">ลาออก</span>':'')+'</td><td>'+esc(e.time)+'</td>'
+    +inp('bonus',null,'w')+inp('abs');
+   ['sw','sn','vac','pk','pd'].forEach(k=>{for(let i=0;i<3;i++)h+=inp(k,i)});
+   h+=inp('mat')+inp('lh')+inp('lm')+inp('lc')
+    +'<td class="in"><input class="nt" data-e="'+e.id+'" data-f="note" value="'+esc(r.note||'')+'"></td>'
+    +fmtR(a.remS)+fmtR(a.remP)+fmtR(a.remV)+'</tr>'});
+ });
+ return h+'</tbody></table></div></div>';
+}
+
+function vYear(){
+ const L=activeEmps(),q=S.cfg.q;
+ if(!L.length)return noEmp();
+ const rows=[];L.forEach(e=>rows.push([e,agg(e,11)]));
+ const over=rows.filter(x=>x[1].flags.length).length,
+  sumD=rows.reduce((t,x)=>t+(x[1].sw+x[1].sn+x[1].pers+x[1].vac)/(x[1].h*60),0),
+  lateN=rows.reduce((t,x)=>t+x[1].lc,0),absN=rows.reduce((t,x)=>t+x[1].abs,0);
+ const t='สรุปสถิติการลาของพนักงาน ประจำปี '+S.cfg.year+'  ตั้งแต่ 1 มกราคม - 31 ธันวาคม '+S.cfg.year+(S.cfg.name?'  '+S.cfg.name:'');
+ let h='<div class="card"><div class="bar"><h2>สรุปรายปี '+S.cfg.year+'</h2><button class="btn" data-a="print">พิมพ์</button><button class="btn" data-a="csvY">ดาวน์โหลด CSV</button></div>'
+  +'<div class="kpis"><div class="kpi"><span>พนักงาน</span><b>'+rows.length+' คน</b></div><div class="kpi"><span>วันลารวมทั้งปี</span><b>'+r2(sumD)+' วัน</b></div><div class="kpi"><span>เข้าสายรวม</span><b>'+lateN+' ครั้ง</b></div><div class="kpi'+(absN?' bad':'')+'"><span>ขาดงานรวม</span><b>'+absN+' วัน</b></div><div class="kpi'+(over?' bad':'')+'"><span>คนที่ต้องดูแล</span><b>'+over+' คน</b></div></div>'
+  +'<p class="mute noprint">รวมทุกเดือนให้เอง · ชม./นาที ปัดเป็นวันตามชั่วโมงทำงานของแต่ละคน · ลากิจเกิน '+N(q.pers)+' วันแยกเป็นเกินเกณฑ์ให้เอง</p></div>'
+  +'<div class="card">'+title(t)+'<div class="tw"><table class="g"><thead>'
+  +'<tr><th rowspan="3">ลำดับ</th><th rowspan="3">รหัส</th><th rowspan="3" class="sk">ชื่อ - สกุล</th><th colspan="7">ลาป่วย ('+N(q.sick)+' วัน)</th><th colspan="7">ลากิจ</th><th colspan="4">ลาพักร้อน '+N(q.vac)+' วัน / ปี</th><th colspan="4" class="red">เข้าสาย</th><th rowspan="2">ขาดงาน</th><th rowspan="2">ลาคลอด</th><th rowspan="2">เบี้ยขยันรวม</th><th rowspan="3">แจ้งเตือน</th></tr>'
+  +'<tr><th colspan="3">มีใบแพทย์</th><th colspan="3">ไม่มีใบแพทย์</th><th rowspan="2">คงเหลือ</th><th colspan="3">'+N(q.pers)+' วัน / ปี</th><th colspan="3" class="red">เกินเกณฑ์</th><th rowspan="2">คงเหลือ</th><th colspan="3">ใช้ไป</th><th rowspan="2">คงเหลือ</th><th colspan="3">รวม</th><th rowspan="2">ครั้ง</th></tr>'
+  +'<tr>'+'<th>วัน</th><th>ชม.</th><th>นาที</th>'.repeat(2)+'<th>วัน</th><th>ชม.</th><th>นาที</th>'.repeat(2)+'<th>วัน</th><th>ชม.</th><th>นาที</th>'.repeat(2)+'<th>วัน</th><th>วัน</th><th>บาท</th></tr></thead><tbody>';
+ const T=(M,hh,cls)=>dhm(M,hh).map(v=>'<td'+(cls?' class="'+cls+'"':'')+'>'+z(v)+'</td>').join('');
+ let no=0;
+ grouped(L).forEach(([d,es])=>{
+  h+='<tr class="dp"><td></td><td></td><td class="sk" style="background:#eef1f5">'+esc(d)+'</td><td colspan="26"></td></tr>';
+  es.forEach(e=>{no++;const a=rows.find(x=>x[0]===e)[1],hh=a.h;
+   h+='<tr><td>'+no+'</td><td>'+esc(e.code)+'</td><td class="sk n">'+esc(e.name)+(e.x?' <span class="tag">ลาออก</span>':'')+'</td>'
+    +T(a.sw,hh)+T(a.sn,hh)+fmtR(a.remS)+T(a.pin,hh)+T(a.pov,hh,'red')+fmtR(Math.max(0,a.remP))+T(a.vac,hh)+fmtR(a.remV)+T(a.late,hh)+'<td>'+z(a.lc)+'</td><td>'+z(a.abs)+'</td><td>'+z(a.mat)+'</td><td>'+(a.bonus?a.bonus.toLocaleString():'')+'</td><td class="fl">'+a.flags.join(' · ')+'</td></tr>'});
+ });
+ return h+'</tbody></table></div></div>';
+}
+
+function vEmps(){
+ let h='<div class="card"><div class="bar"><h2>พนักงาน ('+S.emps.length+' คน)</h2><button class="btn p" data-a="addEmp">+ เพิ่มพนักงาน</button><button class="btn" data-a="paste">วางรายชื่อจาก Excel</button></div><p class="mute">ชม.ทำงาน/วัน เว้นว่างได้ (ใช้ค่าจากตั้งค่า '+hpdOf({})+' ชม.) · ใช้แปลงชั่วโมงลาเป็นวัน เช่น คนทำงานวันละ 6 ชม. ลา 3 ชม. = ครึ่งวัน · คนที่ลาออกให้กด ลาออก ประวัติการลาจะยังอยู่</p>';
+ if(!S.emps.length)return h+'</div>'+noEmp();
+ h+='<div style="overflow:auto"><table class="e"><thead><tr><th>รหัส</th><th>ชื่อ - นามสกุล</th><th>แผนก</th><th>เวลาเข้างาน</th><th>ชม./วัน</th><th></th></tr></thead><tbody>';
+ S.emps.forEach((e,i)=>{h+='<tr><td>'+esc(e.code)+'</td><td>'+esc(e.name)+(e.x?' <span class="tag">ลาออก</span>':'')+'</td><td>'+esc(e.dept)+'</td><td>'+esc(e.time)+'</td><td>'+esc(e.hpd||'')+'</td><td style="white-space:nowrap"><button class="btn" data-a="up" data-i="'+i+'" title="เลื่อนขึ้น">↑</button> <button class="btn" data-a="editEmp" data-id="'+e.id+'">แก้ไข</button></td></tr>'});
+ return h+'</tbody></table></div></div>';
+}
+
+function vSet(){
+ const c=S.cfg,q=c.q;
+ return '<div class="card"><div class="bar"><h2>ตั้งค่า</h2></div><div class="frm">'
+  +'<label>ชื่อบริษัท<input data-c="name" value="'+esc(c.name)+'"></label>'
+  +'<label>ปี พ.ศ.<input data-c="year" inputmode="numeric" value="'+esc(c.year)+'"></label>'
+  +'<label>ชั่วโมงทำงานต่อวัน (ค่าตั้งต้น)<input data-c="hpd" inputmode="decimal" value="'+esc(c.hpd)+'"></label></div></div>'
+  +'<div class="card"><div class="bar"><h2>สิทธิ์การลาต่อปี (วัน)</h2></div><div class="frm">'
+  +'<label>ลาป่วย<input data-q="sick" inputmode="decimal" value="'+esc(q.sick)+'"></label><label>ลากิจ<input data-q="pers" inputmode="decimal" value="'+esc(q.pers)+'"></label><label>ลาพักร้อน<input data-q="vac" inputmode="decimal" value="'+esc(q.vac)+'"></label><label>ลาคลอด<input data-q="mat" inputmode="decimal" value="'+esc(q.mat)+'"></label></div></div>'
+  +'<div class="card"><div class="bar"><h2>วันทำงานแต่ละเดือน (ไว้แสดงบนหัวรายงาน)</h2></div><div class="wd">'+MN.map((n,i)=>'<label>'+n+'<input data-wd="'+(i+1)+'" inputmode="numeric" value="'+esc(c.wd[i+1]||'')+'"></label>').join('')+'</div></div>'
+  +'<div class="card"><div class="bar"><h2>สำรอง / ย้ายข้อมูล</h2></div><div class="bar"><button class="btn" data-a="exp">ดาวน์โหลดไฟล์สำรอง</button><button class="btn" data-a="imp">นำเข้าไฟล์สำรอง</button><button class="btn" data-a="loadSample">ใส่ข้อมูลตัวอย่าง</button><button class="btn d" data-a="wipe">ล้างข้อมูลทั้งหมด</button></div><p class="mute">เข้าสู่ระบบสมาชิกแล้ว ข้อมูลจะสำรองขึ้นระบบให้อัตโนมัติ ใช้ต่อในเครื่องอื่นได้ · เปลี่ยนปี พ.ศ. เพื่อดูหรือกรอกปีอื่น ข้อมูลปีเก่ายังอยู่</p></div>';
+}
+
+/* ---------- หน้าต่าง ---------- */
+function openM(h){$('#dlg').innerHTML=h;$('#ov').hidden=false;const f=$('#dlg input');if(f)f.focus()}
+function closeM(){$('#ov').hidden=true;$('#dlg').innerHTML=''}
+function empDlg(e){
+ const n=!e;e=e||{code:'',name:'',dept:'',time:'',hpd:''};
+ openM('<h3>'+(n?'เพิ่มพนักงาน':'แก้ไขพนักงาน')+'</h3><div class="frm">'
+  +'<label>รหัสพนักงาน<input id="fCode" value="'+esc(e.code)+'"></label><label>ชื่อ - นามสกุล *<input id="fName" value="'+esc(e.name)+'"></label>'
+  +'<label>แผนก<input id="fDept" list="dl" value="'+esc(e.dept)+'"></label><label>เวลาเข้างาน<input id="fTime" placeholder="8.00-17.00" value="'+esc(e.time)+'"></label>'
+  +'<label>ชม.ทำงาน/วัน (เว้นว่าง = '+hpdOf({})+')<input id="fHpd" inputmode="decimal" value="'+esc(e.hpd)+'"></label></div>'
+  +'<datalist id="dl">'+[...new Set(S.emps.map(x=>x.dept).filter(Boolean))].map(d=>'<option value="'+esc(d)+'">').join('')+'</datalist>'
+  +'<div class="bar" style="margin-top:14px"><button class="btn p" data-a="saveEmp" data-id="'+(e.id||'')+'">บันทึก</button><button class="btn" data-a="close">ยกเลิก</button>'
+  +(n?'':'<span style="flex:1"></span><button class="btn" data-a="quit" data-id="'+e.id+'">'+(e.x?'กลับมาทำงาน':'ลาออก')+'</button><button class="btn d" data-a="delEmp" data-id="'+e.id+'">ลบ</button>')+'</div>');
+}
+function newId(){return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+
+/* ---------- CSV ---------- */
+function dl(name,text,type){const b=new Blob([text],{type:type||'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const csvC=v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCsv=rows=>'\ufeff'+rows.map(r=>r.map(csvC).join(',')).join('\r\n');
+function csvMonth(){const m=ui.m,H=['รหัส','ชื่อ','แผนก','เวลาเข้างาน','เบี้ยขยัน','ขาด(วัน)'];['ป่วยมีใบแพทย์','ป่วยไม่มีใบแพทย์','พักร้อน','กิจตามเกณฑ์','กิจหักเงิน'].forEach(n=>H.push(n+' วัน',n+' ชม.',n+' นาที'));H.push('ลาคลอด(วัน)','สาย ชม.','สาย นาที','สาย ครั้ง','หมายเหตุ');
+ const R=[H];activeEmps().forEach(e=>{const r=recOf(m,e.id),row=[e.code,e.name,e.dept,e.time,N(r.bonus),N(r.abs)];TRI.forEach(k=>row.push(...tri(r[k])));row.push(N(r.mat),N(r.lh),N(r.lm),N(r.lc),r.note||'');R.push(row)});
+ dl('สรุปการลา-'+MS[m]+S.cfg.year+'.csv',toCsv(R))}
+function csvYear(){const H=['รหัส','ชื่อ','แผนก'];[['ป่วยมีใบแพทย์'],['ป่วยไม่มีใบแพทย์'],['กิจในเกณฑ์'],['กิจเกินเกณฑ์'],['พักร้อน'],['เข้าสาย']].forEach(n=>H.push(n+' วัน',n+' ชม.',n+' นาที'));H.push('ป่วยคงเหลือ(วัน)','กิจคงเหลือ(วัน)','พักร้อนคงเหลือ(วัน)','สาย(ครั้ง)','ขาดงาน(วัน)','ลาคลอด(วัน)','เบี้ยขยันรวม','แจ้งเตือน');
+ const R=[H];activeEmps().forEach(e=>{const a=agg(e,11),row=[e.code,e.name,e.dept];[a.sw,a.sn,a.pin,a.pov,a.vac,a.late].forEach(M=>row.push(...dhm(M,a.h)));row.push(a.remS,Math.max(0,a.remP),a.remV,a.lc,a.abs,a.mat,a.bonus,a.flags.join(' / '));R.push(row)});
+ dl('สรุปการลา-ปี'+S.cfg.year+'.csv',toCsv(R))}
+
+/* ---------- เหตุการณ์ ---------- */
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-tab],[data-m],[data-a]');if(!t)return;
+ if(t.dataset.tab){ui.tab=t.dataset.tab;saveUi();render();window.scrollTo(0,0);return}
+ if(t.dataset.m!=null&&!t.dataset.a){ui.m=+t.dataset.m;saveUi();render();return}
+ const a=t.dataset.a,id=t.dataset.id;
+ if(a==='close')closeM();
+ else if(a==='print')window.print();
+ else if(a==='csvM')csvMonth();
+ else if(a==='csvY')csvYear();
+ else if(a==='addEmp')empDlg();
+ else if(a==='editEmp')empDlg(S.emps.find(e=>e.id===id));
+ else if(a==='saveEmp'){const nm=$('#fName').value.trim();if(!nm){toast('ใส่ชื่อก่อน');return}
+  let e=S.emps.find(x=>x.id===id);if(!e){e={id:newId()};S.emps.push(e)}
+  e.code=$('#fCode').value.trim();e.name=nm;e.dept=$('#fDept').value.trim();e.time=$('#fTime').value.trim();const hp=$('#fHpd').value.trim();e.hpd=+hp>0?+hp:'';
+  save();closeM();render();toast('บันทึกแล้ว')}
+ else if(a==='quit'){const e=S.emps.find(x=>x.id===id);if(e){e.x=e.x?0:1;if(!e.x)delete e.x;save();closeM();render()}}
+ else if(a==='delEmp'){const e=S.emps.find(x=>x.id===id);if(!e)return;
+  const has=Object.keys(S.rec).some(k=>S.rec[k][id]);
+  const msg=has?'พนักงานคนนี้มีประวัติการลา ถ้าลบ ประวัติทั้งหมดจะหายด้วย\nถ้าแค่ลาออก ให้กดปุ่ม ลาออก แทน\n\nพิมพ์คำว่า ลบ เพื่อยืนยัน':'พิมพ์คำว่า ลบ เพื่อยืนยันการลบ '+e.name;
+  if((prompt(msg)||'').trim()!=='ลบ')return;
+  S.emps=S.emps.filter(x=>x.id!==id);Object.keys(S.rec).forEach(k=>{delete S.rec[k][id]});save();closeM();render();toast('ลบแล้ว')}
+ else if(a==='up'){const i=+t.dataset.i;if(i>0){const x=S.emps[i];S.emps[i]=S.emps[i-1];S.emps[i-1]=x;save();render()}}
+ else if(a==='paste')openM('<h3>วางรายชื่อจาก Excel</h3><p class="mute">คัดลอกจาก Excel 4 คอลัมน์ เรียงตามนี้: รหัส · ชื่อ-นามสกุล · แผนก · เวลาเข้างาน (คอลัมน์ ชม./วัน เป็นคอลัมน์ที่ 5 ใส่หรือไม่ใส่ก็ได้) แล้ววางในช่องนี้ · รหัสที่มีอยู่แล้วจะอัปเดตข้อมูลแทนการเพิ่มซ้ำ</p><textarea id="pTxt" rows="8" style="width:100%"></textarea><div class="bar" style="margin-top:10px"><button class="btn p" data-a="doPaste">เพิ่มรายชื่อ</button><button class="btn" data-a="close">ยกเลิก</button></div>')
+ else if(a==='doPaste'){let add=0,upd=0;$('#pTxt').value.split(/\r?\n/).forEach(line=>{const c=line.split('\t').map(s=>s.trim());if(!c[1]||/ชื่อ/.test(c[1]))return;
+   let e=c[0]?S.emps.find(x=>x.code===c[0]):null;if(e)upd++;else{e={id:newId()};S.emps.push(e);add++}
+   e.code=c[0]||'';e.name=c[1];e.dept=c[2]||'';e.time=c[3]||'';e.hpd=+c[4]>0?+c[4]:(e.hpd||'')});
+  save();closeM();render();toast('เพิ่ม '+add+' คน · อัปเดต '+upd+' คน')}
+ else if(a==='loadSample'){if(S.emps.length&&!confirm('ข้อมูลตัวอย่างจะแทนข้อมูลที่มีอยู่ทั้งหมด ต้องการทำต่อไหม'))return;S=sample();save();ui.tab='year';saveUi();render();toast('ใส่ข้อมูลตัวอย่างแล้ว ปี '+S.cfg.year)}
+ else if(a==='wipe'){if((prompt('ข้อมูลพนักงานและการลาทุกปีจะหายทั้งหมด\nแนะนำให้ดาวน์โหลดไฟล์สำรองก่อน\n\nพิมพ์คำว่า ลบ เพื่อยืนยัน')||'').trim()!=='ลบ')return;
+  const y=S.cfg.year,nm=S.cfg.name;S=blank();S.cfg.year=y;S.cfg.name=nm;save();try{localStorage.setItem('edm_sync_wipe','1')}catch(e){}
+  if(window.EDM_MEMBER&&EDM_MEMBER.push)try{EDM_MEMBER.push(true)}catch(e){}render();toast('ล้างข้อมูลแล้ว')}
+ else if(a==='exp')dl('สำรอง-สรุปการลา-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'edm-leave',data:S}),'application/json');
+ else if(a==='imp'){const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.app!=='edm-leave'||!o.data)throw 0;if(!confirm('ข้อมูลในไฟล์จะแทนข้อมูลที่มีอยู่ ต้องการนำเข้าไหม'))return;S=norm(o.data);delete S.sample;save();render();toast('นำเข้าแล้ว')}catch(e){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของระบบสรุปการลา')}};r.readAsText(f.files[0])};f.click()}
+});
+/* กรอกในตารางรายเดือน */
+document.addEventListener('change',ev=>{
+ const t=ev.target;
+ if(t.dataset.e&&t.dataset.f){const k=mk(ui.m),id=t.dataset.e,f=t.dataset.f;S.rec[k]=S.rec[k]||{};const r=S.rec[k][id]=S.rec[k][id]||{};
+  if(f==='note'){const v=t.value.trim();if(v)r.note=v;else delete r.note}
+  else{let v=parseFloat(String(t.value).replace(/,/g,''));if(!(v>0))v=0;
+   if(t.dataset.i!=null){const a=tri(r[f]);a[+t.dataset.i]=v;if(a.some(x=>x))r[f]=a;else delete r[f]}else{if(v)r[f]=v;else delete r[f]}
+   t.value=v||''}
+  if(!Object.keys(r).length)delete S.rec[k][id];if(!Object.keys(S.rec[k]).length)delete S.rec[k];
+  save();
+  /* อัปเดตคงเหลือในแถว โดยไม่วาดใหม่ทั้งหน้า (ไม่ให้เคอร์เซอร์หลุด) */
+  const e=S.emps.find(x=>x.id===id),tr=t.closest('tr');if(e&&tr){const a=agg(e,ui.m),c=tr.querySelectorAll('td.rm');[a.remS,a.remP,a.remV].forEach((v,i)=>{if(c[i]){c[i].outerHTML=fmtR(v)}})}
+  document.querySelectorAll('.mchips button')[ui.m].classList.toggle('has',!!S.rec[k]);return}
+ if(t.dataset.c){const v=t.value.trim();S.cfg[t.dataset.c]=t.dataset.c==='name'?v:(+v>0?+v:S.cfg[t.dataset.c]);t.value=S.cfg[t.dataset.c];save();toast('บันทึกแล้ว')}
+ else if(t.dataset.q){const v=+t.value;S.cfg.q[t.dataset.q]=v>=0?v:0;save();toast('บันทึกแล้ว')}
+ else if(t.dataset.wd){const v=+t.value;if(v>0)S.cfg.wd[t.dataset.wd]=v;else delete S.cfg.wd[t.dataset.wd];save()}
+});
+/* Enter = ไปช่องถัดไป (เหมือน Excel) */
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'&&!$('#ov').hidden){closeM();return}
+ const t=ev.target;if(ev.key!=='Enter'||!t.dataset||!t.dataset.e)return;ev.preventDefault();
+ const all=[...document.querySelectorAll('#mt input')],i=all.indexOf(t);if(all[i+1]){t.blur();all[i+1].focus();all[i+1].select()}
+});
+$('#ov').addEventListener('click',ev=>{if(ev.target.id==='ov')closeM()});
+
+load();render();
+if(MEMBER&&!DEMO){const ms=document.createElement('script');ms.src='../assets/member.js?v=131';document.head.appendChild(ms)}
+</script>
+<script src="../assets/track.js?v=6" defer></script>
+</body>
+</html>
