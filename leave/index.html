@@ -117,7 +117,7 @@ function sample(){
  R(2,'e1',{lm:45,lc:2});R(2,'e2',{bonus:500});R(2,'e6',{pk:[3,0,0]});R(2,'e4',{sn:[0,4,30]});R(2,'e7',{lh:1,lm:20,lc:4});R(2,'e8',{vac:[2,0,0]});
  R(3,'e6',{pk:[2,0,0],pd:[1,0,0],note:'ลากิจเกินสิทธิ์ หักเงิน'});R(3,'e3',{bonus:500});R(3,'e8',{vac:[4,0,0]});
  return s}
-function load(){if(DEMO){S=sample();return}try{const t=localStorage.getItem(KEY);if(t){S=norm(JSON.parse(t));return}}catch(e){}S=blank()}
+function load(){if(DEMO){S=sample();ui.m=0;return}try{const t=localStorage.getItem(KEY);if(t){S=norm(JSON.parse(t));return}}catch(e){}S=blank()}
 let dw=0;function save(){if(DEMO){if(!dw){dw=1;toast('โหมดตัวอย่าง ข้อมูลไม่ถูกบันทึก')}return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('บันทึกไม่ได้ พื้นที่ในเครื่องเต็ม')}}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 
