@@ -942,6 +942,9 @@ header.top{border-bottom:1px solid var(--line)}
 .n2-p i{background:#fff;color:var(--pk2);border:1.5px solid var(--pk)}
 .n2-t{margin:18px 0 0;font-size:14.5px;color:var(--muted)}.n2-t a{color:var(--pk2);font-weight:600;text-decoration:none}
 @media(max-width:720px){.n2{grid-template-columns:1fr;gap:12px}.n2-c{padding:18px}.n2-c b{font-size:22px}.nh h1{font-size:clamp(1.75rem,7.8vw,2.3rem)!important}.nh h1 .nw:first-child{white-space:normal}.n2-c span{font-size:14px}.n2-c i{margin-top:6px}}
+.nm-g{gap:14px;border-top:0!important;margin-bottom:40px!important}.nm-g a,.nm-g a+a{padding:22px 22px!important;border-left:1px solid var(--line)}
+.n2-k{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:16px auto 0;padding:0;list-style:none;font-size:13.5px;color:#4A4A5E}.n2-k li{display:flex;align-items:center;gap:6px}.n2-k li:before{content:"";width:16px;height:16px;border-radius:50%;background:#FDE7EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.2 4.7-4.8' fill='none' stroke='%23E2466C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;flex:none}
+@media(max-width:560px){.n2-t a{display:inline-block}.n2-t .n2-or{display:block}.n2-k{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;text-align:left;max-width:360px}.n2-k li{align-items:flex-start;font-size:12.5px;line-height:1.45}.n2-k li:before{margin-top:1px}}
 </style><div id="app"><!--pre--><header class="top"><div class="wrap hd">
     <a class="logo" href="#top"><img class="logo-img" src="/assets/shop/avatar.webp" alt=""><span>Excel Data Master</span></a>
     <nav class="links" aria-label="เมนูหลัก"><a href="#tools">ระบบออนไลน์</a><a href="/form/">แบบฟอร์ม</a><a href="#shop">เทมเพลต Excel</a><a href="/practice/">เรียนออนไลน์</a><a href="/free/">ของฟรี</a><a href="#pricing">ราคา</a></nav>
@@ -961,7 +964,8 @@ header.top{border-bottom:1px solid var(--line)}
         <a class="n2-c" href="#jobs"><small>สำหรับเจ้าของร้าน · ธุรกิจ</small><b>ใช้ระบบร้าน</b><span>คิดเงินเดือน เปิดบิล สต๊อก รายรับ-รายจ่าย รวม 35 ระบบ เปิดแล้วกรอกได้เลย</span><i>เลือกระบบ <em>เริ่ม 49 บาท/เดือน</em></i></a>
         <a class="n2-c n2-p" href="/practice/"><small>สำหรับคนอยากเก่ง Excel</small><b>ฝึก Excel ฟรี</b><span>พิมพ์สูตรในตารางเหมือน Excel จริง ตรวจคำตอบทันที มีคำใบ้ทุกข้อ</span><i>เริ่มฝึกเลย <em>ฟรี ไม่ต้องสมัคร</em></i></a>
       </div>
-      <p class="n2-t">หรือ <a href="#shop">ดูเทมเพลต Excel 11 แบบ</a> ซื้อครั้งเดียว ใช้ได้ตลอด · <a href="#tools">ดูระบบทั้งหมด</a></p>
+      <ul class="n2-k"><li>ไม่ต้องใช้บัตรเครดิต</li><li>ไม่ผูกสัญญา ยกเลิกได้ทุกเมื่อ</li><li>สำรองข้อมูลสมาชิกให้ทุกวัน</li><li>ทักแชทคุยกับคนจริง</li></ul>
+      <p class="n2-t"><span class="n2-or">หรือ <a href="#shop">ดูเทมเพลต Excel 11 แบบ</a> ซื้อครั้งเดียว ใช้ได้ตลอด</span> · <a href="#tools">ดูระบบทั้งหมด</a></p>
       <div class="nv" id="nv"><div class="nh-mas"><img src="/assets/shop/avatar.webp" alt="" width="64" height="64"><span>กดดูหน้าจอจริงได้เลยค่ะ</span></div>
         <div class="nv-t" role="tablist"><button type="button" role="tab" data-nv="payroll" aria-selected="true">คิดเงินเดือน</button><button type="button" role="tab" data-nv="spend" aria-selected="false">รายรับ-รายจ่าย</button><button type="button" role="tab" data-nv="form" aria-selected="false">แบบฟอร์ม</button><button type="button" role="tab" data-nv="lifeplan" aria-selected="false">แพลนเนอร์</button><button type="button" role="tab" data-nv="ranpang" aria-selected="false">ร้านปัง</button></div>
         <div class="nv-w"><div class="nv-bar"><i></i><i></i><i></i><span id="nvU">exceldatamaster.com/payroll/</span></div><img id="nvI" src="/assets/shop/ui-payroll.webp?v=3" alt="หน้าจอระบบจริง ข้อมูลตัวอย่าง" width="1280" height="800"></div>
@@ -1603,7 +1607,8 @@ function render(){
         <a class="n2-c" href="#jobs"><small>สำหรับเจ้าของร้าน · ธุรกิจ</small><b>ใช้ระบบร้าน</b><span>คิดเงินเดือน เปิดบิล สต๊อก รายรับ-รายจ่าย รวม ${NSYS} ระบบ เปิดแล้วกรอกได้เลย</span><i>เลือกระบบ <em>เริ่ม ${MINP} บาท/เดือน</em></i></a>
         <a class="n2-c n2-p" href="${base}practice/"${tg}><small>สำหรับคนอยากเก่ง Excel</small><b>ฝึก Excel ฟรี</b><span>พิมพ์สูตรในตารางเหมือน Excel จริง ตรวจคำตอบทันที มีคำใบ้ทุกข้อ</span><i>เริ่มฝึกเลย <em>ฟรี ไม่ต้องสมัคร</em></i></a>
       </div>
-      <p class="n2-t">หรือ <a href="#shop">ดูเทมเพลต Excel ${tpl.length} แบบ</a> ซื้อครั้งเดียว ใช้ได้ตลอด · <a href="#tools">ดูระบบทั้งหมด</a></p>
+      <ul class="n2-k"><li>ไม่ต้องใช้บัตรเครดิต</li><li>ไม่ผูกสัญญา ยกเลิกได้ทุกเมื่อ</li><li>สำรองข้อมูลสมาชิกให้ทุกวัน</li><li>ทักแชทคุยกับคนจริง</li></ul>
+      <p class="n2-t"><span class="n2-or">หรือ <a href="#shop">ดูเทมเพลต Excel ${tpl.length} แบบ</a> ซื้อครั้งเดียว ใช้ได้ตลอด</span> · <a href="#tools">ดูระบบทั้งหมด</a></p>
       <div class="nv" id="nv"><div class="nh-mas"><img src="/assets/shop/avatar.webp" alt="" width="64" height="64"><span>กดดูหน้าจอจริงได้เลยค่ะ</span></div>
         <div class="nv-t" role="tablist">${[["payroll","คิดเงินเดือน"],["spend","รายรับ-รายจ่าย"],["form","แบบฟอร์ม"],["lifeplan","แพลนเนอร์"],["ranpang","ร้านปัง"]].map((x,i)=>`<button type="button" role="tab" data-nv="${x[0]}" aria-selected="${i?"false":"true"}">${x[1]}</button>`).join("")}</div>
         <div class="nv-w"><div class="nv-bar"><i></i><i></i><i></i><span id="nvU">exceldatamaster.com/payroll/</span></div><img id="nvI" src="/assets/shop/ui-payroll.webp?v=3" alt="หน้าจอระบบจริง ข้อมูลตัวอย่าง" width="1280" height="800"></div>
