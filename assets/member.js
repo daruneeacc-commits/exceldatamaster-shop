@@ -98,7 +98,7 @@
     "body.edm-ro #saveBtn,body.edm-ro #convertBtn,body.edm-ro #newBtn,body.edm-ro #addEmp,body.edm-ro #delEmp,body.edm-ro #demo,body.edm-ro #empCard{display:none!important}" +
     "body.edm-locked main,body.edm-locked .mtabs{filter:blur(2px);pointer-events:none}" +
     ".edm-rvask{position:fixed;left:14px;bottom:14px;z-index:30;max-width:320px;background:#fff;border:1px solid #E6E1E3;border-radius:14px;box-shadow:0 10px 30px rgba(27,27,47,.14);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:#1B1B2F;line-height:1.5}.edm-rvask span{color:#5E5E70}.edm-rvask div{display:flex;gap:12px;align-items:center;margin-top:4px}.edm-rvask .edm-btn{padding:7px 14px;font-size:.86rem;text-decoration:none}" +
-    ".edm-try{font-size:.84rem;padding:6px 12px;gap:8px 12px}.edm-try .edm-btn{padding:5px 12px;font-size:.82rem}" +
+    ".edm-try{font-size:.84rem;padding:6px 12px;gap:8px 12px}.edm-try .edm-btn{padding:5px 12px;font-size:.82rem}.edm-try .edm-try-in{background:#1B1B2F;color:#fff;font-weight:700;padding:6px 16px}.edm-try .edm-btn.ghost{background:#fff}.edm-try-t b{font-weight:700}@media(max-width:559px){.edm-try{justify-content:center}.edm-try-t{flex-basis:100%;text-align:center}}" +
     "@media print{.edm-gate,.edm-bar,.edm-chip,.edm-rvask{display:none!important}}";
   css += ".edm-embed header.top{position:static}.edm-embed header.top .brand,.edm-embed header.top .nav>a{display:none!important}.edm-embed header.top .nav{margin-left:auto}.edm-embed .tabs{top:8px!important}" +
     // ในระบบร้านค้า: ปุ่มตัวอย่าง / สำรองข้อมูล / โฆษณาเทมเพลต มีที่หน้าหลักแล้ว ไม่ต้องซ้ำในแต่ละหน้า
@@ -142,8 +142,8 @@
     if (tryBarEl) tryBarEl.remove();
     tryBarEl = document.createElement("div"); tryBarEl.className = "edm-bar soft edm-try";
     var nar = window.innerWidth < 560, d = tryLeft();
-    tryBarEl.innerHTML = (nar ? "ลองฟรี เหลือ " + d + " วัน" : "กำลังลองใช้ฟรี ไม่ต้องสมัคร (เหลือ " + d + " วัน) · ข้อมูลเก็บในเครื่องนี้เท่านั้น") +
-      ' <button class="edm-btn" type="button" data-t="signup">' + (nar ? "สมัครเก็บข้อมูล" : "สมัครทดลองฟรี 7 วัน เก็บข้อมูลถาวร") + '</button><button class="edm-link" type="button" data-t="login">เข้าสู่ระบบ</button>';
+    tryBarEl.innerHTML = '<span class="edm-try-t">' + (nar ? '<b>เป็นสมาชิกอยู่แล้ว?</b> เข้าสู่ระบบก่อนกรอกข้อมูล' : '<b>เป็นสมาชิกอยู่แล้ว?</b> กรุณาเข้าสู่ระบบก่อนกรอกข้อมูล · ยังไม่เป็นสมาชิก ลองใช้ฟรีได้เลย (เหลือ ' + d + ' วัน ข้อมูลเก็บในเครื่องนี้)') + '</span>' +
+      '<button class="edm-btn edm-try-in" type="button" data-t="login">เข้าสู่ระบบ</button><button class="edm-btn ghost" type="button" data-t="signup">' + (nar ? "สมัครใหม่" : "สมัครทดลองฟรี 7 วัน") + '</button>';
     tryBarEl.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { openGate(b.getAttribute("data-t")); }; });
     var hd = document.querySelector("header.top"); if (hd) hd.parentNode.insertBefore(tryBarEl, hd.nextSibling); else document.body.insertBefore(tryBarEl, document.body.firstChild);
   }
