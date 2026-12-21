@@ -75,6 +75,12 @@ td.hdr{font-weight:600}
 .dots i.on{background:var(--g)}
 @media(prefers-reduced-motion:no-preference){.fb{transition:background .2s}}
 
+@media(max-width:700px){.hero{padding:0 16px 14px}.hero h1{font-size:26px}.hero p{font-size:15px}
+.nums{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.nums button{flex:none}
+main{padding-top:10px;gap:12px}.task{padding:12px 14px}.task h2{font-size:20px}
+.wb{overflow:clip;display:flex;flex-direction:column}.fx{position:sticky;top:0;z-index:4;order:1}.keys{order:2;flex-wrap:nowrap;overflow-x:auto}.keys button{flex:none}.keys .tip{display:none}.grid{order:3}.fb{order:4}
+#fx{flex:1 1 150px}.go{padding:8px 14px}}
+
 .site{background:#fff;border-bottom:1px solid #dcefe3;position:sticky;top:0;z-index:5}
 .site .w{max-width:1240px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
 .site .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:#14321f}
@@ -87,6 +93,7 @@ td.hdr{font-weight:600}
 .tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
 .tp a{display:block;border:1.5px solid #dcefe3;border-radius:12px;padding:12px 14px;text-decoration:none;color:#14321f;background:#fff}
 .tp a b{display:block;font-family:Anuphan,sans-serif}.tp a span{color:#4c6555;font-size:14px}
+@media(max-width:700px){.site .w{height:56px}.homeb{padding:8px 12px;font-size:14px}} @media(max-width:700px){.hero{padding:0 16px 14px}.hero h1{font-size:26px}.hero p{font-size:15px} .nums{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.nums button{flex:none} main{padding-top:10px;gap:12px}.task{padding:12px 14px}.task h2{font-size:20px} .wb{overflow:clip;display:flex;flex-direction:column}.fx{position:sticky;top:56px;z-index:4;order:1}.keys{order:2;flex-wrap:nowrap;overflow-x:auto}.keys button{flex:none}.keys .tip{display:none}.grid{order:3}.fb{order:4} #fx{flex:1 1 150px}.go{padding:8px 14px}} 
 footer{text-align:center;color:#4c6555;padding:26px 18px;border-top:1px solid #dcefe3;font-size:14px}
 </style>
 </head>
@@ -97,7 +104,7 @@ footer{text-align:center;color:#4c6555;padding:26px 18px;border-top:1px solid #d
 <main id="app">
 <section class="task" id="task"></section>
 <section class="wb">
-<div class="fx"><span class="nb" id="nb">B7</span><label for="fx">fx</label><input id="fx" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์สูตร เช่น =SUM(...)"><button class="go" id="go">ตรวจคำตอบ</button></div>
+<div class="fx"><span class="nb" id="nb">B7</span><label for="fx">fx</label><input id="fx" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="พิมพ์สูตร เช่น =SUM(...)"><button class="go" id="go">ตรวจคำตอบ</button></div>
 <div class="keys" id="keys"></div>
 <div class="grid"><table id="grid"></table></div>
 <div class="fb" id="fb" aria-live="polite"></div>
@@ -253,7 +260,7 @@ function render(){
   const e=EX[S.cur],ids=lvIdx(S.lv);
   $('lvs').innerHTML=LEVELS.map((n,i)=>{const L=lvIdx(i+1),d=L.filter(j=>S.done[j]).length;return`<button data-lv="${i+1}" aria-current="${S.lv===i+1}">${esc(n)} <small>${d}/${L.length}</small></button>`}).join('');
   $('nums').innerHTML=ids.map(i=>`<button data-i="${i}" aria-current="${i===S.cur}" class="${S.done[i]?'done':''}" aria-label="ข้อ ${i+1}">${i+1}</button>`).join('');
-  $('task').innerHTML=`<div class="n">ข้อ ${S.cur+1} จาก ${EX.length} · ${esc(LEVELS[e.l-1])}</div><h2>${esc(e.t)}</h2><span class="fn">${esc(e.f)}</span><p>${esc(e.q)}</p><p class="n">${S.tries[S.cur]&&!S.done[S.cur]?'คำใบ้: '+esc(e.h):'ทำถูกครั้งแรกได้ 10 คะแนน ถ้าต้องดูคำใบ้ได้ 5 คะแนน'}</p>`;
+  $('task').innerHTML=`<div class="n">ข้อ ${S.cur+1} จาก ${EX.length} · ${esc(LEVELS[e.l-1])}</div><h2>${esc(e.t)}</h2><span class="fn">${esc(e.f)}</span><p>${esc(e.q)}</p><p class="n">ช่องกรอบชมพูในตารางคือช่องที่ต้องใส่สูตร</p><p class="n">${S.tries[S.cur]&&!S.done[S.cur]?'คำใบ้: '+esc(e.h):'ทำถูกครั้งแรกได้ 10 คะแนน ถ้าต้องดูคำใบ้ได้ 5 คะแนน'}</p>`;
   $('nb').textContent=e.c;$('fx').value=S.fx[S.cur]||'';
   $('keys').innerHTML=keys(e).map(([k,t])=>`<button data-k="${esc(k)}" title="${esc(t)}"><b>${k==='CLR'?'ล้าง':esc(k)}</b><small>${esc(t)}</small></button>`).join('')+'<span class="tip">แตะหรือลากในตารางเพื่อใส่เซลล์</span>';
   grid();fb();
@@ -272,13 +279,18 @@ function fb(){const f=$('fb'),k=S.fbk[S.cur]||'',m=S.fb[S.cur];f.className='fb '
   if(EX[S.cur].l===5&&lvIdx(5).every(i=>S.done[i])){x+='<br>เทมเพลตรายรับ-รายจ่ายของคุณครบแล้ว กดคัดลอกแล้ววางใน Excel ที่เซลล์ A1 จะได้ตารางพร้อมสูตรทั้งหมด';row.push('<button class="ghost" id="cp">คัดลอกเทมเพลตไปวางใน Excel</button>')}
   if(k==='no'&&S.tries[S.cur]>=2&&!S.shown[S.cur])row.push('<button class="ghost" id="sa">ดูเฉลย</button>');
   f.innerHTML=x+(row.length?`<div class="row">${row.join('')}</div>`:'')}
+const KTH={"ๅ": "1", "ภ": "4", "ถ": "5", "ุ": "6", "ึ": "7", "ค": "8", "ต": "9", "จ": "0", "ข": "-", "ช": "=", "ๆ": "q", "ไ": "w", "ำ": "e", "พ": "r", "ะ": "t", "ั": "y", "ี": "u", "ร": "i", "น": "o", "ย": "p", "บ": "[", "ล": "]", "ฃ": "\\", "ฟ": "a", "ห": "s", "ก": "d", "ด": "f", "เ": "g", "้": "h", "่": "j", "า": "k", "ส": "l", "ว": ";", "ง": "'", "ผ": "z", "ป": "x", "แ": "c", "อ": "v", "ิ": "b", "ื": "n", "ท": "m", "ม": ",", "ใ": ".", "ฝ": "/", "๑": "@", "๒": "#", "๓": "$", "๔": "%", "ู": "^", "฿": "&", "๕": "*", "๖": "(", "๗": ")", "๘": "_", "๙": "+", "๐": "Q", "ฎ": "E", "ฑ": "R", "ธ": "T", "ํ": "Y", "๊": "U", "ณ": "I", "ฯ": "O", "ญ": "P", "ฐ": "{", "ฅ": "|", "ฤ": "A", "ฆ": "S", "ฏ": "D", "โ": "F", "ฌ": "G", "็": "H", "๋": "J", "ษ": "K", "ศ": "L", "ซ": ":", "ฉ": "C", "ฮ": "V", "ฺ": "B", "์": "N", "ฒ": "<", "ฬ": ">", "ฦ": "?"};
+const KFULL={"ๅ": "1", "/": "2", "-": "3", "ภ": "4", "ถ": "5", "ุ": "6", "ึ": "7", "ค": "8", "ต": "9", "จ": "0", "ข": "-", "ช": "=", "ๆ": "q", "ไ": "w", "ำ": "e", "พ": "r", "ะ": "t", "ั": "y", "ี": "u", "ร": "i", "น": "o", "ย": "p", "บ": "[", "ล": "]", "ฃ": "\\", "ฟ": "a", "ห": "s", "ก": "d", "ด": "f", "เ": "g", "้": "h", "่": "j", "า": "k", "ส": "l", "ว": ";", "ง": "'", "ผ": "z", "ป": "x", "แ": "c", "อ": "v", "ิ": "b", "ื": "n", "ท": "m", "ม": ",", "ใ": ".", "ฝ": "/", "%": "~", "+": "!", "๑": "@", "๒": "#", "๓": "$", "๔": "%", "ู": "^", "฿": "&", "๕": "*", "๖": "(", "๗": ")", "๘": "_", "๙": "+", "๐": "Q", "\"": "W", "ฎ": "E", "ฑ": "R", "ธ": "T", "ํ": "Y", "๊": "U", "ณ": "I", "ฯ": "O", "ญ": "P", "ฐ": "{", ",": "}", "ฅ": "|", "ฤ": "A", "ฆ": "S", "ฏ": "D", "โ": "F", "ฌ": "G", "็": "H", "๋": "J", "ษ": "K", "ศ": "L", "ซ": ":", ".": "\"", "(": "Z", ")": "X", "ฉ": "C", "ฮ": "V", "ฺ": "B", "์": "N", "?": "M", "ฒ": "<", "ฬ": ">", "ฦ": "?"};
+function unthai(src,full){if(full)return[...src].map(c=>KFULL[c]??c).join('');let q=false,o='';for(const ch of src){if(ch==='"')q=!q;o+=(!q&&KTH[ch])?KTH[ch]:ch}return o}
 function check(){
-  const e=EX[S.cur],src=$('fx').value;S.fx[S.cur]=src;
+  const e=EX[S.cur];let src=$('fx').value.replace(/[\u201C\u201D\u201E\u201F\u2033]/g,'"').replace(/[\u2018\u2019]/g,"'");if(src!==$('fx').value)$('fx').value=src;S.fx[S.cur]=src;
   if(!src.trim()){S.fb[S.cur]='พิมพ์สูตรในช่อง fx ก่อนนะ';S.fbk[S.cur]='no';fb();return}
   if(S.done[S.cur])return;
   const sh=sheets(e),exp=sh.map(s=>XL.run(e.a,s)),res=sh.map(s=>XL.run(src,s)),m=res[0];
   let msg,ok=false;
-  if(m.e){const c=m.e;msg=c.code?ERR[c.code]:c.xl==='#NAME?'?`Excel ไม่รู้จักชื่อ ${c.name} ลองเช็กการสะกดชื่อสูตร`:`ได้ ${c.xl} แปลว่า${XLE[c.xl]||'สูตรมีปัญหา'}`}
+  let lay=null;if(m.e&&(m.e.code==='thai'||m.e.code==='noeq'||m.e.code==='syntax')&&/[\u0E00-\u0E7F]/.test(src)){for(const f of [0,1]){let u=unthai(src.trim(),f);if(!u.startsWith('='))u='='+u;const r=XL.run(u,sh[0]);if(!r.e){lay=u;break}}}
+  if(lay)msg='ดูเหมือนแป้นพิมพ์ยังเป็นภาษาไทยอยู่ สูตรที่ตั้งใจพิมพ์น่าจะเป็น '+lay+' ให้เปลี่ยนแป้นเป็นภาษาอังกฤษ (ปุ่ม ~ หรือ Alt+Shift) แล้วพิมพ์ใหม่';
+  else if(m.e){const c=m.e;msg=c.code?ERR[c.code]:c.xl==='#NAME?'?`Excel ไม่รู้จักชื่อ ${c.name} ลองเช็กการสะกดชื่อสูตร`:`ได้ ${c.xl} แปลว่า${XLE[c.xl]||'สูตรมีปัญหา'}`}
   else if(m.refs.has(e.c))msg=`สูตรอ้างอิงเซลล์ ${e.c} ซึ่งเป็นช่องคำตอบเอง Excel จะเตือนว่าอ้างอิงวนรอบ`;
   else{const mainOk=XL.same(m.v,exp[0].v),allOk=res.every((r,i)=>exp[i].e?true:!r.e&&XL.same(r.v,exp[i].v));
     if(allOk){ok=true;msg='ได้ '+fmt(m.v)+' และสูตรยังใช้ได้เมื่อข้อมูลเปลี่ยน'}
