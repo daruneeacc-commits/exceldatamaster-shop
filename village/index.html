@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <meta name="description" content="ระบบเก็บค่าส่วนกลางหมู่บ้านจัดสรร ทะเบียนบ้าน ออกใบเสร็จ ยอดค้างชำระรายบ้าน รายรับรายจ่ายนิติบุคคล สรุปรายเดือนแจ้งลูกบ้าน ใช้บนมือถือ">
 <meta name="theme-color" content="#3f8a72">
 <title>ระบบเก็บค่าส่วนกลางหมู่บ้าน ใบเสร็จ ยอดค้างชำระ รายรับรายจ่าย | Excel Data Master</title>
+<meta property="og:title" content="ระบบเก็บค่าส่วนกลางหมู่บ้าน · Excel Data Master">
+<meta property="og:description" content="ทะเบียนบ้าน ตารางเก็บเงิน ออกใบเสร็จ ยอดค้างชำระ รายรับรายจ่ายนิติบุคคล สรุปแจ้งลูกบ้าน ใช้บนมือถือ">
+<meta property="og:image" content="https://exceldatamaster.com/assets/shop/og-village.jpg">
 <link rel="icon" type="image/png" href="../app/icon-192.png">
+<link rel="apple-touch-icon" href="../app/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -316,7 +319,7 @@ body[data-tone=lav] #prt{--g:#7564a8}body[data-tone=sky] #prt{--g:#4f7ea8}body[d
    ข้อมูลก้อนเดียว edm_vlg_data {v,sample,cfg,houses,pays,extras,tx} + edm_vlg_ui
    เพิ่มช่องใหม่ = ใส่ค่าเริ่มต้นใน blank()/normH() ไม่แก้รูปแบบเดิม
    ใบเสร็จยกเลิกได้ (st:"void") แต่ไม่ลบ เลขที่ไม่ถูกนำกลับมาใช้ */
-const KEY='edm_vlg_data',KU='edm_vlg_ui',DEMO=/[?&]demo=1/.test(location.search),MEMBER=0;/* MEMBER=1 ตอนเปิดขาย (ต้องเพิ่ม sys ใน member.js + หลังบ้านก่อน) */
+const KEY='edm_vlg_data',KU='edm_vlg_ui',DEMO=/[?&]demo=1/.test(location.search),MEMBER=1;/* 21 ธ.ค. เปิดขาย sys village 149/1,490 */
 const I={
 home:'<path class="f" d="M5 10.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8.5"/><path d="M3.5 11.5 12 4.5l8.5 7"/><path d="M10 20v-5h4v5"/>',
 house:'<path class="f" d="M4 11 12 4.5 20 11v8.5a.5.5 0 0 1-.5.5h-15a.5.5 0 0 1-.5-.5z"/><path d="M9.5 20v-5.5h5V20M16.5 7V4.5h2V8.6"/>',
@@ -738,8 +741,9 @@ document.addEventListener('input',e=>{const t=e.target;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeM()});
 
 load();applyTone();render();$('#hbIc').innerHTML=ic('house');
-if(MEMBER&&!DEMO){const ms=document.createElement('script');ms.src='../assets/member.js?v=128';document.head.appendChild(ms)}
+if(MEMBER&&!DEMO){const ms=document.createElement('script');ms.src='../assets/member.js?v=129';document.head.appendChild(ms)}
 }
 </script>
+<script src="../assets/track.js?v=6" defer></script>
 </body>
 </html>
