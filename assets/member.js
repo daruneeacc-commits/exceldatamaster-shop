@@ -98,7 +98,7 @@
     "body.edm-ro #saveBtn,body.edm-ro #convertBtn,body.edm-ro #newBtn,body.edm-ro #addEmp,body.edm-ro #delEmp,body.edm-ro #demo,body.edm-ro #empCard{display:none!important}" +
     "body.edm-locked main,body.edm-locked .mtabs{filter:blur(2px);pointer-events:none}" +
     ".edm-rvask{position:fixed;left:14px;bottom:14px;z-index:30;max-width:320px;background:#fff;border:1px solid #E6E1E3;border-radius:14px;box-shadow:0 10px 30px rgba(27,27,47,.14);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:#1B1B2F;line-height:1.5}.edm-rvask span{color:#5E5E70}.edm-rvask div{display:flex;gap:12px;align-items:center;margin-top:4px}.edm-rvask .edm-btn{padding:7px 14px;font-size:.86rem;text-decoration:none}" +
-    ".edm-try{font-size:.84rem;padding:6px 12px;gap:8px 12px}.edm-try .edm-btn{padding:5px 12px;font-size:.82rem}.edm-try .edm-try-in{background:#1B1B2F;color:#fff;font-weight:700;padding:6px 16px}.edm-try .edm-btn.ghost{background:#fff}.edm-try-t b{font-weight:700}.edm-tnote{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;width:min(440px,calc(100% - 24px));background:#fff;border:1px solid #E6E1E3;border-left:4px solid #E2466C;border-radius:14px;box-shadow:0 12px 32px rgba(27,27,47,.18);padding:14px 16px;display:flex;flex-direction:column;gap:5px;font-size:.9rem;color:#1B1B2F;line-height:1.55}.edm-tnote>b{color:#E2466C}.edm-tnote .edm-tn-s{color:#5E5E70;font-size:.82rem}.edm-tnote div{display:flex;gap:14px;align-items:center;margin-top:6px;flex-wrap:wrap}.edm-tnote .edm-try-in{background:#1B1B2F;color:#fff;font-weight:700;padding:7px 18px;width:auto}@media(max-width:559px){.edm-try{justify-content:center}.edm-try-t{flex-basis:100%;text-align:center}}" +
+    ".edm-try{font-size:.84rem;padding:6px 12px;gap:8px 12px}.edm-try .edm-btn{padding:5px 12px;font-size:.82rem}.edm-try .edm-try-in{background:#1B1B2F;color:#fff;font-weight:700;padding:6px 16px}.edm-try .edm-btn.ghost{background:#fff}.edm-try-t b{font-weight:700}.edm-tnote{position:fixed;left:16px;bottom:16px;z-index:40;width:min(440px,calc(100% - 24px));background:#fff;border:1px solid #E6E1E3;border-left:4px solid #E2466C;border-radius:14px;box-shadow:0 12px 32px rgba(27,27,47,.18);padding:14px 16px;display:flex;flex-direction:column;gap:5px;font-size:.9rem;color:#1B1B2F;line-height:1.55}.edm-tnote>b{color:#E2466C}.edm-tnote .edm-tn-s{color:#5E5E70;font-size:.82rem}.edm-tnote div{display:flex;gap:14px;align-items:center;margin-top:6px;flex-wrap:wrap}.edm-tnote .edm-try-in{background:#1B1B2F;color:#fff;font-weight:700;padding:7px 18px;width:auto}@media(max-width:559px){.edm-try{justify-content:center;position:static!important;padding:6px 10px;gap:4px 10px}.edm-try-t{flex-basis:100%;text-align:center;font-size:.8rem}.edm-try .edm-try-in{padding:4px 14px}.edm-try .edm-link{font-size:.8rem;padding:0}}" +
     "@media print{.edm-gate,.edm-bar,.edm-chip,.edm-rvask,.edm-tnote{display:none!important}}";
   css += ".edm-embed header.top{position:static}.edm-embed header.top .brand,.edm-embed header.top .nav>a{display:none!important}.edm-embed header.top .nav{margin-left:auto}.edm-embed .tabs{top:8px!important}" +
     // ในระบบร้านค้า: ปุ่มตัวอย่าง / สำรองข้อมูล / โฆษณาเทมเพลต มีที่หน้าหลักแล้ว ไม่ต้องซ้ำในแต่ละหน้า
@@ -142,7 +142,7 @@
     if (tryBarEl) tryBarEl.remove();
     tryBarEl = document.createElement("div"); tryBarEl.className = "edm-bar soft edm-try";
     var nar = window.innerWidth < 560, d = tryLeft();
-    tryBarEl.innerHTML = '<span class="edm-try-t">' + (nar ? '<b>เป็นสมาชิกอยู่แล้ว?</b> เข้าสู่ระบบก่อนกรอกข้อมูล' : '<b>เป็นสมาชิกอยู่แล้ว?</b> กรุณาเข้าสู่ระบบก่อนกรอกข้อมูล · ยังไม่เป็นสมาชิก ลองใช้ฟรีได้เลย (เหลือ ' + d + ' วัน ข้อมูลเก็บในเครื่องนี้)') + '</span>' +
+    tryBarEl.innerHTML = '<span class="edm-try-t">' + (nar ? '<b>สมาชิกรายเดือน</b> เข้าสู่ระบบก่อนกรอก ข้อมูลเดิมไม่หาย' : '<b>เป็นสมาชิกอยู่แล้ว?</b> กรุณาเข้าสู่ระบบก่อนกรอกข้อมูล · ยังไม่เป็นสมาชิก ลองใช้ฟรีได้เลย (เหลือ ' + d + ' วัน ข้อมูลเก็บในเครื่องนี้)') + '</span>' +
       '<button class="edm-btn edm-try-in" type="button" data-t="login">เข้าสู่ระบบ</button><button class="edm-btn ghost" type="button" data-t="signup">' + (nar ? "สมัครใหม่" : "สมัครทดลองฟรี 7 วัน") + '</button>';
     tryBarEl.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { openGate(b.getAttribute("data-t")); }; });
     var hd = document.querySelector("header.top"); if (hd) hd.parentNode.insertBefore(tryBarEl, hd.nextSibling); else document.body.insertBefore(tryBarEl, document.body.firstChild);
@@ -151,6 +151,7 @@
   // คำแจ้งเตือนสมาชิกเดิม (ครั้งแรกบนเครื่องนี้ · ไม่บังหน้า · กดรับทราบแล้วไม่ขึ้นอีก คีย์ใหม่ edm_try_note)
   var tryNoteEl = null;
   function tryNote() {
+    if (window.innerWidth < 760) return;   // มือถือ: ข้อความอยู่ในแถบบนแล้ว (แถบเดียว)
     try { if (localStorage.getItem("edm_try_note")) return; } catch (e) { return; }
     if (tryNoteEl) return;
     tryNoteEl = document.createElement("div"); tryNoteEl.className = "edm-tnote"; tryNoteEl.setAttribute("role", "status");
