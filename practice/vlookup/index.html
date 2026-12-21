@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สูตร VLOOKUP ดึงข้อมูลจากรหัส ใช้ยังไง พร้อมแบบฝึกหัด | Excel Data Master</title>
+<meta name="description" content="สูตร VLOOKUP ใน Excel ดึงราคาหรือชื่อจากรหัสสินค้า ใช้ FALSE หรือ TRUE ตอนไหน พร้อมแบบฝึกหัด">
+<link rel="canonical" href="https://exceldatamaster.com/practice/vlookup/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="สูตร VLOOKUP ดึงข้อมูลจากรหัส ใช้ยังไง พร้อมแบบฝึกหัด | Excel Data Master">
+<meta property="og:description" content="สูตร VLOOKUP ใน Excel ดึงราคาหรือชื่อจากรหัสสินค้า ใช้ FALSE หรือ TRUE ตอนไหน พร้อมแบบฝึกหัด">
+<meta property="og:url" content="https://exceldatamaster.com/practice/vlookup/">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#13201a;--mut:#516158;--g:#107c41;--gd:#0b5a2f;--soft:#e9f4ee;--line:#c9d6cf;--cell:#ffffff;--hd:#f1f4f2;--pink:#c2185b;--pinks:#fce4ec;--ok:#0b6b35;--oks:#dff3e7}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.pts,button{font-family:Anuphan,"IBM Plex Sans Thai",system-ui,sans-serif}
+.top{background:var(--g);color:#fff}
+.bar{max-width:1240px;margin:0 auto;padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:600;font-size:17px}
+.pts{background:#fff;color:#0b5a2f;border-radius:999px;padding:4px 14px;font-weight:600}
+.hero{background:var(--g);color:#fff;padding:0 18px 26px}
+.hero div{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:6px 0 8px;font-weight:600}
+.hero p{margin:0;max-width:62ch;opacity:.92}
+.tabs{max-width:1240px;margin:0 auto;padding:16px 18px 0;display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
+.tabs button[aria-current=true]{border-color:var(--g);background:var(--soft);font-weight:600}
+.tabs small{color:var(--mut);font-size:13px}
+.nums{max-width:1240px;margin:0 auto;padding:10px 18px 0;display:flex;gap:6px;flex-wrap:wrap}
+.nums button{min-width:44px;min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
+.nums button.done{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+.nums button[aria-current=true]{outline:3px solid var(--g);outline-offset:1px;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:16px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.task{background:var(--soft);border-radius:14px;padding:18px 20px;align-self:start}
+.task h2{font-size:24px;line-height:1.2;margin:2px 0 10px;font-weight:600}
+.task .n{color:var(--mut);font-size:14px}
+.task .fn{display:inline-block;background:var(--g);color:#fff;border-radius:6px;padding:0 8px;font-size:14px;font-family:Anuphan,sans-serif}
+.task p{margin:8px 0}
+.wb{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cell)}
+.fx{display:flex;gap:8px;align-items:center;padding:10px;background:var(--hd);border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.nb{width:64px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:8px 4px;background:var(--cell);font-weight:600}
+.fx label{font-style:italic;font-weight:600;color:var(--gd)}
+#fx{flex:1 1 220px;font:16px/1.4 Consolas,"IBM Plex Sans Thai",monospace;padding:10px 12px;border:1.5px solid var(--g);border-radius:8px;background:var(--cell);color:var(--ink)}
+#fx:focus,button:focus-visible,td:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.go{min-height:44px;padding:8px 20px;border:0;border-radius:8px;background:var(--g);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.keys{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+.keys button{min-height:48px;min-width:56px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--cell);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.keys button b{font:600 17px Consolas,monospace}
+.keys button small{font-size:11px;color:var(--mut);white-space:nowrap}
+.grid{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--hd);color:var(--mut);font-weight:400;font-size:13px;border:1px solid var(--line);padding:4px 6px;width:40px}
+td{border:1px solid var(--line);padding:7px 10px;min-width:96px;height:40px;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td[data-a]{touch-action:none;cursor:cell;user-select:none;-webkit-user-select:none}
+td.sel{background:var(--soft);box-shadow:inset 0 0 0 2px var(--g)}
+.keys .tip{align-self:center;color:var(--mut);font-size:13px;margin-left:4px}
+td.tg{background:var(--pinks);outline:2px dashed var(--pink);outline-offset:-3px;cursor:text}
+td.tg.ok{background:var(--oks);outline-color:var(--ok)}
+td.hdr{font-weight:600}
+.fb{padding:14px 16px;border-top:1.5px solid var(--line);min-height:62px}
+.fb.ok{background:var(--oks);color:var(--ok)}
+.fb.no{background:var(--pinks)}
+.fb b{font-family:Anuphan,sans-serif}
+.fb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ghost{min-height:44px;padding:8px 16px;border:1.5px solid currentColor;border-radius:8px;background:transparent;color:inherit;font-size:15px;cursor:pointer}
+.note{max-width:1240px;margin:0 auto;padding:0 18px 30px;color:var(--mut);font-size:13px}
+.dots{display:flex;gap:6px;margin-top:14px}
+.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--g)}
+@media(prefers-reduced-motion:no-preference){.fb{transition:background .2s}}
+
+.site{background:#fff;border-bottom:1px solid #dcefe3;position:sticky;top:0;z-index:5}
+.site .w{max-width:1240px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.site .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:#14321f}
+.site .brand img{width:36px;height:36px;border-radius:50%}
+.homeb{display:inline-flex;align-items:center;gap:6px;background:#1d7a46;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:15px}
+.sec{max-width:1240px;margin:0 auto;padding:10px 18px 30px}
+.lock{background:#fff8e1;border:1.5px solid #f2d98b;border-radius:14px;padding:18px 20px}
+.lock h2{font-size:22px;margin:0 0 6px}
+.seo h2{font-size:24px;margin:26px 0 8px;line-height:1.3}.seo p,.seo li{max-width:75ch}.seo ul{padding-left:22px}
+.tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.tp a{display:block;border:1.5px solid #dcefe3;border-radius:12px;padding:12px 14px;text-decoration:none;color:#14321f;background:#fff}
+.tp a b{display:block;font-family:Anuphan,sans-serif}.tp a span{color:#4c6555;font-size:14px}
+footer{text-align:center;color:#4c6555;padding:26px 18px;border-top:1px solid #dcefe3;font-size:14px}
+.code{font:17px Consolas,monospace;background:#e9f4ee;border-radius:10px;padding:12px 14px;display:inline-block}.cta{display:inline-block;margin:14px 0;background:#1d7a46;color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;font-size:18px}.ex{border:1.5px solid #dcefe3;border-radius:14px;overflow:hidden;background:#fff;max-width:720px}</style>
+</head>
+<body>
+<header class="site"><div class="w"><a class="brand" href="/"><img src="/assets/logo.jpg" alt="">Excel Data Master</a><a class="homeb" href="/">🏠 กลับหน้าร้าน</a></div></header><section class="hero"><div><h1>สูตร VLOOKUP ดึงข้อมูลจากรหัส</h1><p>พิมพ์รหัสสินค้าแล้วให้ราคาขึ้นเอง พิมพ์รหัสพนักงานแล้วให้ชื่อและแผนกขึ้นเอง</p></div></section>
+<div class="sec seo">
+<h2>รูปแบบสูตร</h2><p class="code">=VLOOKUP(ค่าที่หา,ตาราง,เลขคอลัมน์,FALSE)</p>
+<p>VLOOKUP หาค่าในคอลัมน์แรกของตาราง แล้วดึงค่าจากคอลัมน์ที่บอก นับคอลัมน์แรกของตารางเป็น 1 ใส่ FALSE เมื่อต้องการค่าที่ตรงตัว ใส่ TRUE เมื่อเป็นตารางขั้นบันได เช่น อัตราค่าคอมตามยอดขาย</p>
+<h2>ตัวอย่างโจทย์</h2><p>ที่ E3 ดึงราคาของรหัสใน E2</p>
+<div class="ex"><div class="grid"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>1</th><td class="hdr">รหัส</td><td class="hdr">ชื่อสินค้า</td><td class="hdr">ราคา</td><td class="hdr"></td><td class="hdr">ค้นหา</td></tr><tr><th>2</th><td class="">P001</td><td class="">ปากกา</td><td class="num">15</td><td class=""></td><td class="">P003</td></tr><tr><th>3</th><td class="">P002</td><td class="">ดินสอ</td><td class="num">8</td><td class=""></td><td class="tg">?</td></tr><tr><th>4</th><td class="">P003</td><td class="">ยางลบ</td><td class="num">10</td><td class=""></td><td class=""></td></tr><tr><th>5</th><td class="">P004</td><td class="">ไม้บรรทัด</td><td class="num">20</td><td class=""></td><td class=""></td></tr></table></div></div>
+<p>คำตอบคือสูตรที่พิมพ์ในช่อง E3 ลองคิดก่อนแล้วกดปุ่มด้านล่างเพื่อพิมพ์สูตรและให้ระบบตรวจ</p>
+<a class="cta" href="/practice/#vlookup">ลองทำข้อนี้ฟรี</a>
+<h2>จุดที่มักพลาด</h2><ul><li>นับเลขคอลัมน์ผิด ได้ชื่อแทนราคา</li><li>ลืม FALSE รหัสที่ไม่เรียงลำดับอาจได้ค่าผิด</li><li>ค่าที่ต้องการอยู่ทางซ้ายของคอลัมน์ที่หา VLOOKUP ดึงไม่ได้ ใช้ XLOOKUP หรือ INDEX MATCH แทน</li></ul>
+<h2>ฝึกสูตรอื่นต่อ</h2><div class="tp"><a href="/practice/sum/"><b>สูตร SUM รวมยอดขาย</b><span>รวมยอดขายหลายวัน ค่าใช้จ่ายทั้งเดือน หรือยอดทั้งตารา…</span></a><a href="/practice/average/"><b>สูตร AVERAGE หาค่าเฉลี่ย</b><span>หาคะแนนเฉลี่ยของนักเรียน ยอดขายเฉลี่ยต่อวัน หรือราคา…</span></a><a href="/practice/vat/"><b>สูตรคิด VAT 7% ใน Excel</b><span>ทำใบเสนอราคาหรือใบกำกับภาษี ต้องคิด VAT 7% จากราคาก่…</span></a><a href="/practice/if/"><b>สูตร IF ใน Excel</b><span>ให้ Excel ตัดสินใจแทนเรา เช่น คะแนนถึงเกณฑ์ให้ขึ้นว่…</span></a><a href="/practice/countif/"><b>สูตร COUNTIF นับตามเงื่อนไข</b><span>นับว่ามีบิลที่ชำระแล้วกี่ใบ มีคนสอบผ่านกี่คน หรือสิน…</span></a><a href="/practice/sumif/"><b>สูตร SUMIF รวมตามเงื่อนไข</b><span>รวมยอดขายเฉพาะสาขาบางนา รวมค่าน้ำมันทั้งเดือน หรือรว…</span></a><a href="/practice/sumifs/"><b>สูตร SUMIFS รวมหลายเงื่อนไข</b><span>รวมยอดขายสาขาบางนาเฉพาะเดือนมกราคม หรือยอดค้างชำระขอ…</span></a><a href="/practice/vlookup/"><b>สูตร VLOOKUP ดึงข้อมูลจากรหัส</b><span>พิมพ์รหัสสินค้าแล้วให้ราคาขึ้นเอง พิมพ์รหัสพนักงานแล…</span></a><a href="/practice/xlookup/"><b>สูตร XLOOKUP ค้นหาข้อมูล</b><span>ดึงชื่อสินค้าจากรหัส ดึงรหัสลูกค้าจากชื่อร้าน หรือให…</span></a><a href="/practice/index-match/"><b>สูตร INDEX MATCH</b><span>ดึงเบอร์โทรจากชื่อลูกค้า เมื่อเบอร์อยู่ทางซ้ายของชื่…</span></a></div>
+<p style="margin-top:18px"><a href="/practice/">กลับไปหน้าฝึกสูตร Excel ทั้งหมด</a></p>
+</div>
+<footer>© Excel Data Master · <a href="/">exceldatamaster.com</a></footer>
+<script src="/assets/track.js?v=6" defer></script>
+</body>
+</html>
