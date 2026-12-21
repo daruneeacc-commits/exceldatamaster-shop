@@ -567,7 +567,12 @@ function memInfo(){let me=null;try{me=JSON.parse(sessionStorage.getItem('edm_mem
  let exp=Number(me.exp)||0;if(me.sx&&me.sx.practice)exp=Number(me.sx.practice)||exp;return{me,ok,exp,act:ok&&exp>Date.now(),tri:me.status==='ทดลองใช้'&&!me.paid}}
 let MI=memInfo();
 const isFree=i=>EX[i].l===1||EX[i].l===10;
-const locked=i=>!isFree(i)&&!(MI&&MI.act);
+/* เจ้าของร้าน: เครื่องที่มีรหัสหลังร้าน (edm_shop_key) และหลังบ้านยืนยัน a=shopauth แล้ว = เปิดทุกข้อ (สมาชิกอื่น/แพ็กรวมไม่เกี่ยว) */
+let OWN=false;try{OWN=sessionStorage.getItem('edm_practice_own')==='1'}catch(x){}
+(function(){let k='';try{k=localStorage.getItem('edm_shop_key')||''}catch(x){}
+  if(!k&&/[?&]owner\b/.test(location.search)){k=(prompt('ใส่รหัสหลังร้าน (วางลิงก์หลังร้านจากอีเมลทั้งลิงก์ก็ได้)')||'').trim();const m=/admin=([^&\s]+)/.exec(k);if(m)k=decodeURIComponent(m[1])}
+  if(!k||OWN)return;fetch(API,{method:'POST',body:JSON.stringify({a:'shopauth',key:k})}).then(r=>r.json()).then(r=>{if(r&&r.ok){OWN=true;try{sessionStorage.setItem('edm_practice_own','1');localStorage.setItem('edm_shop_key',k)}catch(x){}if(typeof render==='function'){render();window.dispatchEvent(new Event('focus'))}}}).catch(()=>{})})();
+const locked=i=>!isFree(i)&&!(MI&&MI.act)&&!OWN;
 const thD=ms=>{const d=new Date(ms);return d.getDate()+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][d.getMonth()]+' '+(d.getFullYear()+543)};
 const LV=[[0,'มือใหม่หัดสูตร'],[20,'นักกดผลรวม'],[50,'สายคีย์ข้อมูล'],[90,'คนคล่อง SUM'],[140,'เจ้าแห่ง IF'],[200,'นักดึงข้อมูล'],[280,'พนักงานตัวท็อป'],[370,'มือโปรสรุปรายงาน'],[480,'ที่ปรึกษา Excel'],[600,'เซียน Excel']];
 const lvOf=x=>{let i=0;while(i<LV.length-1&&x>=LV[i+1][0])i++;return i};
@@ -587,7 +592,7 @@ function render(){
   $('app').classList.toggle('ck',e.k==='click');$('nb').textContent=e.k==='click'?(S.done[S.cur]?e.c:(PK||'A1')):e.c;$('fx').value=S.fx[S.cur]||'';
   $('keys').innerHTML=keys(e).map(([k,t])=>`<button data-k="${esc(k)}" title="${esc(t)}"><b>${k==='CLR'?'ล้าง':esc(k)}</b><small>${esc(t)}</small></button>`).join('')+'<span class="tip">แตะหรือลากในตารางเพื่อใส่เซลล์</span>';
   grid();fb();lesson();
-  const n=Object.keys(S.done).length;$('pts').textContent=S.pts+' คะแนน · '+n+'/'+EX.length+' ข้อ';const pc=Math.round(n/EX.length*100);$('stP').textContent=S.pts;{const L=lvOf(S.pts),nx=LV[L+1];$('lvN').textContent=L+1;$('lvT').textContent=LV[L][1];$('lvB').style.width=(nx?Math.round((S.pts-LV[L][0])/(nx[0]-LV[L][0])*100):100)+'%';$('lvX').textContent=nx?(S.pts+' / '+nx[0]+' XP'):'เลเวลสูงสุดแล้ว';$('stF').textContent=streak();$('mch').innerHTML=MI&&MI.act?(MI.tri?'ทดลองสมาชิกถึง '+thD(MI.exp):'สมาชิกถึง '+thD(MI.exp)):'<a href="#plans">ปลดล็อกทุกข้อ</a>';
+  const n=Object.keys(S.done).length;$('pts').textContent=S.pts+' คะแนน · '+n+'/'+EX.length+' ข้อ';const pc=Math.round(n/EX.length*100);$('stP').textContent=S.pts;{const L=lvOf(S.pts),nx=LV[L+1];$('lvN').textContent=L+1;$('lvT').textContent=LV[L][1];$('lvB').style.width=(nx?Math.round((S.pts-LV[L][0])/(nx[0]-LV[L][0])*100):100)+'%';$('lvX').textContent=nx?(S.pts+' / '+nx[0]+' XP'):'เลเวลสูงสุดแล้ว';$('stF').textContent=streak();$('mch').innerHTML=OWN?'โหมดเจ้าของร้าน เปิดทุกข้อ':MI&&MI.act?(MI.tri?'ทดลองสมาชิกถึง '+thD(MI.exp):'สมาชิกถึง '+thD(MI.exp)):'<a href="#plans">ปลดล็อกทุกข้อ</a>';
  $('bdg').innerHTML='<em>เหรียญ</em>'+LEVELS.map((n,i)=>{const L2=lvIdx(i+1),d=L2.length&&L2.every(j=>S.done[j]);return`<span class="${d?'on':''}" title="${d?'จบหมวดนี้แล้ว':'ยังไม่จบหมวดนี้'}">${esc(n)}</span>`}).join('');
  const di=dailyIdx();$('daily').textContent='โจทย์ประจำวัน: '+EX[di].t;$('daily').dataset.i=di;}$('stD').textContent=n+'/'+EX.length;$('stR').textContent=pc+'%';$('stB').style.width=pc+'%';
 }
@@ -718,7 +723,7 @@ $('grid').addEventListener('keydown',ev=>{const td=ev.target.closest&&ev.target.
  let B={c:{}};try{B=JSON.parse(localStorage.getItem(SK)||'null')||B}catch(x){}
  const sv=()=>{try{localStorage.setItem(SK,JSON.stringify(B))}catch(x){}};
  let cur='A1',ed=null;const fe=$('sbF'),G=$('sbG');
- const LK=()=>!(MI&&MI.act);
+ const LK=()=>!(MI&&MI.act)&&!OWN;
  function calc(){const sh={},F={};for(const a in B.c){const v=B.c[a];if(typeof v==='string'&&v.startsWith('='))F[a]=v;else if(v!==''&&v!=null)sh[a]=v}
    const E={};for(const a in F)sh[a]=0;for(let k=0;k<12;k++){let ch=false;for(const a in F){const r=XL.run(F[a],sh);let nv;if(r.e){nv=null;E[a]=r.e.xl||(r.e.code?'#ERROR':'#VALUE!')}else{nv=r.v;delete E[a];if(r.refs&&r.refs.has(a))E[a]='#CIRC'}if(nv!==sh[a]){sh[a]=nv;ch=true}}if(!ch)break}
    return{sh,F,E}}
