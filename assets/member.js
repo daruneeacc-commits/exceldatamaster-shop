@@ -97,7 +97,9 @@
     "body.edm-ro .editor>*:not(.edm-free){pointer-events:none;opacity:.45;filter:grayscale(.4)}" +
     "body.edm-ro #saveBtn,body.edm-ro #convertBtn,body.edm-ro #newBtn,body.edm-ro #addEmp,body.edm-ro #delEmp,body.edm-ro #demo,body.edm-ro #empCard{display:none!important}" +
     "body.edm-locked main,body.edm-locked .mtabs{filter:blur(2px);pointer-events:none}" +
-    "@media print{.edm-gate,.edm-bar,.edm-chip{display:none!important}}";
+    ".edm-rvask{position:fixed;left:14px;bottom:14px;z-index:30;max-width:320px;background:#fff;border:1px solid #E6E1E3;border-radius:14px;box-shadow:0 10px 30px rgba(27,27,47,.14);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:#1B1B2F;line-height:1.5}.edm-rvask span{color:#5E5E70}.edm-rvask div{display:flex;gap:12px;align-items:center;margin-top:4px}.edm-rvask .edm-btn{padding:7px 14px;font-size:.86rem;text-decoration:none}" +
+    ".edm-try{font-size:.84rem;padding:6px 12px;gap:8px 12px}.edm-try .edm-btn{padding:5px 12px;font-size:.82rem}" +
+    "@media print{.edm-gate,.edm-bar,.edm-chip,.edm-rvask{display:none!important}}";
   css += ".edm-embed header.top{position:static}.edm-embed header.top .brand,.edm-embed header.top .nav>a{display:none!important}.edm-embed header.top .nav{margin-left:auto}.edm-embed .tabs{top:8px!important}" +
     // ในระบบร้านค้า: ปุ่มตัวอย่าง / สำรองข้อมูล / โฆษณาเทมเพลต มีที่หน้าหลักแล้ว ไม่ต้องซ้ำในแต่ละหน้า
     ".edm-embed #demoBtn,.edm-embed [data-act=demo],.edm-embed #demo,.edm-embed #dataBtn,.edm-embed #exp,.edm-embed label:has(#imp),.edm-embed .cta,.edm-embed #sellerCard{display:none!important}" +
@@ -132,14 +134,18 @@
   function tryKey() { return "edm_try_" + (curSys() || "x"); }
   function tryStart() { try { if (!localStorage.getItem(tryKey())) localStorage.setItem(tryKey(), String(Date.now())); } catch (e) {} }
   function tryLeft() { var t = 0; try { t = Number(localStorage.getItem(tryKey()) || 0); } catch (e) {} return t ? Math.ceil((t + TRY_DAYS * 864e5 - Date.now()) / 864e5) : TRY_DAYS; }
-  function tryOk() { return !!window.EDM_TRY && tryLeft() > 0; }
+  // 21 ธ.ค. (v131): ทุกระบบลองได้ทันทีไม่ต้องสมัคร (เดิมเฉพาะหน้าที่ตั้ง window.EDM_TRY) · ยกเว้นระบบที่ข้อมูลอยู่หลังบ้าน (edmacc, practice) และหน้าที่ไม่ใช่ระบบ
+  function tryOn() { var k = curSys(); return !!window.EDM_TRY || (!!k && !/^(edmacc|practice)$/.test(k) && window.EDM_TRY !== 0); }
+  function tryOk() { return tryOn() && tryLeft() > 0; }
   function tryUsed() { try { return !!localStorage.getItem(tryKey()); } catch (e) { return false; } }
   function tryBar() {
     if (tryBarEl) tryBarEl.remove();
-    tryBarEl = document.createElement("div"); tryBarEl.className = "edm-bar warn";
-    tryBarEl.innerHTML = "🧪 โหมดลองใช้ เหลือ " + tryLeft() + " วัน · ข้อมูลอยู่ในเครื่องนี้เท่านั้น <button class=\"edm-btn\" type=\"button\">สมัครเพื่อเก็บข้อมูลถาวร</button> <a class=\"edm-btn\" href=\"" + buyUrl() + "\" target=\"_blank\" rel=\"noopener\" style=\"background:#D6457A;color:#fff;text-decoration:none\">🛒 ซื้อเลย</a>";
-    tryBarEl.querySelector("button").onclick = function () { openGate("signup"); };
-    var hd = document.querySelector("header.top"); if (hd) hd.parentNode.insertBefore(tryBarEl, hd.nextSibling);
+    tryBarEl = document.createElement("div"); tryBarEl.className = "edm-bar soft edm-try";
+    var nar = window.innerWidth < 560, d = tryLeft();
+    tryBarEl.innerHTML = (nar ? "ลองฟรี เหลือ " + d + " วัน" : "กำลังลองใช้ฟรี ไม่ต้องสมัคร (เหลือ " + d + " วัน) · ข้อมูลเก็บในเครื่องนี้เท่านั้น") +
+      ' <button class="edm-btn" type="button" data-t="signup">' + (nar ? "สมัครเก็บข้อมูล" : "สมัครทดลองฟรี 7 วัน เก็บข้อมูลถาวร") + '</button><button class="edm-link" type="button" data-t="login">เข้าสู่ระบบ</button>';
+    tryBarEl.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { openGate(b.getAttribute("data-t")); }; });
+    var hd = document.querySelector("header.top"); if (hd) hd.parentNode.insertBefore(tryBarEl, hd.nextSibling); else document.body.insertBefore(tryBarEl, document.body.firstChild);
   }
   function buyUrl(k, plan) { return API + "?buy=1&sys=" + encodeURIComponent(k || curSys() || "shop") + (plan ? "&plan=" + plan : ""); }
   function perk() { var k = curSys(); return k === "shop" || !k ? "ครบในระบบเดียว: เปิดบิล · ภาษี · สต๊อก · บัญชี" : "บัญชีนี้ใช้กับระบบ " + SYS[k].n; }
@@ -167,7 +173,7 @@
         '<input class="edm-in" id="edmP" type="password" autocomplete="new-password" placeholder="' + (su ? "ตั้งรหัสผ่าน (อย่างน้อย 8 ตัว)" : "รหัสผ่าน") + '">' +
         '<button class="edm-btn" id="edmGo">' + (su ? "สมัครทดลองใช้ฟรี" : "เข้าสู่ระบบ") + '</button><div class="edm-msg" id="edmM"></div>' +
         (su ? '' : '<button class="edm-link" data-go="forgot" style="align-self:flex-start">ลืมรหัสผ่าน?</button>') +
-        (tryOk() && !tryTop ? '<button class="edm-btn ghost" data-go="try" type="button">' + (tryUsed() ? "ใช้ต่อแบบไม่สมัคร (เหลือ " + tryLeft() + " วัน)" : "ลองใช้ก่อน ไม่ต้องสมัคร") + '</button>' : (window.EDM_TRY && tryUsed() ? '<p class="edm-muted">ครบ ' + TRY_DAYS + ' วันของโหมดลองใช้แล้ว สมัครเพื่อใช้งานต่อ ข้อมูลที่ทำไว้ยังอยู่ในเครื่องนี้</p>' : '')) +
+        (tryOk() && !tryTop ? '<button class="edm-btn ghost" data-go="try" type="button">' + (tryUsed() ? "ใช้ต่อแบบไม่สมัคร (เหลือ " + tryLeft() + " วัน)" : "ลองใช้ก่อน ไม่ต้องสมัคร") + '</button>' : (tryOn() && tryUsed() ? '<p class="edm-muted">ครบ ' + TRY_DAYS + ' วันของโหมดลองใช้แล้ว สมัครเพื่อใช้งานต่อ ข้อมูลที่ทำไว้ยังอยู่ในเครื่องนี้</p>' : '')) +
         '<p class="edm-muted">ข้อมูลของคุณบันทึกในเครื่องนี้ และสำรองไว้ในระบบของร้าน (เฉพาะคุณที่เรียกกลับได้) เพื่อใช้ต่อจากเครื่องอื่น · <a href="' + BASE + 'privacy/" target="_blank" rel="noopener" style="color:inherit">นโยบายความเป็นส่วนตัว</a></p>' +
         '<a class="edm-btn ghost" href="' + buyUrl() + '" target="_blank" rel="noopener">🛒 ซื้อเลย · โอนแล้วแนบสลิป ใช้ได้ทันทีหลังร้านตรวจ</a>' +
         '<a class="edm-link" href="' + BASE + '" style="align-self:center;color:var(--muted,#66706B)">← กลับไปร้าน Excel Data Master</a>';
@@ -514,11 +520,34 @@
       // (ถ้ายังไม่ได้ติดตั้งโค้ดสมาชิก จะไม่ขึ้นหน้าต่างเลย และใช้งานได้ตามปกติ — ไม่มีหน้าต่างขึ้นแล้วเด้งหาย)
       var want = (/[?&]start=(signup|login)/.exec(location.search) || [])[1]; // ลิงก์จากหน้าร้าน: ?start=signup (ทดลองใช้) / ?start=login
       if (!want && tryOk() && tryUsed()) { tryBar(); return; }   // กำลังลองใช้แบบไม่สมัคร
+      // 21 ธ.ค. (v131): ผู้มาใหม่ (เครื่องนี้ไม่เคยสมัคร/เข้าสู่ระบบ) เปิดระบบแล้วใช้ได้เลย ไม่มีหน้าต่างบัง · แถบเล็กด้านบนชวนสมัคร
+      // เครื่องที่เคยเข้าสู่ระบบ (edm_seen) ยังเห็นหน้าเข้าสู่ระบบเหมือนเดิม กันสมาชิกกรอกข้อมูลแยกโดยไม่รู้ตัว
+      if (!want && tryOk() && !seen()) { tryStart(); tryBar(); return; }
       openGate(want);   // ต้องสมัคร/เข้าสู่ระบบทุกครั้ง (แม้ติดต่อหลังบ้านไม่ได้ ก็ไม่เปิดให้ใช้ฟรี)
       return;
     }
-    apply(); check(false); cloudInit();
+    apply(); check(false); cloudInit(); rvAsk();
     document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && me && Date.now() - (me.ts || 0) > 30 * 60e3) check(false); });
+  }
+  /* ---------- 21 ธ.ค. (v131): ชวนลูกค้าที่ใช้จริงเขียนรีวิว ----------
+     ขึ้นเฉพาะคนที่เข้าสู่ระบบ เปิดระบบนี้มาแล้ว 5 วันขึ้นไป (นับในเครื่อง) · กล่องเล็กมุมล่าง ปิดได้ ไม่บังงาน
+     ตอบแล้ว/ปิดแล้ว ไม่ถามซ้ำ 90 วัน · ไม่แตะข้อมูลระบบ ใช้คีย์ใหม่ edm_rv_d_<ระบบ> / edm_rv_ask_<ระบบ> */
+  function rvAsk() {
+    try {
+      var k = curSys(); if (!k || !me || !me.token || expired() || /^(practice)$/.test(k)) return;
+      var dk = "edm_rv_d_" + k, ak = "edm_rv_ask_" + k, today = new Date().toISOString().slice(0, 10);
+      var D = JSON.parse(localStorage.getItem(dk) || "[]"); if (D.indexOf(today) < 0) { D.push(today); D = D.slice(-10); localStorage.setItem(dk, JSON.stringify(D)); }
+      var last = Number(localStorage.getItem(ak) || 0); if (D.length < 5 || Date.now() - last < 90 * 864e5) return;
+      setTimeout(function () {
+        if (document.querySelector(".edm-rvask") || gate) return;
+        var n = SYS[k] ? SYS[k].n : "ระบบนี้", el = document.createElement("div"); el.className = "edm-rvask"; el.setAttribute("role", "status");
+        el.innerHTML = '<b>ใช้' + esc(n) + 'มาหลายวันแล้ว</b><span>ช่วยเล่าสั้น ๆ ว่าช่วยงานคุณได้แค่ไหน รีวิวของคุณช่วยร้านเล็ก ๆ อย่างเราได้มากค่ะ</span>' +
+          '<div><a class="edm-btn" href="' + BASE + 'review/?k=' + encodeURIComponent(k) + '" target="_blank" rel="noopener">เขียนรีวิว</a><button type="button" class="edm-link">ไว้ทีหลัง</button></div>';
+        var done = function () { try { localStorage.setItem(ak, String(Date.now())); } catch (e) {} el.remove(); };
+        el.querySelector("a").addEventListener("click", done); el.querySelector("button").onclick = done;
+        document.body.appendChild(el);
+      }, 20000);
+    } catch (e) {}
   }
   function prevGet() { try { return JSON.parse(localStorage.getItem("edm_sync_prev") || "null"); } catch (e) { return null; } }
   function prevRestore() {

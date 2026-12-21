@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เขียนรีวิว · Excel Data Master</title>
+<meta name="description" content="รีวิวการใช้งานระบบออนไลน์และเทมเพลตของ Excel Data Master ร้านตรวจทุกรีวิวก่อนแสดงบนเว็บ">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1B2F;--mut:#5E5E70;--pk:#E2466C;--tint:#FDEBF0;--line:#ECE7E9}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Thai",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+header{border-bottom:1px solid var(--line)}header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.w{max-width:640px;margin:0 auto;padding:0 20px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Anuphan;font-weight:700;font-size:18px}.brand img{width:36px;height:36px;border-radius:50%}
+header a.bk{color:var(--mut);text-decoration:none;font-size:14px}
+main{padding:44px 0 70px}h1{font-family:Anuphan;font-size:clamp(26px,6vw,36px);line-height:1.25;margin:0 0 10px}h1 em{font-style:normal;color:var(--pk)}
+.lead{color:var(--mut);margin:0 0 28px}
+label{display:block;font-weight:600;margin:0 0 8px}select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.box{margin-top:22px}.note{margin-top:30px;padding:16px 18px;background:#FAF8F9;border-radius:14px;color:var(--mut);font-size:14px}.note b{color:var(--ink)}
+.rvw .wb{background:var(--pk)!important;color:#fff!important}.rvw .send{background:var(--pk)!important}.rvw .by b{color:var(--pk)!important}
+</style></head><body>
+<header><div class="w"><a class="brand" href="/"><img src="/assets/shop/avatar.webp" alt="">Excel Data Master</a><a class="bk" href="/">กลับหน้าร้าน</a></div></header>
+<main><div class="w">
+<h1>เล่าให้ร้านฟังหน่อย <em>ใช้แล้วเป็นยังไง</em></h1>
+<p class="lead">รีวิวสั้น ๆ 1–2 ประโยคก็พอ ช่วยให้คนที่กำลังหาระบบตัดสินใจง่ายขึ้น และช่วยให้ร้านรู้ว่าควรปรับอะไรต่อ</p>
+<label for="k">รีวิวระบบไหน</label>
+<select id="k"><option value="bill">เปิดบิลออนไลน์</option><option value="stock">สต๊อกสินค้า</option><option value="account">บัญชีร้านค้า</option><option value="cafe">ร้านคาเฟ่ (POS)</option><option value="tamsang">ระบบร้านอาหารตามสั่ง</option><option value="hotel">โรงแรม / โฮมสเตย์</option><option value="resort">รีสอร์ท / บ้านพัก</option><option value="dorm">ระบบหอพัก / อพาร์ตเมนต์</option><option value="meet">ห้องประชุม / ให้เช่าอุปกรณ์</option><option value="payroll">คำนวณเงินเดือน</option><option value="time">ลงเวลา / ตอกบัตร</option><option value="todo">To-Do List ออนไลน์</option><option value="finance">การเงิน SME & ฟรีแลนซ์</option><option value="village">ระบบเก็บค่าส่วนกลางหมู่บ้าน</option><option value="rent">ระบบร้านเช่าชุด</option><option value="ranpang">ระบบบริหารร้านค้าออนไลน์ ร้านปัง</option><option value="orders">จัดการออเดอร์ร้านออนไลน์</option><option value="pos">POS ร้านค้าปลีก / มินิมาร์ท</option><option value="tech">จองช่าง / บริการถึงบ้าน</option><option value="salon">นัดหมาย ร้านเสริมสวย / สปา / คลินิก</option><option value="spend">บันทึกรายรับ-รายจ่าย (ใช้ง่าย)</option><option value="goals">ตั้งเป้าหมาย Smart Goal</option><option value="plan">Project Planner วางแผนโปรเจกต์ (Gantt Chart)</option><option value="pet">ร้านสัตว์เลี้ยง / คลินิกสัตว์</option><option value="loan">ติดตามค่างวด / สัญญาเช่าซื้อ</option><option value="daily">ติดตามยอดเก็บรายวัน</option><option value="form">แบบฟอร์มเอกสาร (ใบสำคัญจ่าย · ใบเบิก · ใบลา)</option><option value="biz">ระบบบริหารธุรกิจ (ลูกค้า · ขาย · งาน · บิล · การเงิน)</option><option value="lifeplan">EDM Planner 2027 (ชีวิต · ครอบครัว · ธุรกิจ)</option><option value="petbook">สมุดสุขภาพสัตว์เลี้ยง</option><option value="edmacc">ระบบบัญชี EDM (บัญชีครบชุด · ภาษี · 50 ทวิ)</option><option value="due">ติดตามวันครบกำหนด (สัญญา · ค้ำประกัน · ประกันภัย)</option><option value="att">เช็กชื่อพนักงาน มา ขาด ลา สาย</option><option value="hr">แดชบอร์ดวิเคราะห์เงินเดือน HR KPI</option><option value="sales">ระบบดูแลทีมขาย (เซลล์สูงสุด 10 คน)</option><option value="store">ระบบร้านค้า (บิล + สต๊อก + บัญชี)</option></select>
+<div class="box" id="box"></div>
+<div class="note"><b>รีวิวทุกข้อความเป็นของลูกค้าจริง</b> ร้านตรวจก่อนแสดงบนเว็บ ไม่แก้ข้อความ · ใส่อีเมลที่ใช้ซื้อ ระบบจะติดป้าย “ซื้อจริง” ให้ (อีเมลไม่แสดงบนเว็บ)</div>
+</div></main>
+<script>
+(function(){var M={shop:"store",book:"hotel"},q=(/[?&]k=([a-z]+)/.exec(location.search)||[])[1]||"",s=document.getElementById("k"),b=document.getElementById("box");
+q=M[q]||q;if(q&&s.querySelector('option[value="'+q+'"]'))s.value=q;
+function put(){var o=s.options[s.selectedIndex];b.innerHTML='<div data-rv="'+s.value+'" data-rvn="'+o.text.replace(/"/g,"")+'"></div>';if(window.EDM_RV)EDM_RV.scan(b)}
+s.onchange=put;put();
+var t=setInterval(function(){var w=b.querySelector(".wb");if(w){clearInterval(t);w.click()}},300);setTimeout(function(){clearInterval(t)},8000)})();
+</script>
+<script src="/assets/track.js?v=6" defer></script>
+<script src="/assets/reviews.js?v=6" defer></script>
+</body></html>
