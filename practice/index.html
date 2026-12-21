@@ -453,6 +453,12 @@ let S={lv:1,cur:0,fx:{},tries:{},done:{},shown:{},fb:{},fbk:{},pts:0};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.done)S=Object.assign(S,o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
 const API='https://script.google.com/macros/s/AKfycbylmvweKvqw7t8snmpWOFm3Gr6TlN4eKZYX5_CCM_MUvwcgROoNkzwBdVb0DPb2Sqi4/exec';
+/* MEM_ON=false: หลังบ้านยังไม่มีสินค้า practice → ปุ่มสมัคร/ซื้อพาไปทัก LINE ร้านแทน · เปิดเมื่อหลังบ้าน v60 Deploy แล้ว */
+const MEM_ON=false;
+document.addEventListener('click',ev=>{if(MEM_ON)return;const a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');let m='';
+ if(/sys=practice/.test(h))m=/plan=y/.test(h)?'สมัครสมาชิกเรียนออนไลน์ ฝึก Excel รายปี 1,490 บาท':'สมัครสมาชิกเรียนออนไลน์ ฝึก Excel รายเดือน 199 บาท';
+ else if(/^\/practice\/member\/\?start=signup/.test(h))m='ขอทดลองสมาชิกเรียนออนไลน์ ฝึก Excel ฟรี 7 วัน';
+ if(!m)return;ev.preventDefault();window.open('https://line.me/R/oaMessage/@856tvnxs/?'+encodeURIComponent(m),'_blank','noopener')},true);
 function memInfo(){let me=null;try{me=JSON.parse(sessionStorage.getItem('edm_member')||'null');if(!me){const r=JSON.parse(localStorage.getItem('edm_member_rm')||'null');if(r&&r.u&&r.u.paid&&r.u.token&&Date.now()-(r.t||0)<30*864e5)me=r.u}}catch(e){}
  if(!me||!me.token)return null;const raw=me.sys;let ok=false;if(raw!=null&&raw!=='')ok=String(Array.isArray(raw)?raw.join(','):raw).toLowerCase().split(/[\s,|]+/).includes('practice');
  let exp=Number(me.exp)||0;if(me.sx&&me.sx.practice)exp=Number(me.sx.practice)||exp;return{me,ok,exp,act:ok&&exp>Date.now(),tri:me.status==='ทดลองใช้'&&!me.paid}}
