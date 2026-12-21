@@ -303,7 +303,8 @@ const keep=()=>{caret=[fxEl.selectionStart??fxEl.value.length,fxEl.selectionEnd?
 ['keyup','click','select','focus'].forEach(t=>fxEl.addEventListener(t,keep));
 function ins(k){const f=fxEl;let[a,b]=caret||[f.value.length,f.value.length];lastIns=null;
   if(k==='CLR'){f.value='';a=b=0;k=''}else if(k==='⌫'){if(a===b&&a>0)a--;k=''}
-  f.value=f.value.slice(0,a)+k+f.value.slice(b);const p=a+k.length;caret=[p,p];f.focus();try{f.setSelectionRange(p,p)}catch(e){}S.fx[S.cur]=f.value;save()}
+  else if(!f.value.trim()&&k!=='='){f.value='=';a=b=1}
+  f.value=f.value.slice(0,a)+k+f.value.slice(b);const p=a+k.length;caret=[p,p];if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)){f.focus();try{f.setSelectionRange(p,p)}catch(e){}}S.fx[S.cur]=f.value;save()}
 function go(i){S.fx[S.cur]=fxEl.value;S.cur=i;S.lv=EX[i].l;caret=null;lastIns=null;save();render()}
 const rc=a=>[a.charCodeAt(0),+a.slice(1)];
 function rangeTxt(a,b){if(a===b)return a;const[c1,r1]=rc(a),[c2,r2]=rc(b);return String.fromCharCode(Math.min(c1,c2))+Math.min(r1,r2)+':'+String.fromCharCode(Math.max(c1,c2))+Math.max(r1,r2)}
