@@ -32,7 +32,7 @@ p{color:var(--mut);margin:6px 0}
   let done=false;
   function tick(){
     const M=window.EDM_MEMBER,me=M&&M.me;if(done||!me||!me.token)return;
-    if(!M.allowed('practice'))return;
+    if(!String(me.sys||'').toLowerCase().split(/[\s,|]+/).includes('practice'))return;
     let exp=Number(me.exp)||0;if(me.sx&&me.sx.practice)exp=Number(me.sx.practice)||exp;if(exp<=Date.now())return;
     done=true;const tri=me.status==='ทดลองใช้'&&!me.paid;
     st.innerHTML='<h1 class="ok">'+(tri?'เริ่มทดลองสมาชิกแล้ว':'คุณเป็นสมาชิกแล้ว')+'</h1><p>ปลดล็อกทุกข้อถึง '+thD(exp)+'</p><a class="btn" href="/practice/">ไปฝึกต่อ</a>';
