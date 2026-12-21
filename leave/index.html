@@ -188,12 +188,13 @@ function grouped(list){const o=[],g={};list.forEach(e=>{const d=e.dept||'ไม�
 const depts=()=>[...new Set(S.emps.map(e=>e.dept||'ไม่ระบุแผนก'))];
 const dcol=d=>DCOL[Math.max(0,depts().indexOf(d||'ไม่ระบุแผนก'))%DCOL.length];
 const av=e=>'<span class="av" style="background:'+dcol(e.dept)+'">'+esc((e.name||'?').replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/,'').slice(0,1))+'</span>';
+function dd(c,p,u){c=r2(c);p=r2(p);if(!c&&!p)return '<small>ไม่มีเลย</small>';const d=r2(c-p);if(!d)return '<small>เท่ากับเดือนก่อน</small>';return '<small><em class="'+(d>0?'dn':'up')+'">'+(d>0?'▲':'▼')+' '+fd(Math.abs(d))+' '+u+'</em> จากเดือนก่อน</small>'}
 function delta(c,p,inv){if(!p&&!c)return '<small>ไม่มีเลย</small>';if(!p)return '<small>เดือนก่อนไม่มี</small>';const d=(c-p)/p*100,up=d>=0;return '<small><em class="'+((up?!inv:inv)?'dn':'up')+'">'+(up?'▲':'▼')+' '+Math.abs(d).toFixed(0)+'%</em> เทียบเดือนก่อน</small>'}
 
 /* ---------- กราฟ SVG (แบบเดียวกับแดชบอร์ด HR) ---------- */
 function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
 function stackBars(labels,series,opt){const W=520,H=250,l=36,r=10,t=24,b=28,iw=W-l-r,ih=H-t-b,n=labels.length,tot=labels.map((_,i)=>series.reduce((s,x)=>s+x.v[i],0)),mx=niceMax(Math.max(...tot,1)),bw=iw/n*.6;
- let g='';for(let i=0;i<=4;i++){const y=t+ih-ih*i/4;g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="#EEF1F5"/><text x="'+(l-6)+'" y="'+(y+4)+'" text-anchor="end">'+fd(r2(mx*i/4))+'</text>'}
+ let g='';for(let i=0;i<=5;i++){const y=t+ih-ih*i/5;g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="#EEF1F5"/><text x="'+(l-6)+'" y="'+(y+4)+'" text-anchor="end">'+fd(r2(mx*i/5))+'</text>'}
  labels.forEach((lb,i)=>{const cx=l+iw/n*(i+.5);let y=t+ih;
   if(opt.sel===i)g+='<rect x="'+(cx-iw/n/2+2)+'" y="'+t+'" width="'+(iw/n-4)+'" height="'+ih+'" rx="8" fill="#EAF1FD"/>';
   series.forEach(s=>{const h=ih*s.v[i]/mx;if(h>0){y-=h;g+='<rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+s.c+'"/>'}});
@@ -223,14 +224,14 @@ function vDash(){
  const L=activeEmps(),m=ui.m,q=S.cfg.q;
  let h=hero('ข้อมูลเดือน'+MN[m]+' '+S.cfg.year+' · พนักงาน '+L.length+' คน');
  if(!L.length)return h+noEmp();
- const mo=mm=>{const v={sick:0,pers:0,vac:0,mat:0,abs:0,lc:0,late:0,ppl:0};if(mm<0)return v;L.forEach(e=>{const a=agg(e,mm,mm),D=a.D;v.sick+=a.sick/D;v.pers+=a.pers/D;v.vac+=a.vac/D;v.mat+=a.mat;v.abs+=a.abs;v.lc+=a.lc;v.late+=a.late;if(a.sick||a.pers||a.vac||a.mat||a.abs)v.ppl++});v.t=v.sick+v.pers+v.vac+v.mat;return v};
+ const mo=mm=>{const v={sick:0,pers:0,vac:0,mat:0,abs:0,lc:0,late:0,ppl:0};if(mm<0)return v;L.forEach(e=>{const a=agg(e,mm,mm),D=a.D;v.sick+=a.sick/D;v.pers+=a.pers/D;v.vac+=a.vac/D;v.mat+=a.mat;v.abs+=a.abs;v.lc+=a.lc;v.late+=a.late;if(a.sick||a.pers||a.vac||a.mat||a.abs)v.ppl++});v.t=v.sick+v.pers+v.vac+v.mat+v.abs;return v};
  const C=mo(m),Pv=mo(m-1),Y=L.map(e=>[e,agg(e,11)]),W=Y.filter(x=>x[1].flags.length||x[1].near.length);
  const K=(c,ic,lab,val,d)=>'<div class="kpi" style="--k:'+c+'"><div class="ic">'+ic+'</div><span>'+lab+'</span><b>'+val+'</b>'+d+'</div>';
- h+='<div class="kpis">'+K('#2F6FDE',IC.cal,'วันลาทั้งหมด',fd(r2(C.t))+' วัน',m?delta(C.t,Pv.t,1):'<small>'+C.ppl+' คนที่ลา</small>')
-  +K(CL.sick,IC.sick,'ลาป่วย',fd(r2(C.sick))+' วัน',m?delta(C.sick,Pv.sick,1):'')
-  +K(CL.pers,IC.pers,'ลากิจ',fd(r2(C.pers))+' วัน',m?delta(C.pers,Pv.pers,1):'')
-  +K(CL.vac,IC.vac,'ลาพักร้อน',fd(r2(C.vac))+' วัน',m?delta(C.vac,Pv.vac,1):'')
-  +K(CL.late,IC.late,'มาสาย',C.lc+' ครั้ง','<small>รวม '+Math.round(C.late)+' นาที</small>')
+ h+='<div class="kpis">'+K('#2F6FDE',IC.cal,'วันลา + ขาดงาน',fd(r2(C.t))+' วัน','<small>'+C.ppl+' คนที่ลาหรือขาด</small>')
+  +K(CL.sick,IC.sick,'ลาป่วย',fd(r2(C.sick))+' วัน',m?dd(C.sick,Pv.sick,'วัน'):'')
+  +K(CL.pers,IC.pers,'ลากิจ',fd(r2(C.pers))+' วัน',m?dd(C.pers,Pv.pers,'วัน'):'')
+  +K(CL.vac,IC.vac,'ลาพักร้อน',fd(r2(C.vac))+' วัน',m?dd(C.vac,Pv.vac,'วัน'):'')
+  +K(CL.late,IC.late,'มาสาย',C.lc+' ครั้ง',(m?dd(C.lc,Pv.lc,'ครั้ง'):'<small>รวม '+Math.round(C.late)+' นาที</small>'))
   +K(W.length?CL.abs:'#22A06B',IC.alert,'ต้องจับตา',W.length+' คน','<small>'+(W.length?'เกินหรือใกล้เกินสิทธิ์':'ทุกคนอยู่ในสิทธิ์')+'</small>')+'</div>';
  /* กราฟ */
  const ser=[{k:'sick',c:CL.sick,v:[]},{k:'pers',c:CL.pers,v:[]},{k:'vac',c:CL.vac,v:[]},{k:'mat',c:CL.mat,v:[]},{k:'abs',c:CL.abs,v:[]}];
