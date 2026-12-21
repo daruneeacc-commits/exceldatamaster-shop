@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สั่งซื้อ · Excel Data Master</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1B2F;--mut:#5E5E70;--pk:#E2466C;--tint:#FDEBF0;--line:#ECE7E9;--ok:#0F7B4B}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Thai",system-ui,sans-serif;color:var(--ink);background:#FBFAFA;line-height:1.6}
+header{border-bottom:1px solid var(--line);background:#fff}header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.w{max-width:960px;margin:0 auto;padding:0 20px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Anuphan;font-weight:700;font-size:18px}.brand img{width:36px;height:36px;border-radius:50%}
+.lock{display:flex;align-items:center;gap:6px;color:var(--ok);font-size:14px;font-weight:600}.lock svg{width:16px;height:16px}
+main{padding:36px 0 70px}h1{font-family:Anuphan;font-size:clamp(24px,5vw,34px);line-height:1.25;margin:0 0 6px}.lead{color:var(--mut);margin:0 0 24px}
+.g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:'a b' 'c b';gap:20px;align-items:start}.ca{grid-area:a}.cb{grid-area:b;position:sticky;top:16px}.cc{grid-area:c}
+.c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.c h2{font-family:Anuphan;font-size:18px;margin:0 0 14px}.st{display:flex;align-items:center;gap:10px}.st i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--pk);display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.pl button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;font:inherit;cursor:pointer;color:var(--ink)}.pl button b{display:block;font-size:17px}.pl button span{color:var(--mut);font-size:13px}.pl button.on{border-color:var(--pk);background:#FFF7F9}
+.sum{border-top:1px dashed var(--line);margin-top:6px;padding-top:12px}.row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.row.t{font-weight:700;font-size:19px}.row.t b{color:var(--pk)}
+.qr{text-align:center}.qr .img{width:220px;max-width:100%;aspect-ratio:1;margin:6px auto 10px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;overflow:hidden;background:#fff}.qr .img img,.qr .img svg{width:100%;height:100%}
+.qr .py{font-size:14px;color:var(--mut)}.qr .py b{color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}input[type=email],input[type=text]{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px}
+.file{display:flex;align-items:center;gap:12px;border:1.5px dashed #D9CFD3;border-radius:14px;padding:14px;cursor:pointer;background:#FFFCFD}.file img{width:56px;height:56px;object-fit:cover;border-radius:8px;display:none}.file input{display:none}.file span{color:var(--mut);font-size:14px}
+.go{width:100%;height:52px;border:0;border-radius:14px;background:var(--pk);color:#fff;font:inherit;font-weight:700;font-size:17px;margin-top:18px;cursor:pointer}.go:disabled{opacity:.55;cursor:default}
+.msg{margin-top:12px;font-size:14px}.msg.err{color:#B4232F}
+.tr{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:#4A4A5E}.tr li{display:flex;gap:8px}.tr li:before{content:"✓";color:var(--pk);font-weight:700}
+.alt{margin-top:14px;font-size:13.5px;color:var(--mut);text-align:center}.alt a{color:var(--mut)}
+.done{text-align:center;padding:36px 22px}.done h2{font-size:24px}.done .ck{width:64px;height:64px;border-radius:50%;background:#E7F5EE;color:var(--ok);display:grid;place-items:center;margin:0 auto 12px;font-size:32px}
+.line{display:inline-flex;align-items:center;gap:8px;background:#06C755;color:#fff;text-decoration:none;border-radius:12px;padding:10px 16px;font-weight:600;margin-top:10px}
+.sk{color:var(--mut);padding:30px 0;text-align:center}
+@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr);grid-template-areas:'a' 'b' 'c'}.cb{position:static}main{padding-top:24px}}
+</style></head><body>
+<header><div class="w"><a class="brand" href="/"><img src="/assets/shop/avatar.webp" alt="">Excel Data Master</a><span class="lock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>สั่งซื้อในเว็บร้าน</span></div></header>
+<main><div class="w" id="app"><p class="sk">กำลังโหลดรายการสั่งซื้อ…</p></div></main>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbylmvweKvqw7t8snmpWOFm3Gr6TlN4eKZYX5_CCM_MUvwcgROoNkzwBdVb0DPb2Sqi4/exec";
+var Q=new URLSearchParams(location.search),S={sys:Q.get("sys")||"shop",pick:Q.get("pick")||"",plan:Q.get("plan")==="y"?"y":"m",info:null,slip:"",busy:false};
+var app=document.getElementById("app");
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(n){return Number(n||0).toLocaleString("th-TH")}
+function oldUrl(){return API+"?buy=1&sys="+encodeURIComponent(S.sys)+(S.pick?"&pick="+encodeURIComponent(S.pick):"")+"&plan="+S.plan}
+function fallback(){app.innerHTML='<div class="c done"><h2>ขออภัย หน้านี้ยังเปิดไม่ได้ตอนนี้</h2><p class="lead">สั่งซื้อผ่านหน้าสั่งซื้อเดิมของร้านได้ตามปกติ หรือทักแชทให้ร้านช่วย</p><a class="go" style="display:inline-block;width:auto;padding:13px 22px;text-decoration:none" href="'+esc(oldUrl())+'">ไปหน้าสั่งซื้อเดิม</a><br><a class="line" href="https://line.me/R/ti/p/%40856tvnxs" target="_blank" rel="noopener">ทักแชท LINE ร้าน</a></div>'}
+function load(){
+  S.info=null;
+  fetch(API+"?a=buyinfo&sys="+encodeURIComponent(S.sys)+"&plan="+S.plan+(S.pick?"&pick="+encodeURIComponent(S.pick):"")).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok||!j.amt){fallback();return}S.info=j;draw();
+  }).catch(fallback);
+}
+function draw(){
+  var j=S.info,n=(j.items||[]).map(function(x){return esc(x.n)}).join(" + ")||esc(j.name||S.sys);
+  app.innerHTML='<h1>สั่งซื้อ '+n+'</h1><p class="lead">โอนตามยอด แนบสลิป ร้านตรวจแล้วเปิดใช้งานให้ทางอีเมล</p>'+
+  '<div class="g"><div class="c ca"><div class="st"><i>1</i><h2 style="margin:0">เลือกแบบ</h2></div><div class="pl" style="margin-top:14px">'+
+  '<button type="button" data-p="m" class="'+(S.plan==="m"?"on":"")+'"><b>รายเดือน</b><span>ใช้ 30 วัน</span></button>'+
+  '<button type="button" data-p="y" class="'+(S.plan==="y"?"on":"")+'"><b>รายปี</b><span>ใช้ 365 วัน คุ้มกว่า</span></button></div>'+
+  '<div class="sum"><div class="row"><span>'+n+'</span><span>'+(S.plan==="y"?"รายปี":"รายเดือน")+'</span></div>'+(j.days?'<div class="row"><span>ระยะเวลาใช้งาน</span><span>'+fmt(j.days)+' วัน</span></div>':'')+
+  '<div class="row t"><span>ยอดโอน</span><b>'+fmt(j.amt)+' บาท</b></div></div></div>'+
+  '<div class="c cc"><div class="st"><i>3</i><h2 style="margin:0">กรอกอีเมลและแนบสลิป</h2></div>'+
+  '<label for="em">อีเมลที่ใช้เข้าระบบ</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com" value="'+esc(Q.get("e")||"")+'">'+
+  '<label for="nm">ชื่อร้าน / ชื่อของคุณ (ไม่บังคับ)</label><input id="nm" type="text" autocomplete="name">'+
+  '<label>สลิปโอนเงิน</label><label class="file" for="sl" style="margin:0"><img id="pv" alt=""><span id="slt">แตะเพื่อเลือกรูปสลิป</span><input id="sl" type="file" accept="image/*"></label>'+
+  '<button class="go" id="go" type="button">ส่งสลิปให้ร้านตรวจ</button><div class="msg" id="msg"></div>'+
+  '<p class="alt">มีปัญหา? <a href="'+esc(oldUrl())+'">สั่งผ่านหน้าสั่งซื้อเดิม</a> หรือ <a href="https://line.me/R/ti/p/%40856tvnxs" target="_blank" rel="noopener">ทักแชท LINE</a></p></div>'+
+  '<div class="c qr cb"><div class="st" style="justify-content:center"><i>2</i><h2 style="margin:0">สแกนจ่ายพร้อมเพย์</h2></div><div class="img">'+(j.qr?(/^<svg/.test(j.qr)?j.qr:'<img alt="QR พร้อมเพย์" src="'+esc(j.qr)+'">'):'')+'</div>'+
+  '<div class="py">ชื่อบัญชีผู้รับเงิน<br><b>'+esc(j.payee||"")+'</b></div><div class="row t" style="justify-content:center;gap:8px"><span>ยอด</span><b>'+fmt(j.amt)+' บาท</b></div>'+
+  '<ul class="tr"><li>ชื่อผู้รับเงินต้องตรงกับด้านบน ถ้าไม่ตรงอย่าโอน</li><li>ไม่ตัดบัตร ไม่ต่ออายุอัตโนมัติ ไม่ผูกสัญญา</li><li>ร้านตรวจสลิปแล้วเปิดใช้งาน แจ้งทางอีเมล</li><li>ข้อมูลที่กรอกไว้ตอนทดลองใช้ยังอยู่ครบ</li></ul></div></div>';
+  app.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){if(S.busy)return;S.plan=b.getAttribute("data-p");app.innerHTML='<p class="sk">กำลังคิดยอด…</p>';load()}});
+  document.getElementById("sl").onchange=function(){var f=this.files[0];if(!f)return;shrink(f,function(d){S.slip=d;var p=document.getElementById("pv");p.src=d;p.style.display="block";document.getElementById("slt").textContent=f.name})};
+  document.getElementById("go").onclick=send;
+}
+function shrink(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.82))};im.src=r.result};r.readAsDataURL(f)}
+function send(){
+  var m=document.getElementById("msg"),em=document.getElementById("em").value.trim(),b=document.getElementById("go");
+  m.className="msg err";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent="ใส่อีเมลให้ถูกต้องก่อนนะคะ";return}
+  if(!S.slip){m.textContent="แนบรูปสลิปก่อนนะคะ";return}
+  if(S.busy)return;S.busy=true;b.disabled=true;b.textContent="กำลังส่ง…";m.className="msg";m.textContent="";
+  fetch(API,{method:"POST",body:JSON.stringify({a:"buysend",sys:S.sys,pick:S.pick,plan:S.plan,amt:S.info.amt,email:em,name:document.getElementById("nm").value.trim(),slip:S.slip})}).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok)throw new Error(j&&j.msg||"ส่งไม่สำเร็จ");
+    app.innerHTML='<div class="c done"><div class="ck">✓</div><h2>ร้านได้รับสลิปแล้ว</h2><p class="lead">'+esc(j.msg||"ร้านจะตรวจและเปิดใช้งานให้ แจ้งผลทางอีเมล")+'<br>อีเมล <b>'+esc(em)+'</b></p><a class="line" href="https://line.me/R/ti/p/%40856tvnxs" target="_blank" rel="noopener">แจ้งร้านทาง LINE ให้ตรวจเร็วขึ้น</a><p class="alt"><a href="/">กลับหน้าร้าน</a></p></div>';
+  }).catch(function(e){S.busy=false;b.disabled=false;b.textContent="ส่งสลิปให้ร้านตรวจ";m.className="msg err";m.innerHTML=esc(e.message||"ส่งไม่สำเร็จ")+' · ลองอีกครั้ง หรือ <a href="'+esc(oldUrl())+'">สั่งผ่านหน้าเดิม</a>'});
+}
+load();
+})();
+</script>
+<script src="/assets/track.js?v=6" defer></script>
+</body></html>
