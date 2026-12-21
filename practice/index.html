@@ -95,11 +95,121 @@ main{padding-top:10px;gap:12px}.task{padding:12px 14px}.task h2{font-size:20px}
 .tp a b{display:block;font-family:Anuphan,sans-serif}.tp a span{color:#4c6555;font-size:14px}
 @media(max-width:700px){.site .w{height:56px}.homeb{padding:8px 12px;font-size:14px}} @media(max-width:700px){.hero{padding:0 16px 14px}.hero h1{font-size:26px}.hero p{font-size:15px} .nums{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.nums button{flex:none} main{padding-top:10px;gap:12px}.task{padding:12px 14px}.task h2{font-size:20px} .wb{overflow:clip;display:flex;flex-direction:column}.fx{position:sticky;top:56px;z-index:4;order:1}.keys{order:2;flex-wrap:nowrap;overflow-x:auto}.keys button{flex:none}.keys .tip{display:none}.grid{order:3}.fb{order:4} #fx{flex:1 1 150px}.go{padding:8px 14px}} 
 footer{text-align:center;color:#4c6555;padding:26px 18px;border-top:1px solid #dcefe3;font-size:14px}
+
+/* 2026-12-21 ปรับหน้าตา: ธีมกุหลาบตามหน้าแรก */
+:root{--r:#E2466C;--rd:#B8264B;--rs:#FFF0F3;--rl:#F7C9D4;--ink:#1F1A1C;--mut:#6B6266;--line:#E6DDE0;--hd:#F7F4F5;--soft:#FFF0F3;--g:#E2466C;--gd:#B8264B;--pink:#E2466C;--pinks:#FFF0F3;--xl:#1E7145;--ok:#1E7145;--oks:#E8F5EC}
+body{font-family:Anuphan,"IBM Plex Sans Thai",system-ui,sans-serif;background:#fff}
+.site{border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+.site .brand{color:var(--ink);font-weight:600}
+.sn{display:flex;align-items:center;gap:22px}.sn a{color:var(--mut);text-decoration:none;font-size:15px}.sn a:hover{color:var(--ink)}
+.homeb,.sn a.homeb{background:var(--ink);color:#fff;padding:8px 18px;font-weight:600}
+.homeb:hover{background:#000;color:#fff}
+.hero{background:linear-gradient(180deg,#FFF5F7 0%,#fff 100%);color:var(--ink);padding:44px 18px 36px;border-bottom:1px solid var(--line)}
+.hw{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero .eb{display:inline-block;margin:0 0 14px;color:var(--rd);background:#fff;border:1px solid var(--rl);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.12;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--r)}
+.hero .sub{margin:0 0 22px;max-width:46ch;color:var(--mut);font-size:17px;opacity:1}
+.stats{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-bottom:20px}
+.stats>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:104px}
+.stats b{display:block;font-size:24px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mut)}
+.stats .pg{flex:1 1 200px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.pgt b{display:inline;font-size:13px;color:var(--rd)}
+.pg i,.tabs i{display:block;height:8px;border-radius:99px;background:#F3E8EB;overflow:hidden}
+.pg s,.tabs s{display:block;height:100%;width:0;background:var(--r);border-radius:99px;text-decoration:none;transition:width .4s}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:10px 26px;border-radius:999px;background:var(--r);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(226,70,108,.28)}
+.cta:hover{background:var(--rd)}
+.demo{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(31,26,28,.08);overflow:hidden;position:relative;font-size:14px}
+.dbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--hd)}
+.dbar span{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 10px;font-weight:600}
+.dbar i{color:var(--xl);font-weight:700}
+.dbar code{flex:1;background:#fff;border:1.5px solid var(--xl);border-radius:6px;padding:4px 10px;font:14px Consolas,monospace}
+.demo table{font-size:14px}.demo th{width:34px;padding:3px}.demo td{height:34px;padding:5px 10px;min-width:0}
+.demo td.h{font-weight:600}.demo td.r{text-align:right;font-variant-numeric:tabular-nums}
+.demo td.ok{background:var(--oks);box-shadow:inset 0 0 0 2px var(--xl);font-weight:700;color:var(--xl)}
+.hero div{max-width:none;margin:0}.hero .hw{max-width:1240px;margin:0 auto}.hero .stats{margin-bottom:24px}
+@media(max-width:700px){.hero .stats{margin-bottom:0}}
+.tick{display:inline-block;margin:12px;background:var(--xl);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;box-shadow:0 6px 16px rgba(30,113,69,.3)}
+.tabs{padding-top:28px;gap:12px}
+.tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:230px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);text-align:left}
+.tabs button span{font-weight:600}
+.tabs button i{width:100%}
+.tabs button[aria-current=true]{border-color:var(--r);background:var(--rs);box-shadow:0 0 0 1px var(--r) inset}
+.nums{padding-top:16px;gap:8px}
+.nums button{min-width:42px;min-height:42px;border-radius:12px;border:1px solid var(--line);font-weight:600;color:var(--mut);transition:transform .1s}
+.nums button:hover{border-color:var(--r);color:var(--ink)}
+.nums button.done{background:var(--oks);border-color:#BFE3CB;color:var(--ok)}
+.nums button[aria-current=true]{outline:0;background:var(--r);border-color:var(--r);color:#fff}
+main{padding-top:22px;gap:24px;scroll-margin-top:70px}
+.task{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;position:relative;overflow:hidden}
+.task:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--r)}
+.task .n{font-size:14px}
+.task h2{font-size:26px;font-weight:700}
+.task .fn{background:var(--rs);color:var(--rd);border:1px solid var(--rl);border-radius:999px;padding:2px 12px;font-weight:600}
+.task p{font-size:17px}
+.task p.n{font-size:14px;background:var(--hd);border-radius:10px;padding:8px 12px}
+.wb{border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px rgba(31,26,28,.06)}
+.fx{background:var(--hd);border-bottom:1px solid var(--line)}
+.fx label{color:var(--xl)}
+#fx{border:1.5px solid var(--line);border-radius:10px}
+#fx:focus{border-color:var(--xl);outline:3px solid rgba(30,113,69,.15);outline-offset:0}
+.go{background:var(--r);border-radius:999px;padding:8px 22px}.go:hover{background:var(--rd)}
+.keys{background:#fff;border-bottom:1px solid var(--line);gap:6px}
+.keys button{min-height:44px;min-width:48px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.keys button:hover{border-color:var(--r);background:var(--rs)}
+.keys button[data-k$="("]:not([data-k="("]){background:var(--rs);border-color:var(--rl)}
+.keys button[data-k$="("]:not([data-k="("]) b{color:var(--rd)}
+th{background:var(--hd);border-color:#E3E3E3;color:#6F6F6F}
+td{border-color:#E3E3E3}
+td.sel{background:#E8F5EC;box-shadow:inset 0 0 0 2px var(--xl)}
+td.tg{background:var(--rs);outline:2px dashed var(--r)}
+td.tg.ok{background:var(--oks);outline:2px solid var(--xl);color:var(--xl);font-weight:700}
+.fb{border-top:1px solid var(--line);font-size:16px}
+.fb.ok{background:var(--oks);color:var(--ok)}
+.fb.no{background:var(--rs);color:var(--ink)}
+.fb.no b{color:var(--rd)}
+.fb .ghost{border-radius:999px;font-weight:600}
+.fb.ok .ghost#nx{background:var(--xl);border-color:var(--xl);color:#fff}
+.note{text-align:center}
+.lock{background:linear-gradient(135deg,#FFF5F7,#fff);border:1px solid var(--rl);border-radius:18px;padding:24px 26px}
+.lock h2{font-weight:700}
+.seo h2{font-weight:700}
+.tp a{border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);transition:border-color .15s,transform .15s}
+.tp a:hover{border-color:var(--r);transform:translateY(-2px)}
+.tp a b{color:var(--ink)}.tp a span{color:var(--mut)}
+.seo a{color:var(--rd)}
+footer{border-top:1px solid var(--line);color:var(--mut)}footer a{color:var(--rd)}
+@media(max-width:900px){.hw{grid-template-columns:1fr;gap:22px}.demo{display:none}}
+@media(max-width:700px){.sn a:not(.homeb){display:none}
+.hero{padding:22px 16px 20px}.hero h1{font-size:30px}.hero .sub{font-size:15px;margin-bottom:14px}.hero .eb{font-size:13px;margin-bottom:10px}
+.stats{gap:8px;margin-bottom:14px}.stats>div{padding:8px 12px;min-width:84px}.stats b{font-size:20px}.stats .pg{flex-basis:100%}
+.cta{display:none}
+.tabs{padding-top:14px;flex-wrap:nowrap;overflow-x:auto}.tabs button{min-width:200px;flex:none;padding:10px 14px}
+.task:before{width:4px}.task h2{font-size:21px}.task p{font-size:16px}}
 </style>
 </head>
 <body>
-<header class="site"><div class="w"><a class="brand" href="/"><img src="/assets/logo.jpg" alt="">Excel Data Master</a><a class="homeb" href="/">🏠 กลับหน้าร้าน</a></div></header>
-<section class="hero"><div><h1>ฝึกสูตร Excel ฟรี พิมพ์เอง ตรวจทันที</h1><p>แบบฝึกหัดจากงานจริงในออฟฟิศ พิมพ์สูตรในตารางหน้าตาเหมือน Excel ผิดมีคำใบ้ ถูกได้คะแนน ไม่ต้องสมัคร</p><p style="margin-top:8px"><span class="pts" id="pts">0 คะแนน</span></p></div></section>
+<header class="site"><div class="w"><a class="brand" href="/"><img src="/assets/logo.jpg" alt="">Excel Data Master</a><nav class="sn"><a href="#app">เริ่มฝึก</a><a href="#topics">เลือกตามสูตร</a><a class="homeb" href="/">หน้าร้าน</a></nav></div></header>
+<section class="hero"><div class="hw"><div class="hl">
+<p class="eb">ฝึกฟรี · ไม่ต้องสมัคร · ภาษาไทย</p>
+<h1>ฝึกสูตร Excel<br><em>แบบลงมือทำจริง</em></h1>
+<p class="sub">โจทย์จากงานจริงในออฟฟิศ พิมพ์สูตรลงตารางที่หน้าตาเหมือน Excel ระบบตรวจให้ทันที ผิดมีคำใบ้ ถูกได้คะแนน</p>
+<div class="stats"><div><b id="stP">0</b><span>คะแนน</span></div><div><b id="stD">0/32</b><span>ข้อที่ทำแล้ว</span></div><div class="pg"><span class="pgt">ความคืบหน้า <b id="stR">0%</b></span><i><s id="stB"></s></i></div></div>
+<span class="pts" id="pts" hidden>0 คะแนน</span>
+<a class="cta" href="#app">เริ่มทำข้อถัดไป</a>
+</div>
+<div class="demo" aria-hidden="true"><div class="dbar"><span>D7</span><i>fx</i><code>=SUM(D2:D6)</code></div>
+<table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><th>1</th><td class="h">วันที่</td><td class="h">สาขา</td><td class="h">บิล</td><td class="h">ยอดขาย</td></tr>
+<tr><th>2</th><td>1 ธ.ค.</td><td>สยาม</td><td>12</td><td class="r">4,250</td></tr>
+<tr><th>3</th><td>2 ธ.ค.</td><td>บางนา</td><td>9</td><td class="r">3,180</td></tr>
+<tr><th>4</th><td>3 ธ.ค.</td><td>สยาม</td><td>15</td><td class="r">5,020</td></tr>
+<tr><th>5</th><td>4 ธ.ค.</td><td>รังสิต</td><td>7</td><td class="r">2,640</td></tr>
+<tr><th>6</th><td>5 ธ.ค.</td><td>บางนา</td><td>11</td><td class="r">3,910</td></tr>
+<tr><th>7</th><td colspan="3" class="h">รวม</td><td class="r ok">19,000</td></tr></table>
+<div class="tick">ถูกต้อง +10 คะแนน</div></div>
+</div></section>
 <nav class="tabs" id="lvs"></nav><nav class="nums" id="nums" aria-label="เลือกข้อ"></nav>
 <main id="app">
 <section class="task" id="task"></section>
@@ -121,7 +231,7 @@ footer{text-align:center;color:#4c6555;padding:26px 18px;border-top:1px solid #d
 <ul><li>พนักงานบัญชี จัดซื้อ HR ธุรการ ที่ใช้ Excel ทุกวันแต่ยังใช้สูตรไม่คล่อง</li><li>คนหางานที่ต้องสอบ Excel ตอนสมัครงาน</li><li>นักศึกษาสายบัญชี บริหาร โลจิสติกส์</li><li>เจ้าของร้านที่อยากทำตารางรายรับรายจ่ายและสต๊อกเอง</li></ul>
 <h2>วิธีใช้</h2>
 <p>เลือกข้อ อ่านโจทย์ แล้วพิมพ์สูตรในช่อง fx หรือแตะเซลล์ในตารางเพื่อใส่ชื่อเซลล์ ลากผ่านหลายเซลล์เพื่อใส่ช่วง ใช้ปุ่มด้านบนตารางใส่เครื่องหมายต่างๆ เช่น * คูณ / หาร $ ล็อกเซลล์ แล้วกดตรวจคำตอบ ทำถูกครั้งแรกได้ 10 คะแนน ถ้าต้องดูคำใบ้ได้ 5 คะแนน ทำผิดสองครั้งจะดูเฉลยได้</p>
-<h2>เลือกฝึกตามสูตร</h2>
+<h2 id="topics">เลือกฝึกตามสูตร</h2>
 <div class="tp"><a href="/practice/sum/"><b>สูตร SUM รวมยอดขาย</b><span>รวมยอดขายหลายวัน ค่าใช้จ่ายทั้งเดือน หรือยอดทั้งตารา…</span></a><a href="/practice/average/"><b>สูตร AVERAGE หาค่าเฉลี่ย</b><span>หาคะแนนเฉลี่ยของนักเรียน ยอดขายเฉลี่ยต่อวัน หรือราคา…</span></a><a href="/practice/vat/"><b>สูตรคิด VAT 7% ใน Excel</b><span>ทำใบเสนอราคาหรือใบกำกับภาษี ต้องคิด VAT 7% จากราคาก่…</span></a><a href="/practice/if/"><b>สูตร IF ใน Excel</b><span>ให้ Excel ตัดสินใจแทนเรา เช่น คะแนนถึงเกณฑ์ให้ขึ้นว่…</span></a><a href="/practice/countif/"><b>สูตร COUNTIF นับตามเงื่อนไข</b><span>นับว่ามีบิลที่ชำระแล้วกี่ใบ มีคนสอบผ่านกี่คน หรือสิน…</span></a><a href="/practice/sumif/"><b>สูตร SUMIF รวมตามเงื่อนไข</b><span>รวมยอดขายเฉพาะสาขาบางนา รวมค่าน้ำมันทั้งเดือน หรือรว…</span></a><a href="/practice/sumifs/"><b>สูตร SUMIFS รวมหลายเงื่อนไข</b><span>รวมยอดขายสาขาบางนาเฉพาะเดือนมกราคม หรือยอดค้างชำระขอ…</span></a><a href="/practice/vlookup/"><b>สูตร VLOOKUP ดึงข้อมูลจากรหัส</b><span>พิมพ์รหัสสินค้าแล้วให้ราคาขึ้นเอง พิมพ์รหัสพนักงานแล…</span></a><a href="/practice/xlookup/"><b>สูตร XLOOKUP ค้นหาข้อมูล</b><span>ดึงชื่อสินค้าจากรหัส ดึงรหัสลูกค้าจากชื่อร้าน หรือให…</span></a><a href="/practice/index-match/"><b>สูตร INDEX MATCH</b><span>ดึงเบอร์โทรจากชื่อลูกค้า เมื่อเบอร์อยู่ทางซ้ายของชื่…</span></a></div>
 <h2>อยากได้ไฟล์ที่ใช้งานได้เลย</h2>
 <p>ถ้ายังไม่มีเวลาสร้างเอง ดู<a href="/#shop">เทมเพลต Excel</a>และ<a href="/#tools">ระบบออนไลน์</a>ของ Excel Data Master ที่มีสูตรพร้อมใช้</p>
@@ -258,13 +368,13 @@ const SYM=[['=','เริ่มสูตร/เท่ากับ'],['+','บ�
 function keys(e){const fn=e.f.split(' ').filter(t=>/^[A-Z]+$/.test(t)).map(t=>[t+'(','สูตร '+t]);return fn.concat(SYM)}
 function render(){
   const e=EX[S.cur],ids=lvIdx(S.lv);
-  $('lvs').innerHTML=LEVELS.map((n,i)=>{const L=lvIdx(i+1),d=L.filter(j=>S.done[j]).length;return`<button data-lv="${i+1}" aria-current="${S.lv===i+1}">${esc(n)} <small>${d}/${L.length}</small></button>`}).join('');
-  $('nums').innerHTML=ids.map(i=>`<button data-i="${i}" aria-current="${i===S.cur}" class="${S.done[i]?'done':''}" aria-label="ข้อ ${i+1}">${i+1}</button>`).join('');
+  $('lvs').innerHTML=LEVELS.map((n,i)=>{const L=lvIdx(i+1),d=L.filter(j=>S.done[j]).length;return`<button data-lv="${i+1}" aria-current="${S.lv===i+1}"><span>${esc(n)}</span><small>${d}/${L.length} ข้อ</small><i><s style="width:${Math.round(d/L.length*100)}%"></s></i></button>`}).join('');
+  $('nums').innerHTML=ids.map(i=>`<button data-i="${i}" aria-current="${i===S.cur}" class="${S.done[i]?'done':''}" aria-label="ข้อ ${i+1}${S.done[i]?' ทำแล้ว':''}">${i+1}</button>`).join('');
   $('task').innerHTML=`<div class="n">ข้อ ${S.cur+1} จาก ${EX.length} · ${esc(LEVELS[e.l-1])}</div><h2>${esc(e.t)}</h2><span class="fn">${esc(e.f)}</span><p>${esc(e.q)}</p><p class="n">ช่องกรอบชมพูในตารางคือช่องที่ต้องใส่สูตร</p><p class="n">${S.tries[S.cur]&&!S.done[S.cur]?'คำใบ้: '+esc(e.h):'ทำถูกครั้งแรกได้ 10 คะแนน ถ้าต้องดูคำใบ้ได้ 5 คะแนน'}</p>`;
   $('nb').textContent=e.c;$('fx').value=S.fx[S.cur]||'';
   $('keys').innerHTML=keys(e).map(([k,t])=>`<button data-k="${esc(k)}" title="${esc(t)}"><b>${k==='CLR'?'ล้าง':esc(k)}</b><small>${esc(t)}</small></button>`).join('')+'<span class="tip">แตะหรือลากในตารางเพื่อใส่เซลล์</span>';
   grid();fb();
-  const n=Object.keys(S.done).length;$('pts').textContent=S.pts+' คะแนน · '+n+'/'+EX.length+' ข้อ';
+  const n=Object.keys(S.done).length;$('pts').textContent=S.pts+' คะแนน · '+n+'/'+EX.length+' ข้อ';const pc=Math.round(n/EX.length*100);$('stP').textContent=S.pts;$('stD').textContent=n+'/'+EX.length;$('stR').textContent=pc+'%';$('stB').style.width=pc+'%';
 }
 function grid(){
   const e=EX[S.cur],sh=sheets(e)[0],cols=Math.max(...e.d.map(r=>r.length)),rows=e.d.length;let val=null;
