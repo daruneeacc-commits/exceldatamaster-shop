@@ -188,6 +188,25 @@ footer{border-top:1px solid var(--line);color:var(--mut)}footer a{color:var(--rd
 .cta{display:none}
 .tabs{padding-top:14px;flex-wrap:nowrap;overflow-x:auto}.tabs button{min-width:200px;flex:none;padding:10px 14px}
 .task:before{width:4px}.task h2{font-size:21px}.task p{font-size:16px}}
+.lvb{flex:1 1 230px;display:flex;flex-direction:column;gap:4px}
+.lvb .lvn{font-size:13px;color:var(--rd);font-weight:600}.lvb .lvn b{display:inline;font-size:13px}
+.lvb strong{font-size:20px;line-height:1.25}
+.lvb i{display:block;height:8px;border-radius:99px;background:#F3E8EB;overflow:hidden;margin-top:4px}
+.lvb s{display:block;height:100%;width:0;background:linear-gradient(90deg,#F27A98,var(--r));border-radius:99px;text-decoration:none;transition:width .5s}
+.lvb .lvx{font-size:12px;color:var(--mut)}
+.hero .bdg{display:flex;flex-wrap:wrap;gap:6px;margin:-10px 0 22px}
+.bdg span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px dashed #D9CDD1;color:#A3979B;background:#fff}
+.bdg em{font-style:normal;font-size:12px;color:var(--mut);align-self:center;margin-right:2px}
+.bdg span.on{border:1px solid var(--xl);background:var(--oks);color:var(--ok);font-weight:600}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cta2{min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--rl);background:#fff;color:var(--rd);font-weight:600;font-size:15px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cta2:hover{background:var(--rs)}
+.tst{position:fixed;left:50%;top:84px;transform:translate(-50%,0);z-index:50;background:var(--xl);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;font-size:17px;box-shadow:0 10px 30px rgba(30,113,69,.35);transition:opacity .5s,transform .5s;pointer-events:none}
+.tst.big{background:#fff;color:var(--ink);border:2px solid var(--r);border-radius:18px;padding:14px 28px;text-align:center;box-shadow:0 18px 50px rgba(226,70,108,.3)}
+.tst.big small{display:block;color:var(--rd);font-size:13px;font-weight:600}.tst.big b{font-size:22px}
+.tst.out{opacity:0;transform:translate(-50%,-14px)}
+@media(prefers-reduced-motion:no-preference){.tst{animation:tin .35s ease-out}@keyframes tin{from{opacity:0;transform:translate(-50%,12px) scale(.96)}}}
+@media(max-width:700px){.lvb{flex-basis:100%}.lvb strong{font-size:18px}.hero .bdg{margin:10px 0 0}.hero .ctas{margin-top:12px}.cta{display:inline-flex!important;min-height:44px;padding:8px 18px;font-size:15px}.cta2{min-height:44px;padding:8px 16px;font-size:14px}.tst{top:70px}}
 </style>
 </head>
 <body>
@@ -195,10 +214,11 @@ footer{border-top:1px solid var(--line);color:var(--mut)}footer a{color:var(--rd
 <section class="hero"><div class="hw"><div class="hl">
 <p class="eb">ฝึกฟรี 76 โจทย์ · 9 หมวด · ไม่ต้องสมัคร</p>
 <h1>ฝึกสูตร Excel<br><em>แบบลงมือทำจริง</em></h1>
-<p class="sub">โจทย์จากงานจริงในออฟฟิศ พิมพ์สูตรลงตารางที่หน้าตาเหมือน Excel ระบบตรวจให้ทันที ผิดมีคำใบ้ ถูกได้คะแนน ครบทั้งสูตรพื้นฐาน ข้อความ วันที่ เงินเดือน สต๊อก บัญชี สรุปรายงาน และเวิร์กช็อปทำเทมเพลตคำนวณต้นทุนใช้ได้จริง</p>
-<div class="stats"><div><b id="stP">0</b><span>คะแนน</span></div><div><b id="stD">0/76</b><span>ข้อที่ทำแล้ว</span></div><div class="pg"><span class="pgt">ความคืบหน้า <b id="stR">0%</b></span><i><s id="stB"></s></i></div></div>
+<p class="sub">โจทย์จากงานจริงในออฟฟิศ พิมพ์สูตรลงตารางที่หน้าตาเหมือน Excel ระบบตรวจให้ทันที ผิดมีคำใบ้ ถูกได้คะแนน มีทั้งงานเงินเดือน สต๊อก บัญชี และเวิร์กช็อปทำเทมเพลตใช้ได้จริง</p>
+<div class="stats"><div class="lvb"><span class="lvn">เลเวล <b id="lvN">1</b></span><strong id="lvT">มือใหม่หัดสูตร</strong><i><s id="lvB"></s></i><span class="lvx" id="lvX">0 / 20 XP</span></div><div><b id="stD">0/76</b><span>ข้อที่ทำแล้ว</span></div><div><b id="stF">0</b><span>วันติดต่อกัน</span></div><div><b id="stP">0</b><span>XP ทั้งหมด</span></div><span hidden><b id="stR"></b><s id="stB"></s></span></div>
+<div class="bdg" id="bdg" aria-label="เหรียญหมวดที่จบแล้ว"></div>
 <span class="pts" id="pts" hidden>0 คะแนน</span>
-<a class="cta" href="#app">เริ่มทำข้อถัดไป</a>
+<div class="ctas"><a class="cta" href="#app" id="ctaN">เริ่มทำข้อถัดไป</a><button class="cta2" id="daily">โจทย์ประจำวัน</button></div>
 </div>
 <div class="demo" aria-hidden="true"><div class="dbar"><span>D7</span><i>fx</i><code>=SUM(D2:D6)</code></div>
 <table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
@@ -406,6 +426,13 @@ const KEY='edm-practice-live-v1';
 let S={lv:1,cur:0,fx:{},tries:{},done:{},shown:{},fb:{},fbk:{},pts:0};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.done)S=Object.assign(S,o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
+const LV=[[0,'มือใหม่หัดสูตร'],[20,'นักกดผลรวม'],[50,'สายคีย์ข้อมูล'],[90,'คนคล่อง SUM'],[140,'เจ้าแห่ง IF'],[200,'นักดึงข้อมูล'],[280,'พนักงานตัวท็อป'],[370,'มือโปรสรุปรายงาน'],[480,'ที่ปรึกษา Excel'],[600,'เซียน Excel']];
+const lvOf=x=>{let i=0;while(i<LV.length-1&&x>=LV[i+1][0])i++;return i};
+const dstr=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const today=()=>dstr(Date.now()),yday=()=>dstr(Date.now()-864e5);
+const streak=()=>S.last===today()||S.last===yday()?(S.stk||0):0;
+function dailyIdx(){const t=today();let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))%9973;const free=EX.map((e,i)=>i).filter(i=>!S.done[i]);const pool=free.length?free:EX.map((e,i)=>i);return pool[h%pool.length]}
+function toast(html,big){document.querySelectorAll('.tst').forEach(x=>x.remove());const t=document.createElement('div');t.className='tst'+(big?' big':'');t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),big?2600:1400);setTimeout(()=>t.remove(),big?3200:2000)}
 const lvIdx=l=>EX.map((e,i)=>i).filter(i=>EX[i].l===l);
 const SYM=[['=','เริ่มสูตร/เท่ากับ'],['+','บวก'],['-','ลบ'],['*','คูณ'],['/','หาร'],['^','ยกกำลัง'],['%','เปอร์เซ็นต์'],['.','ทศนิยม'],['(','เปิดวงเล็บ'],[')','ปิดวงเล็บ'],[',','คั่นค่า'],[':','ถึง (ช่วง)'],['"','ข้อความ'],['&','ต่อข้อความ'],['$','ล็อกเซลล์'],['>','มากกว่า'],['<','น้อยกว่า'],['>=','ตั้งแต่'],['<=','ไม่เกิน'],['<>','ไม่เท่ากับ'],['⌫','ลบตัวท้าย'],['CLR','ล้างสูตร']];
 function keys(e){const fn=e.f.split(' ').filter(t=>/^[A-Z]+$/.test(t)).map(t=>[t+'(','สูตร '+t]);return fn.concat(SYM)}
@@ -417,7 +444,9 @@ function render(){
   $('nb').textContent=e.c;$('fx').value=S.fx[S.cur]||'';
   $('keys').innerHTML=keys(e).map(([k,t])=>`<button data-k="${esc(k)}" title="${esc(t)}"><b>${k==='CLR'?'ล้าง':esc(k)}</b><small>${esc(t)}</small></button>`).join('')+'<span class="tip">แตะหรือลากในตารางเพื่อใส่เซลล์</span>';
   grid();fb();
-  const n=Object.keys(S.done).length;$('pts').textContent=S.pts+' คะแนน · '+n+'/'+EX.length+' ข้อ';const pc=Math.round(n/EX.length*100);$('stP').textContent=S.pts;$('stD').textContent=n+'/'+EX.length;$('stR').textContent=pc+'%';$('stB').style.width=pc+'%';
+  const n=Object.keys(S.done).length;$('pts').textContent=S.pts+' คะแนน · '+n+'/'+EX.length+' ข้อ';const pc=Math.round(n/EX.length*100);$('stP').textContent=S.pts;{const L=lvOf(S.pts),nx=LV[L+1];$('lvN').textContent=L+1;$('lvT').textContent=LV[L][1];$('lvB').style.width=(nx?Math.round((S.pts-LV[L][0])/(nx[0]-LV[L][0])*100):100)+'%';$('lvX').textContent=nx?(S.pts+' / '+nx[0]+' XP'):'เลเวลสูงสุดแล้ว';$('stF').textContent=streak();
+ $('bdg').innerHTML='<em>เหรียญ</em>'+LEVELS.map((n,i)=>{const L2=lvIdx(i+1),d=L2.length&&L2.every(j=>S.done[j]);return`<span class="${d?'on':''}" title="${d?'จบหมวดนี้แล้ว':'ยังไม่จบหมวดนี้'}">${esc(n)}</span>`}).join('');
+ const di=dailyIdx();$('daily').textContent='โจทย์ประจำวัน: '+EX[di].t;$('daily').dataset.i=di;}$('stD').textContent=n+'/'+EX.length;$('stR').textContent=pc+'%';$('stB').style.width=pc+'%';
 }
 function grid(){
   const e=EX[S.cur],sh=sheets(e)[0],cols=Math.max(...e.d.map(r=>r.length)),rows=e.d.length;let val=null;
@@ -449,7 +478,12 @@ function check(){
     if(allOk){ok=true;msg='ได้ '+fmtA(e,e.c,m.v)+' และสูตรยังใช้ได้เมื่อข้อมูลเปลี่ยน'}
     else msg=mainOk?'ได้คำตอบถูก แต่ถ้าข้อมูลในตารางเปลี่ยน สูตรนี้จะให้ผลผิด ลองอ้างอิงเซลล์แทนการพิมพ์ค่าตรงๆ และเช็กเงื่อนไขให้ครบ':'ได้ '+fmtA(e,e.c,m.v)+' ซึ่งยังไม่ตรงกับคำตอบ'}
   S.tries[S.cur]=(S.tries[S.cur]||0)+1;
-  if(ok){S.done[S.cur]=1;if(!S.shown[S.cur])S.pts+=S.tries[S.cur]===1?10:5}
+  if(ok){const p0=S.pts,l0=lvOf(p0);S.done[S.cur]=1;if(!S.shown[S.cur])S.pts+=S.tries[S.cur]===1?10:5;
+    const t=today();if(S.last!==t){S.stk=S.last===yday()?(S.stk||0)+1:1;S.last=t}
+    const g=S.pts-p0,l1=lvOf(S.pts),lv=e.l,cat=lvIdx(lv).every(j=>S.done[j]);
+    if(l1>l0)toast('<small>เลื่อนขั้น</small><b>เลเวล '+(l1+1)+' '+esc(LV[l1][1])+'</b>',1);
+    else if(cat)toast('<small>ได้เหรียญ</small><b>จบหมวด'+esc(LEVELS[lv-1])+'</b>',1);
+    else if(g)toast('+'+g+' XP')}
   S.fb[S.cur]=msg;S.fbk[S.cur]=ok?'ok':'no';save();render()}
 const fxEl=$('fx');let caret=null,lastIns=null,drag=null;
 const keep=()=>{caret=[fxEl.selectionStart??fxEl.value.length,fxEl.selectionEnd??fxEl.value.length]};
@@ -474,6 +508,8 @@ document.addEventListener('pointermove',ev=>{if(!drag)return;const el=document.e
 const endDrag=()=>{if(!drag)return;const m=drag.m;drag=null;if(m){fxEl.focus();try{fxEl.setSelectionRange(caret[0],caret[1])}catch(e){}}save()};
 document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 $('lvs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const L=lvIdx(+b.dataset.lv);go(L.find(i=>!S.done[i])??L[0])});
+$('daily').addEventListener('click',()=>{go(+$('daily').dataset.i);$('app').scrollIntoView({behavior:'smooth'})});
+$('ctaN').addEventListener('click',ev=>{const n=EX.findIndex((e,i)=>!S.done[i]);if(n>=0){go(n)}});
 $('nums').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)go(+b.dataset.i)});
 $('keys').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)ins(b.dataset.k)});
 $('go').addEventListener('click',check);
