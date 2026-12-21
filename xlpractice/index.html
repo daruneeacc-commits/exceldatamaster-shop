@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ฝึกสูตร Excel สมาชิก 87 ข้อ | Excel Data Master</title>
+<meta name="description" content="ฝึกสูตร Excel ครบ 4 ระดับ และบทสร้างเทมเพลต สำหรับสมาชิก">
+<link rel="canonical" href="https://exceldatamaster.com/xlpractice/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ฝึกสูตร Excel สมาชิก 87 ข้อ | Excel Data Master">
+<meta property="og:description" content="ฝึกสูตร Excel ครบ 4 ระดับ และบทสร้างเทมเพลต สำหรับสมาชิก">
+<meta property="og:url" content="https://exceldatamaster.com/xlpractice/">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#13201a;--mut:#516158;--g:#107c41;--gd:#0b5a2f;--soft:#e9f4ee;--line:#c9d6cf;--cell:#ffffff;--hd:#f1f4f2;--pink:#c2185b;--pinks:#fce4ec;--ok:#0b6b35;--oks:#dff3e7}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.pts,button{font-family:Anuphan,"IBM Plex Sans Thai",system-ui,sans-serif}
+.top{background:var(--g);color:#fff}
+.bar{max-width:1240px;margin:0 auto;padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:600;font-size:17px}
+.pts{background:#fff;color:#0b5a2f;border-radius:999px;padding:4px 14px;font-weight:600}
+.hero{background:var(--g);color:#fff;padding:0 18px 26px}
+.hero div{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:6px 0 8px;font-weight:600}
+.hero p{margin:0;max-width:62ch;opacity:.92}
+.tabs{max-width:1240px;margin:0 auto;padding:16px 18px 0;display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
+.tabs button[aria-current=true]{border-color:var(--g);background:var(--soft);font-weight:600}
+.tabs small{color:var(--mut);font-size:13px}
+.nums{max-width:1240px;margin:0 auto;padding:10px 18px 0;display:flex;gap:6px;flex-wrap:wrap}
+.nums button{min-width:44px;min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer}
+.nums button.done{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+.nums button[aria-current=true]{outline:3px solid var(--g);outline-offset:1px;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:16px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.task{background:var(--soft);border-radius:14px;padding:18px 20px;align-self:start}
+.task h2{font-size:24px;line-height:1.2;margin:2px 0 10px;font-weight:600}
+.task .n{color:var(--mut);font-size:14px}
+.task .fn{display:inline-block;background:var(--g);color:#fff;border-radius:6px;padding:0 8px;font-size:14px;font-family:Anuphan,sans-serif}
+.task p{margin:8px 0}
+.wb{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cell)}
+.fx{display:flex;gap:8px;align-items:center;padding:10px;background:var(--hd);border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.nb{width:64px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:8px 4px;background:var(--cell);font-weight:600}
+.fx label{font-style:italic;font-weight:600;color:var(--gd)}
+#fx{flex:1 1 220px;font:16px/1.4 Consolas,"IBM Plex Sans Thai",monospace;padding:10px 12px;border:1.5px solid var(--g);border-radius:8px;background:var(--cell);color:var(--ink)}
+#fx:focus,button:focus-visible,td:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.go{min-height:44px;padding:8px 20px;border:0;border-radius:8px;background:var(--g);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.keys{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+.keys button{min-height:48px;min-width:56px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--cell);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.keys button b{font:600 17px Consolas,monospace}
+.keys button small{font-size:11px;color:var(--mut);white-space:nowrap}
+.grid{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--hd);color:var(--mut);font-weight:400;font-size:13px;border:1px solid var(--line);padding:4px 6px;width:40px}
+td{border:1px solid var(--line);padding:7px 10px;min-width:96px;height:40px;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td[data-a]{touch-action:none;cursor:cell;user-select:none;-webkit-user-select:none}
+td.sel{background:var(--soft);box-shadow:inset 0 0 0 2px var(--g)}
+.keys .tip{align-self:center;color:var(--mut);font-size:13px;margin-left:4px}
+td.tg{background:var(--pinks);outline:2px dashed var(--pink);outline-offset:-3px;cursor:text}
+td.tg.ok{background:var(--oks);outline-color:var(--ok)}
+td.hdr{font-weight:600}
+.fb{padding:14px 16px;border-top:1.5px solid var(--line);min-height:62px}
+.fb.ok{background:var(--oks);color:var(--ok)}
+.fb.no{background:var(--pinks)}
+.fb b{font-family:Anuphan,sans-serif}
+.fb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ghost{min-height:44px;padding:8px 16px;border:1.5px solid currentColor;border-radius:8px;background:transparent;color:inherit;font-size:15px;cursor:pointer}
+.note{max-width:1240px;margin:0 auto;padding:0 18px 30px;color:var(--mut);font-size:13px}
+.dots{display:flex;gap:6px;margin-top:14px}
+.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--g)}
+@media(prefers-reduced-motion:no-preference){.fb{transition:background .2s}}
+
+@media(max-width:700px){.hero{padding:0 16px 14px}.hero h1{font-size:26px}.hero p{font-size:15px}
+.nums{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.nums button{flex:none}
+main{padding-top:10px;gap:12px}.task{padding:12px 14px}.task h2{font-size:20px}
+.wb{overflow:clip;display:flex;flex-direction:column}.fx{position:sticky;top:0;z-index:4;order:1}.keys{order:2;flex-wrap:nowrap;overflow-x:auto}.keys button{flex:none}.keys .tip{display:none}.grid{order:3}.fb{order:4}
+#fx{flex:1 1 150px}.go{padding:8px 14px}}
+
+.site{background:#fff;border-bottom:1px solid #dcefe3;position:sticky;top:0;z-index:5}
+.site .w{max-width:1240px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.site .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:#14321f}
+.site .brand img{width:36px;height:36px;border-radius:50%}
+.homeb{display:inline-flex;align-items:center;gap:6px;background:#1d7a46;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:15px}
+.sec{max-width:1240px;margin:0 auto;padding:10px 18px 30px}
+.lock{background:#fff8e1;border:1.5px solid #f2d98b;border-radius:14px;padding:18px 20px}
+.lock h2{font-size:22px;margin:0 0 6px}
+.seo h2{font-size:24px;margin:26px 0 8px;line-height:1.3}.seo p,.seo li{max-width:75ch}.seo ul{padding-left:22px}
+.tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.tp a{display:block;border:1.5px solid #dcefe3;border-radius:12px;padding:12px 14px;text-decoration:none;color:#14321f;background:#fff}
+.tp a b{display:block;font-family:Anuphan,sans-serif}.tp a span{color:#4c6555;font-size:14px}
+@media(max-width:700px){.site .w{height:56px}.homeb{padding:8px 12px;font-size:14px}} @media(max-width:700px){.hero{padding:0 16px 14px}.hero h1{font-size:26px}.hero p{font-size:15px} .nums{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.nums button{flex:none} main{padding-top:10px;gap:12px}.task{padding:12px 14px}.task h2{font-size:20px} .wb{overflow:clip;display:flex;flex-direction:column}.fx{position:sticky;top:56px;z-index:4;order:1}.keys{order:2;flex-wrap:nowrap;overflow-x:auto}.keys button{flex:none}.keys .tip{display:none}.grid{order:3}.fb{order:4} #fx{flex:1 1 150px}.go{padding:8px 14px}} 
+footer{text-align:center;color:#4c6555;padding:26px 18px;border-top:1px solid #dcefe3;font-size:14px}
+</style>
+</head>
+<body>
+<header class="site"><div class="w"><a class="brand" href="/"><img src="/assets/logo.jpg" alt="">Excel Data Master</a><a class="homeb" href="/my/">ระบบของฉัน</a></div></header><section class="hero"><div><h1>ฝึกสูตร Excel ครบทุกระดับ</h1><p>87 ข้อ 4 ระดับ และบทสร้างเทมเพลตรายรับ-รายจ่ายทีละขั้น ความคืบหน้าบันทึกในบัญชีสมาชิก</p><p style="margin-top:8px"><span class="pts" id="pts">0 คะแนน</span></p></div></section>
+<nav class="tabs" id="lvs"></nav><nav class="nums" id="nums" aria-label="เลือกข้อ"></nav>
+<main id="app">
+<section class="task" id="task"></section>
+<section class="wb">
+<div class="fx"><span class="nb" id="nb">B7</span><label for="fx">fx</label><input id="fx" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="พิมพ์สูตร เช่น =SUM(...)"><button class="go" id="go">ตรวจคำตอบ</button></div>
+<div class="keys" id="keys"></div>
+<div class="grid"><table id="grid"></table></div>
+<div class="fb" id="fb" aria-live="polite"></div>
+</section>
+</main>
+<p class="note">ข้อมูลในตารางแต่งขึ้นสำหรับฝึก ระบบลองสูตรของคุณกับข้อมูลชุดอื่นที่ซ่อนไว้ด้วย เพื่อให้แน่ใจว่าสูตรใช้ได้จริง</p>
+<footer>© Excel Data Master · exceldatamaster.com</footer>
+<script>
+const XL=(()=>{
+const thai=/[\u0E00-\u0E7F]/;
+function tok(s){
+  const t=[];let i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(/\s/.test(c)){i++;continue}
+    if(c==='"'){let j=i+1,v='';for(;;){if(j>=s.length)throw{code:'quote'};if(s[j]==='"'){if(s[j+1]==='"'){v+='"';j+=2;continue}break}v+=s[j++]}t.push({k:'str',v});i=j+1;continue}
+    let m=s.slice(i).match(/^\d+(\.\d+)?/);
+    if(m){t.push({k:'num',v:parseFloat(m[0])});i+=m[0].length;continue}
+    m=s.slice(i).match(/^[A-Za-z_$][A-Za-z0-9_.$]*/);
+    if(m){
+      const w=m[0],u=w.toUpperCase();i+=w.length;
+      let j=i;while(j<s.length&&/\s/.test(s[j]))j++;
+      if(s[j]==='(')t.push({k:'fn',v:u});
+      else if(/^\$?[A-Z]{1,3}\$?\d+$/.test(u))t.push({k:'ref',v:u.replace(/\$/g,'')});
+      else if(u==='TRUE'||u==='FALSE')t.push({k:'lit',v:u==='TRUE'});
+      else t.push({k:'name',v:w});
+      continue}
+    const two=s.slice(i,i+2);
+    if(['<=','>=','<>'].includes(two)){t.push({k:'op',v:two});i+=2;continue}
+    if('+-*/^&=<>(),:%'.includes(c)){t.push({k:'op',v:c});i++;continue}
+    if(c===';'){t.push({k:'op',v:','});i++;continue}
+    if(c==='\u201C'||c==='\u201D')throw{code:'smartquote'};
+    if(thai.test(c))throw{code:'thai'};
+    throw{code:'syntax'}}
+  return t}
+function parse(t){
+  let p=0;const pk=()=>t[p],nx=()=>t[p++],is=v=>pk()&&pk().k==='op'&&pk().v===v;
+  const CMP=['=','<>','<','>','<=','>='];
+  function cmp(){let l=cat();while(pk()&&pk().k==='op'&&CMP.includes(pk().v)){const o=nx().v;l={t:'bin',o,l,r:cat()}}return l}
+  function cat(){let l=add();while(is('&')){nx();l={t:'bin',o:'&',l,r:add()}}return l}
+  function add(){let l=mul();while(is('+')||is('-')){const o=nx().v;l={t:'bin',o,l,r:mul()}}return l}
+  function mul(){let l=pw();while(is('*')||is('/')){const o=nx().v;l={t:'bin',o,l,r:pw()}}return l}
+  function pw(){let l=un();while(is('^')){nx();l={t:'bin',o:'^',l,r:un()}}return l}
+  function un(){if(is('-')){nx();return{t:'neg',e:un()}}if(is('+')){nx();return un()}return post()}
+  function post(){let e=prim();while(is('%')){nx();e={t:'pct',e}}return e}
+  function prim(){
+    const k=nx();if(!k)throw{code:'syntax'};
+    if(k.k==='num'||k.k==='str'||k.k==='lit')return{t:'lit',v:k.v};
+    if(k.k==='name')return{t:'name',v:k.v};
+    if(k.k==='ref'){if(is(':')){nx();const b=nx();if(!b||b.k!=='ref')throw{code:'syntax'};return{t:'rng',a:k.v,b:b.v}}return{t:'ref',v:k.v}}
+    if(k.k==='fn'){nx();const a=[];if(!is(')')){a.push(cmp());while(is(',')){nx();a.push(cmp())}}if(!is(')'))throw{code:'syntax'};nx();return{t:'fn',n:k.v,a}}
+    if(k.k==='op'&&k.v==='('){const e=cmp();if(!is(')'))throw{code:'syntax'};nx();return e}
+    throw{code:'syntax'}}
+  const e=cmp();if(p<t.length)throw{code:'syntax'};return e}
+const col=s=>[...s].reduce((n,ch)=>n*26+ch.charCodeAt(0)-64,0),cl=n=>{let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+const sp=r=>{const m=r.match(/^([A-Z]+)(\d+)$/);return[col(m[1]),+m[2]]};
+function get(c,r){c.refs.add(r);const v=c.sh[r];return v===undefined||v===''?null:v}
+function rng(c,a,b){const[c1,r1]=sp(a),[c2,r2]=sp(b),rows=[];for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++){const row=[];for(let k=Math.min(c1,c2);k<=Math.max(c1,c2);k++)row.push(get(c,cl(k)+r));rows.push(row)}return{R:1,rows}}
+const isR=v=>v&&v.R===1;
+function sc(v){if(isR(v)){if(v.rows.length===1&&v.rows[0].length===1)return v.rows[0][0];throw{xl:'#VALUE!'}}return v}
+function num(v){v=sc(v);if(v===null)return 0;if(typeof v==='boolean')return v?1:0;if(typeof v==='number')return v;const n=Number(String(v).replace(/,/g,''));if(String(v).trim()!==''&&!isNaN(n))return n;throw{xl:'#VALUE!'}}
+function str(v){v=sc(v);if(v===null)return'';if(typeof v==='boolean')return v?'TRUE':'FALSE';return String(v)}
+function rank(v){return typeof v==='number'?0:typeof v==='string'?1:2}
+function cmpv(a,b){if(a===null)a=typeof b==='string'?'':typeof b==='boolean'?false:0;if(b===null)b=typeof a==='string'?'':typeof a==='boolean'?false:0;
+  if(rank(a)!==rank(b))return rank(a)-rank(b);if(typeof a==='string'){a=a.toLowerCase();b=b.toLowerCase()}return a<b?-1:a>b?1:0}
+function rel(o,d){return o==='='?d===0:o==='<>'?d!==0:o==='<'?d<0:o==='>'?d>0:o==='<='?d<=0:d>=0}
+function crit(k){
+  if(typeof k==='string'){const m=k.match(/^(<=|>=|<>|=|<|>)?(.*)$/);const o=m[1]||'=';let t=m[2];const n=Number(t);if(t.trim()!==''&&!isNaN(n))t=n;
+    if(typeof t==='string'&&/[*?]/.test(t)&&(o==='='||o==='<>')){const re=new RegExp('^'+t.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$','i');return v=>{const ok=typeof v==='string'&&re.test(v);return o==='='?ok:!ok}}
+    return v=>{if(typeof t==='number'){if(typeof v!=='number')return o==='<>';return rel(o,v-t)}if(v===null)v='';if(typeof v!=='string')return o==='<>';return rel(o,cmpv(v,t))}}
+  return v=>v!==null&&cmpv(v,k)===0}
+const cells=r=>r.rows.flat();
+function nums(a,c){const out=[];for(const n of a){const v=ev(n,c);if(isR(v))cells(v).forEach(x=>{if(typeof x==='number')out.push(x)});else out.push(num(v))}return out}
+function look(arr,k,ap){if(!ap){const i=arr.findIndex(x=>x!==null&&cmpv(x,k)===0);if(i<0)throw{xl:'#N/A'};return i}let i=-1;for(let j=0;j<arr.length;j++){if(arr[j]===null)continue;if(cmpv(arr[j],k)<=0)i=j;else break}if(i<0)throw{xl:'#N/A'};return i}
+function multi(a,st,c){let ok=null;for(let i=st;i<a.length;i+=2){const r=ev(a[i],c);if(!isR(r))throw{xl:'#VALUE!'};const m=crit(sc(ev(a[i+1],c))),v=cells(r);if(ok&&ok.length!==v.length)throw{xl:'#VALUE!'};ok=v.map((x,j)=>(ok?ok[j]:true)&&m(x))}return ok}
+const F={
+  SUM:(a,c)=>nums(a,c).reduce((x,y)=>x+y,0),
+  AVERAGE:(a,c)=>{const n=nums(a,c);if(!n.length)throw{xl:'#DIV/0!'};return n.reduce((x,y)=>x+y,0)/n.length},
+  MIN:(a,c)=>{const n=nums(a,c);return n.length?Math.min(...n):0},
+  MAX:(a,c)=>{const n=nums(a,c);return n.length?Math.max(...n):0},
+  COUNT:(a,c)=>nums(a,c).length,
+  COUNTA:(a,c)=>a.reduce((s,n)=>{const v=ev(n,c);return s+(isR(v)?cells(v).filter(x=>x!==null).length:1)},0),
+  IF:(a,c)=>{if(a.length<2)throw{code:'args'};const t=ev(a[0],c);const ok=typeof sc(t)==='string'?(()=>{throw{xl:'#VALUE!'}})():num(t)!==0;return ok?sc(ev(a[1],c)):a[2]?sc(ev(a[2],c)):false},
+  AND:(a,c)=>a.every(n=>num(ev(n,c))!==0),
+  OR:(a,c)=>a.some(n=>num(ev(n,c))!==0),
+  ROUND:(a,c)=>{const x=num(ev(a[0],c)),d=a[1]?num(ev(a[1],c)):0,f=10**d;return Math.round((x+Math.sign(x)*1e-12)*f)/f},
+  COUNTIF:(a,c)=>{if(a.length!==2)throw{code:'args'};const r=ev(a[0],c);if(!isR(r))throw{xl:'#VALUE!'};const m=crit(sc(ev(a[1],c)));return cells(r).filter(m).length},
+  SUMIF:(a,c)=>{if(a.length<2||a.length>3)throw{code:'args'};const r=ev(a[0],c);if(!isR(r))throw{xl:'#VALUE!'};const s=a[2]?ev(a[2],c):r;if(!isR(s))throw{xl:'#VALUE!'};const m=crit(sc(ev(a[1],c))),rc=cells(r),scl=cells(s);let t=0;rc.forEach((v,i)=>{if(m(v)&&typeof scl[i]==='number')t+=scl[i]});return t},
+  VLOOKUP:(a,c)=>{if(a.length<3)throw{code:'args'};const k=sc(ev(a[0],c)),r=ev(a[1],c),n=num(ev(a[2],c)),ap=a[3]?num(ev(a[3],c))!==0:true;if(!isR(r))throw{xl:'#VALUE!'};if(n<1||n>r.rows[0].length)throw{xl:'#REF!'};const i=look(r.rows.map(x=>x[0]),k,ap);return r.rows[i][n-1]},
+  HLOOKUP:(a,c)=>{if(a.length<3)throw{code:'args'};const k=sc(ev(a[0],c)),r=ev(a[1],c),n=num(ev(a[2],c)),ap=a[3]?num(ev(a[3],c))!==0:true;if(!isR(r))throw{xl:'#VALUE!'};if(n<1||n>r.rows.length)throw{xl:'#REF!'};const i=look(r.rows[0],k,ap);return r.rows[n-1][i]},
+  XLOOKUP:(a,c)=>{if(a.length<3)throw{code:'args'};const k=sc(ev(a[0],c)),l=ev(a[1],c),rt=ev(a[2],c);if(!isR(l)||!isR(rt))throw{xl:'#VALUE!'};const lc=cells(l),rc=cells(rt);if(lc.length!==rc.length)throw{xl:'#VALUE!'};const i=lc.findIndex(x=>x!==null&&cmpv(x,k)===0);if(i<0){if(a[3])return sc(ev(a[3],c));throw{xl:'#N/A'}}return rc[i]},
+  MATCH:(a,c)=>{if(a.length<2)throw{code:'args'};const k=sc(ev(a[0],c)),r=ev(a[1],c),t=a[2]?num(ev(a[2],c)):1;if(!isR(r))throw{xl:'#VALUE!'};return look(cells(r),k,t!==0)+1},
+  INDEX:(a,c)=>{if(a.length<2)throw{code:'args'};const r=ev(a[0],c);if(!isR(r))throw{xl:'#VALUE!'};let i=num(ev(a[1],c)),j=a[2]?num(ev(a[2],c)):1;if(r.rows.length===1&&!a[2]){j=i;i=1}const row=r.rows[i-1];if(!row||j<1||j>row.length)throw{xl:'#REF!'};return row[j-1]},
+  IFERROR:(a,c)=>{if(a.length!==2)throw{code:'args'};try{return sc(ev(a[0],c))}catch(e){if(e&&e.xl)return sc(ev(a[1],c));throw e}},
+  IFS:(a,c)=>{if(a.length<2||a.length%2)throw{code:'args'};for(let i=0;i<a.length;i+=2)if(num(ev(a[i],c))!==0)return sc(ev(a[i+1],c));throw{xl:'#N/A'}},
+  COUNTIFS:(a,c)=>{if(a.length<2||a.length%2)throw{code:'args'};return multi(a,0,c).filter(Boolean).length},
+  SUMIFS:(a,c)=>{if(a.length<3||a.length%2===0)throw{code:'args'};const s=ev(a[0],c);if(!isR(s))throw{xl:'#VALUE!'};const sv=cells(s),ok=multi(a,1,c);if(ok.length!==sv.length)throw{xl:'#VALUE!'};return sv.reduce((t,v,i)=>t+(ok[i]&&typeof v==='number'?v:0),0)},
+  AVERAGEIF:(a,c)=>{if(a.length<2||a.length>3)throw{code:'args'};const r=ev(a[0],c);if(!isR(r))throw{xl:'#VALUE!'};const s=a[2]?ev(a[2],c):r;if(!isR(s))throw{xl:'#VALUE!'};const m=crit(sc(ev(a[1],c))),sv=cells(s);let t=0,n=0;cells(r).forEach((v,i)=>{if(m(v)&&typeof sv[i]==='number'){t+=sv[i];n++}});if(!n)throw{xl:'#DIV/0!'};return t/n},
+  ABS:(a,c)=>Math.abs(num(ev(a[0],c))),
+  INT:(a,c)=>Math.floor(num(ev(a[0],c)))
+};
+function ev(n,c){switch(n.t){
+  case'lit':return n.v;
+  case'name':throw{xl:'#NAME?',name:n.v};
+  case'ref':return get(c,n.v);
+  case'rng':return rng(c,n.a,n.b);
+  case'neg':return -num(ev(n.e,c));
+  case'pct':return num(ev(n.e,c))/100;
+  case'bin':{const a=sc(ev(n.l,c)),b=sc(ev(n.r,c));
+    switch(n.o){case'+':return num(a)+num(b);case'-':return num(a)-num(b);case'*':return num(a)*num(b);
+      case'/':{const d=num(b);if(d===0)throw{xl:'#DIV/0!'};return num(a)/d}
+      case'^':return num(a)**num(b);case'&':return str(a)+str(b);default:return rel(n.o,cmpv(a,b))}}
+  case'fn':{const f=F[n.n];if(!f)throw{xl:'#NAME?',name:n.n};return f(n.a,c)}}}
+function run(src,sh){
+  const s=String(src).trim();if(!s.startsWith('='))return{e:{code:'noeq'}};
+  try{const c={sh,refs:new Set()};const v=sc(ev(parse(tok(s.slice(1))),c));return{v,refs:c.refs}}catch(e){if(e&&(e.code||e.xl))return{e};throw e}}
+const same=(a,b)=>typeof a==='number'&&typeof b==='number'?Math.abs(a-b)<1e-9:a===b||(typeof a==='string'&&typeof b==='string'&&a.trim()===b.trim());
+return{run,same}})();
+const LEVELS=['พื้นฐาน','เงื่อนไข','นับและรวมตามเงื่อนไข','ค้นหาข้อมูล','สร้างเทมเพลตรายรับ-รายจ่าย'];
+const EX=[
+// ระดับ 1 พื้นฐาน
+{l:1,f:'+',t:'รวมค่าใช้จ่ายสองรายการ',q:'ที่ B4 รวมค่าอาหารกับค่าเดินทาง',c:'B4',d:[['รายการ','บาท'],['ค่าอาหาร',120],['ค่าเดินทาง',45],['รวม','']],a:'=B2+B3',h:'บวกสองเซลล์ด้วยเครื่องหมาย + เช่น =เซลล์แรก+เซลล์ที่สอง'},
+{l:1,f:'-',t:'เงินคงเหลือ',q:'ที่ B4 หาเงินคงเหลือ รายรับลบรายจ่าย',c:'B4',d:[['รายการ','บาท'],['รายรับ',15000],['รายจ่าย',9800],['คงเหลือ','']],a:'=B2-B3',h:'ใช้เครื่องหมาย - ลบรายจ่ายออกจากรายรับ'},
+{l:1,f:'*',t:'ราคา x จำนวน',q:'ที่ D2 หายอดเงิน ราคาคูณจำนวน',c:'D2',d:[['สินค้า','ราคา','จำนวน','ยอดเงิน'],['สมุด',45,12,'']],a:'=B2*C2',h:'ใน Excel เครื่องหมายคูณคือ *'},
+{l:1,f:'/',t:'หารค่าห้อง',q:'ที่ B4 หาค่าห้องที่แต่ละคนต้องจ่าย',c:'B4',d:[['รายการ','ค่า'],['ค่าห้องทั้งหมด',4500],['จำนวนคน',3],['คนละ','']],a:'=B2/B3',h:'ใน Excel เครื่องหมายหารคือ /'},
+{l:1,f:'%',t:'ราคาหลังลด',q:'ที่ B4 หาราคาหลังหักส่วนลด (B3 เป็นตัวเลขเปอร์เซ็นต์)',c:'B4',d:[['รายการ','ค่า'],['ราคาเต็ม',890],['ส่วนลด (%)',15],['ราคาหลังลด','']],a:'=B2-B2*B3/100',h:'ส่วนลดเป็นเงิน = ราคา x เปอร์เซ็นต์ / 100 แล้วเอาไปลบออกจากราคาเต็ม'},
+{l:1,f:'SUM',t:'รวมยอดขาย 5 วัน',q:'ที่ B7 หายอดขายรวมทั้ง 5 วัน',c:'B7',d:[['วัน','ยอดขาย'],['จันทร์',1200],['อังคาร',850],['พุธ',1500],['พฤหัสบดี',980],['ศุกร์',1320],['รวม','']],a:'=SUM(B2:B6)',h:'ใช้ SUM แล้วเลือกช่วงตั้งแต่วันแรกถึงวันสุดท้าย เช่น =SUM(B2:B6)'},
+{l:1,f:'SUM',t:'รวมค่าใช้จ่ายทั้งตาราง',q:'ที่ D5 รวมค่าใช้จ่ายทั้ง 3 เดือนของทุกหมวด',c:'D5',d:[['หมวด','ต.ค.','พ.ย.','ธ.ค.'],['ค่าไฟ',1450,1380,1520],['ค่าน้ำ',320,290,310],['ค่าเน็ต',599,599,599],['','','รวมทั้งหมด','']],a:'=SUM(B2:D4)',h:'SUM เลือกช่วงเป็นสี่เหลี่ยมได้ เช่น มุมซ้ายบนถึงมุมขวาล่าง'},
+{l:1,f:'AVERAGE',t:'คะแนนเฉลี่ย',q:'ที่ B6 หาคะแนนเฉลี่ยของ 4 คน',c:'B6',d:[['ชื่อ','คะแนน'],['ก้อย',78],['บอส',85],['มิว',92],['ต้น',65],['เฉลี่ย','']],a:'=AVERAGE(B2:B5)',h:'ใช้ AVERAGE กับช่วงคะแนน'},
+{l:1,f:'MAX',t:'ยอดขายสูงสุด',q:'ที่ B7 หายอดขายที่สูงที่สุด',c:'B7',d:[['สาขา','ยอดขาย'],['บางนา',45200],['สายไหม',38900],['ลาดพร้าว',51800],['รังสิต',29700],['บางแค',40100],['สูงสุด','']],a:'=MAX(B2:B6)',h:'MAX หาค่ามากที่สุดในช่วง'},
+{l:1,f:'MIN',t:'ราคาต่ำสุด',q:'ที่ B6 หาราคาที่ถูกที่สุดจากผู้ขาย 4 ราย',c:'B6',d:[['ผู้ขาย','ราคา'],['ร้าน ก',2450],['ร้าน ข',2390],['ร้าน ค',2610],['ร้าน ง',2420],['ถูกสุด','']],a:'=MIN(B2:B5)',h:'MIN หาค่าน้อยที่สุดในช่วง'},
+{l:1,f:'COUNT',t:'นับวันที่มียอดขาย',q:'ที่ B9 นับว่ามีกี่วันที่มียอดขาย (ช่องว่างคือร้านปิด)',c:'B9',d:[['วัน','ยอดขาย'],['1',3200],['2',''],['3',2800],['4',4100],['5',''],['6',3900],['7',2500],['จำนวนวัน','']],a:'=COUNT(B2:B8)',h:'COUNT นับเฉพาะเซลล์ที่เป็นตัวเลข',x:[{B3:2900}]},
+{l:1,f:'COUNTA',t:'นับจำนวนพนักงาน',q:'ที่ B8 นับจำนวนพนักงานในรายชื่อ',c:'B8',d:[['ลำดับ','ชื่อ'],[1,'สมชาย'],[2,'วิภา'],[3,'อรุณ'],[4,'นภา'],[5,''],[6,''],['จำนวนคน','']],a:'=COUNTA(B2:B7)',h:'COUNTA นับเซลล์ที่ไม่ว่าง ทั้งข้อความและตัวเลข',x:[{B6:'ชัย'}]},
+{l:1,f:'ROUND',t:'ค่าเฉลี่ยปัด 2 ตำแหน่ง',q:'ที่ B5 หาค่าเฉลี่ยแล้วปัดทศนิยม 2 ตำแหน่ง',c:'B5',d:[['รอบ','เวลา (นาที)'],['1',10],['2',20],['3',25],['เฉลี่ย','']],a:'=ROUND(AVERAGE(B2:B4),2)',h:'ครอบ AVERAGE ด้วย ROUND(...,2)'},
+{l:1,f:'ROUND',t:'คิด VAT 7%',q:'ที่ B3 คิด VAT 7% ของราคา ปัดทศนิยม 2 ตำแหน่ง',c:'B3',d:[['รายการ','บาท'],['ราคาก่อน VAT',1250],['VAT 7%','']],a:'=ROUND(B2*7%,2)',h:'7% พิมพ์ว่า 7% หรือ 0.07 ก็ได้ แล้วครอบด้วย ROUND(...,2)'},
+{l:1,f:'+',t:'ยอดรวมทั้งสิ้น',q:'ที่ B4 หายอดรวมทั้งสิ้น ราคาบวก VAT',c:'B4',d:[['รายการ','บาท'],['ราคาก่อน VAT',1250],['VAT 7%',87.5],['รวมทั้งสิ้น','']],a:'=B2+B3',h:'บวกราคากับ VAT'},
+{l:1,f:'%',t:'ยอดขายโตกี่เปอร์เซ็นต์',q:'ที่ B4 หาอัตราการเติบโต (เดือนนี้ลบเดือนก่อน หารเดือนก่อน) ตอบเป็นทศนิยม เช่น 0.25',c:'B4',d:[['เดือน','ยอดขาย'],['เดือนก่อน',80000],['เดือนนี้',100000],['เติบโต','']],a:'=(B3-B2)/B2',h:'ใส่วงเล็บให้ลบก่อนหาร =(ใหม่-เก่า)/เก่า'},
+{l:1,f:'-',t:'กำไรต่อสินค้า',q:'ที่ D2 หากำไรของสินค้าชิ้นนี้ ยอดขายลบต้นทุน',c:'D2',d:[['สินค้า','ยอดขาย','ต้นทุน','กำไร'],['กระเป๋า',3500,2100,'']],a:'=B2-C2',h:'กำไร = ยอดขาย - ต้นทุน'},
+{l:1,f:'SUM',t:'กำไรรวม',q:'ที่ D5 รวมกำไรของทุกสินค้า',c:'D5',d:[['สินค้า','ยอดขาย','ต้นทุน','กำไร'],['กระเป๋า',3500,2100,1400],['รองเท้า',4200,2800,1400],['หมวก',900,450,450],['','','รวม','']],a:'=SUM(D2:D4)',h:'รวมคอลัมน์กำไรด้วย SUM'},
+{l:1,f:'%',t:'ค่าคอมมิชชัน 3%',q:'ที่ B3 หาค่าคอมมิชชัน 3% ของยอดขาย',c:'B3',d:[['รายการ','บาท'],['ยอดขาย',86500],['ค่าคอม 3%','']],a:'=B2*3%',h:'คูณยอดขายด้วย 3%'},
+{l:1,f:'+ *',t:'เงินเดือนรวม OT',q:'ที่ B5 หาเงินที่ได้รับ เงินเดือนบวก (ชั่วโมง OT x ค่า OT ต่อชั่วโมง)',c:'B5',d:[['รายการ','ค่า'],['เงินเดือน',15000],['ชั่วโมง OT',10],['ค่า OT ต่อชั่วโมง',93.75],['รวม','']],a:'=B2+B3*B4',h:'Excel คูณก่อนบวก จึงพิมพ์ =เงินเดือน+ชั่วโมง*ค่าต่อชั่วโมง ได้เลย'},
+{l:1,f:'MIN',t:'ประกันสังคม 5% ไม่เกิน 750',q:'ที่ B3 หาเงินสมทบประกันสังคม 5% ของเงินเดือน แต่ไม่เกิน 750 บาท',c:'B3',d:[['รายการ','บาท'],['เงินเดือน',18000],['ประกันสังคม','']],a:'=MIN(B2*5%,750)',h:'ใช้ MIN เลือกค่าที่น้อยกว่าระหว่าง 5% ของเงินเดือนกับ 750'},
+{l:1,f:'%',t:'หัก ณ ที่จ่าย 3%',q:'ที่ B3 หาภาษีหัก ณ ที่จ่าย 3% ของค่าบริการ',c:'B3',d:[['รายการ','บาท'],['ค่าบริการ',25000],['หัก ณ ที่จ่าย 3%','']],a:'=B2*3%',h:'คูณค่าบริการด้วย 3%'},
+{l:1,f:'/',t:'ค่าน้ำมันต่อกิโลเมตร',q:'ที่ B4 หาค่าน้ำมันต่อกิโลเมตร',c:'B4',d:[['รายการ','ค่า'],['ค่าน้ำมัน (บาท)',1850],['ระยะทาง (กม.)',620],['บาทต่อ กม.','']],a:'=B2/B3',h:'หารค่าน้ำมันด้วยระยะทาง'},
+{l:1,f:'+ -',t:'สต๊อกคงเหลือ',q:'ที่ B5 หาสินค้าคงเหลือ ยกมาบวกรับเข้าลบขายออก',c:'B5',d:[['รายการ','ชิ้น'],['ยกมา',120],['รับเข้า',80],['ขายออก',145],['คงเหลือ','']],a:'=B2+B3-B4',h:'คงเหลือ = ยกมา + รับเข้า - ขายออก'},
+{l:1,f:'SUM',t:'ราคาเฉลี่ยต่อชิ้น',q:'ที่ C5 หาราคาเฉลี่ยต่อชิ้น มูลค่ารวมหารจำนวนชิ้นรวม',c:'C5',d:[['ล็อต','ชิ้น','มูลค่า'],['1',100,4500],['2',150,7200],['3',50,2600],['','เฉลี่ยต่อชิ้น','']],a:'=SUM(C2:C4)/SUM(B2:B4)',h:'ใช้ SUM สองครั้ง =SUM(มูลค่า)/SUM(จำนวน)'},
+// ระดับ 2 เงื่อนไข
+{l:2,f:'IF',t:'ผ่านหรือไม่ผ่าน',q:'ที่ C2 ถ้าคะแนนตั้งแต่ 50 ขึ้นไปให้ขึ้นว่า ผ่าน ไม่ถึงให้ขึ้นว่า ไม่ผ่าน',c:'C2',d:[['ชื่อ','คะแนน','ผล'],['นุ่น',72,'']],a:'=IF(B2>=50,"ผ่าน","ไม่ผ่าน")',h:'รูปแบบ =IF(เงื่อนไข,"ถ้าจริง","ถ้าเท็จ") และ "ตั้งแต่ 50" ใช้ >=',x:[{B2:50},{B2:30}]},
+{l:2,f:'IF',t:'โบนัสยอดขาย',q:'ที่ C2 ถ้ายอดขายตั้งแต่ 100,000 ได้โบนัส 5,000 ไม่ถึงได้ 0',c:'C2',d:[['พนักงาน','ยอดขาย','โบนัส'],['วิภา',112000,'']],a:'=IF(B2>=100000,5000,0)',h:'ตัวเลขในสูตรไม่ต้องใส่จุลภาคคั่นหลักพัน',x:[{B2:99000}]},
+{l:2,f:'IF',t:'สถานะชำระเงิน',q:'ที่ C2 ถ้ายอดค้างมากกว่า 0 ให้ขึ้นว่า ค้างชำระ ไม่งั้นขึ้นว่า ชำระแล้ว',c:'C2',d:[['ลูกค้า','ยอดค้าง','สถานะ'],['ร้านเจ๊นก',2500,'']],a:'=IF(B2>0,"ค้างชำระ","ชำระแล้ว")',h:'ข้อความภาษาไทยในสูตรต้องอยู่ใน " "',x:[{B2:0}]},
+{l:2,f:'IF',t:'เตือนสั่งของ',q:'ที่ D2 ถ้าคงเหลือน้อยกว่าจุดสั่งซื้อ ให้ขึ้นว่า สั่งเพิ่ม ไม่งั้นขึ้นว่า พอ',c:'D2',d:[['สินค้า','คงเหลือ','จุดสั่งซื้อ','แจ้งเตือน'],['น้ำดื่ม',18,24,'']],a:'=IF(B2<C2,"สั่งเพิ่ม","พอ")',h:'เทียบสองเซลล์ได้เลย เช่น B2<C2',x:[{B2:30}]},
+{l:2,f:'IF',t:'ซื้อครบลด 10%',q:'ที่ C2 ถ้ายอดซื้อตั้งแต่ 1,000 ลด 10% ไม่งั้นราคาเดิม',c:'C2',d:[['ลูกค้า','ยอดซื้อ','ยอดสุทธิ'],['คุณแอน',1350,'']],a:'=IF(B2>=1000,B2*0.9,B2)',h:'ค่าเมื่อจริงเป็นสูตรได้ เช่น B2*0.9',x:[{B2:800}]},
+{l:2,f:'IF',t:'ค่าส่ง',q:'ที่ C2 ถ้ายอดสั่งซื้อตั้งแต่ 500 ส่งฟรี (0) ไม่งั้นค่าส่ง 50',c:'C2',d:[['ออเดอร์','ยอดสั่ง','ค่าส่ง'],['A101',420,'']],a:'=IF(B2>=500,0,50)',h:'=IF(ยอด>=500,0,50)',x:[{B2:650}]},
+{l:2,f:'IF',t:'ค่าคอมเฉพาะฝ่ายขาย',q:'ที่ C2 ถ้าแผนกคือ ขาย ได้ค่าคอม 2,000 ไม่งั้นได้ 0',c:'C2',d:[['ชื่อ','แผนก','ค่าคอม'],['อรุณ','ขาย','']],a:'=IF(B2="ขาย",2000,0)',h:'เทียบข้อความด้วย = และใส่ข้อความใน " "',x:[{B2:'บัญชี'}]},
+{l:2,f:'IF',t:'ถึงเป้าหรือยัง',q:'ที่ D2 ถ้ายอดจริงตั้งแต่เป้าขึ้นไปให้ขึ้นว่า ถึงเป้า ไม่งั้นขึ้นว่า ไม่ถึงเป้า',c:'D2',d:[['ทีม','เป้า','ยอดจริง','ผล'],['ทีม A',300000,285000,'']],a:'=IF(C2>=B2,"ถึงเป้า","ไม่ถึงเป้า")',h:'เทียบยอดจริงกับเป้า C2>=B2',x:[{C2:300000}]},
+{l:2,f:'AND',t:'ผ่านทั้งสองวิชา',q:'ที่ D2 ถ้าคะแนนทั้งสองวิชาตั้งแต่ 50 ขึ้นไปให้ขึ้นว่า ผ่าน ไม่งั้นขึ้นว่า ไม่ผ่าน',c:'D2',d:[['ชื่อ','คณิต','อังกฤษ','ผล'],['บอส',68,47,'']],a:'=IF(AND(B2>=50,C2>=50),"ผ่าน","ไม่ผ่าน")',h:'ใช้ AND(เงื่อนไข1,เงื่อนไข2) เป็นเงื่อนไขของ IF',x:[{C2:55}]},
+{l:2,f:'OR',t:'เตือนการมาทำงาน',q:'ที่ D2 ถ้าลาเกิน 3 วัน หรือสายเกิน 5 ครั้ง ให้ขึ้นว่า เตือน ไม่งั้นขึ้นว่า ปกติ',c:'D2',d:[['ชื่อ','วันลา','มาสาย','สถานะ'],['นภา',2,7,'']],a:'=IF(OR(B2>3,C2>5),"เตือน","ปกติ")',h:'ใช้ OR เมื่อเข้าเงื่อนไขข้อใดข้อหนึ่งก็พอ',x:[{C2:3}]},
+{l:2,f:'AND',t:'โบนัสสองเงื่อนไข',q:'ที่ D2 ถ้ายอดขายตั้งแต่ 50,000 และลูกค้าใหม่ตั้งแต่ 5 ราย ได้ 3,000 ไม่งั้นได้ 0',c:'D2',d:[['ชื่อ','ยอดขาย','ลูกค้าใหม่','โบนัส'],['สมชาย',62000,6,'']],a:'=IF(AND(B2>=50000,C2>=5),3000,0)',h:'ต้องผ่านทั้งสองข้อจึงใช้ AND',x:[{C2:4}]},
+{l:2,f:'IF',t:'ตัดเกรดด้วย IF ซ้อน',q:'ที่ C2 ตัดเกรด 80 ขึ้นไป A, 70 ขึ้นไป B, 60 ขึ้นไป C, ต่ำกว่านั้น F',c:'C2',d:[['ชื่อ','คะแนน','เกรด'],['มิว',74,'']],a:'=IF(B2>=80,"A",IF(B2>=70,"B",IF(B2>=60,"C","F")))',h:'เช็กจากเกรดสูงลงต่ำ ใส่ IF ตัวใหม่ในช่องค่าเมื่อเท็จ',x:[{B2:85},{B2:62},{B2:40}]},
+{l:2,f:'IFS',t:'ตัดเกรดด้วย IFS',q:'ที่ C2 ตัดเกรดแบบข้อก่อนด้วย IFS (80 A, 70 B, 60 C, ที่เหลือ F)',c:'C2',d:[['ชื่อ','คะแนน','เกรด'],['ต้น',63,'']],a:'=IFS(B2>=80,"A",B2>=70,"B",B2>=60,"C",TRUE,"F")',h:'IFS ใส่เงื่อนไขกับผลเป็นคู่ๆ คู่สุดท้ายใช้ TRUE แทน "ที่เหลือ"',x:[{B2:91},{B2:72},{B2:30}]},
+{l:2,f:'IFERROR',t:'อัตรากำไรไม่ให้ขึ้น error',q:'ที่ B4 หาอัตรากำไร (กำไรหารยอดขาย) ถ้าหารไม่ได้ให้ขึ้น 0',c:'B4',d:[['รายการ','บาท'],['ยอดขาย',0],['กำไร',0],['อัตรากำไร','']],a:'=IFERROR(B3/B2,0)',h:'ครอบสูตรด้วย IFERROR(สูตร,0) เมื่อยอดขายเป็น 0 จะไม่ขึ้น #DIV/0!',x:[{B2:50000,B3:12000}]},
+{l:2,f:'IF',t:'ส่งของแล้วหรือยัง',q:'ที่ D2 ถ้าช่องวันที่ส่งยังว่าง ให้ขึ้นว่า รอส่ง ไม่งั้นขึ้นว่า ส่งแล้ว',c:'D2',d:[['ออเดอร์','ลูกค้า','วันที่ส่ง','สถานะ'],['A205','คุณบี','','']],a:'=IF(C2="","รอส่ง","ส่งแล้ว")',h:'เช็กเซลล์ว่างด้วย ="" (เครื่องหมายคำพูดสองตัวติดกัน)',x:[{C2:'15/12'}]},
+{l:2,f:'IF',t:'ชั่วโมง OT',q:'ที่ C2 ถ้าทำงานเกิน 8 ชั่วโมง ให้หา OT (ชั่วโมงลบ 8) ไม่งั้น 0',c:'C2',d:[['ชื่อ','ชั่วโมงทำงาน','ชั่วโมง OT'],['สมชาย',10.5,'']],a:'=IF(B2>8,B2-8,0)',h:'ค่าเมื่อจริงคือ B2-8',x:[{B2:7}]},
+{l:2,f:'IF',t:'ค่าปรับคืนช้า',q:'ที่ C2 ถ้าคืนช้ามากกว่า 0 วัน ปรับวันละ 10 บาท ไม่งั้น 0',c:'C2',d:[['ผู้ยืม','วันที่เกิน','ค่าปรับ'],['เอย',4,'']],a:'=IF(B2>0,B2*10,0)',h:'ค่าปรับ = วันที่เกิน x 10',x:[{B2:0}]},
+{l:2,f:'IF',t:'เกินงบหรือไม่',q:'ที่ D2 ถ้าใช้จริงมากกว่างบ ให้ขึ้นว่า เกินงบ ไม่งั้นขึ้นว่า ในงบ',c:'D2',d:[['โครงการ','งบ','ใช้จริง','สถานะ'],['งานปีใหม่',50000,53400,'']],a:'=IF(C2>B2,"เกินงบ","ในงบ")',h:'เทียบใช้จริงกับงบ C2>B2',x:[{C2:48000}]},
+{l:2,f:'IF',t:'ส่วนลดสมาชิก',q:'ที่ D2 ถ้าเป็นสมาชิก (ใช่) ลด 5% ไม่งั้นราคาเดิม',c:'D2',d:[['ลูกค้า','ยอดซื้อ','สมาชิก','ยอดสุทธิ'],['คุณจอย',2400,'ใช่','']],a:'=IF(C2="ใช่",B2*0.95,B2)',h:'ลด 5% คือคูณ 0.95',x:[{C2:'ไม่ใช่'}]},
+{l:2,f:'IF',t:'เตือนหมดอายุ',q:'ที่ C2 ถ้าวันคงเหลือ 0 หรือน้อยกว่า ให้ขึ้นว่า หมดอายุ ไม่งั้นปล่อยว่าง ("")',c:'C2',d:[['สินค้า','วันคงเหลือ','เตือน'],['นมกล่อง',-3,'']],a:'=IF(B2<=0,"หมดอายุ","")',h:'ค่าว่างพิมพ์ว่า ""',x:[{B2:12}]},
+// ระดับ 3 นับและรวมตามเงื่อนไข
+{l:3,f:'COUNTIF',t:'นับบิลที่ชำระแล้ว',q:'ที่ B8 นับว่ามีบิลที่ชำระแล้วกี่ใบ',c:'B8',d:[['เลขบิล','สถานะ'],['INV001','ชำระแล้ว'],['INV002','ค้างชำระ'],['INV003','ชำระแล้ว'],['INV004','ชำระแล้ว'],['INV005','ค้างชำระ'],['',''],['ชำระแล้ว','']],a:'=COUNTIF(B2:B6,"ชำระแล้ว")',h:'=COUNTIF(ช่วงสถานะ,"ชำระแล้ว")',x:[{B3:'ชำระแล้ว'}]},
+{l:3,f:'SUMIF',t:'ยอดขายสาขาบางนา',q:'ที่ B8 รวมยอดขายเฉพาะสาขาบางนา',c:'B8',d:[['สาขา','ยอดขาย'],['บางนา',1200],['สายไหม',900],['บางนา',1500],['ลาดพร้าว',700],['บางนา',600],['',''],['รวมบางนา','']],a:'=SUMIF(A2:A6,"บางนา",B2:B6)',h:'ลำดับคือ ช่วงที่เช็ก, เงื่อนไข, ช่วงที่จะรวม'},
+{l:3,f:'COUNTIF',t:'นับคนสอบผ่าน',q:'ที่ B9 นับคนที่ได้คะแนนตั้งแต่ 50',c:'B9',d:[['ชื่อ','คะแนน'],['ก้อย',78],['บอส',45],['มิว',92],['ต้น',50],['นุ่น',38],['เอ',66],['',''],['คนผ่าน','']],a:'=COUNTIF(B2:B7,">=50")',h:'เงื่อนไขตัวเลขใส่ใน " " เช่น ">=50"'},
+{l:3,f:'SUMIF',t:'รวมออเดอร์ใหญ่',q:'ที่ B9 รวมยอดเฉพาะออเดอร์ที่มากกว่า 1,000',c:'B9',d:[['ออเดอร์','ยอด'],['A1',850],['A2',1450],['A3',2300],['A4',990],['A5',1010],['A6',600],['',''],['รวมออเดอร์ใหญ่','']],a:'=SUMIF(B2:B7,">1000")',h:'ช่วงที่เช็กกับช่วงที่รวมเป็นช่วงเดียวกัน ใส่แค่สองค่าได้'},
+{l:3,f:'AVERAGEIF',t:'คะแนนเฉลี่ยห้อง 1',q:'ที่ C9 หาคะแนนเฉลี่ยของห้อง ม.1/1',c:'C9',d:[['ชื่อ','ห้อง','คะแนน'],['ก้อย','ม.1/1',78],['บอส','ม.1/2',65],['มิว','ม.1/1',92],['ต้น','ม.1/2',70],['นุ่น','ม.1/1',81],['เอ','ม.1/2',59],['','',''],['','เฉลี่ย ม.1/1','']],a:'=AVERAGEIF(B2:B7,"ม.1/1",C2:C7)',h:'AVERAGEIF ใช้ลำดับเดียวกับ SUMIF'},
+{l:3,f:'SUMIFS',t:'ยอดขายสาขาและเดือน',q:'ที่ C8 รวมยอดขายสาขาบางนา เดือน ม.ค.',c:'C8',d:[['สาขา','เดือน','ยอดขาย'],['บางนา','ม.ค.',1200],['บางนา','ก.พ.',900],['สายไหม','ม.ค.',1500],['บางนา','ม.ค.',800],['สายไหม','ก.พ.',600],['','',''],['','รวม','']],a:'=SUMIFS(C2:C6,A2:A6,"บางนา",B2:B6,"ม.ค.")',h:'SUMIFS ใส่ช่วงที่จะรวมไว้ตัวแรก แล้วตามด้วยคู่ ช่วงเช็ก,เงื่อนไข'},
+{l:3,f:'COUNTIFS',t:'นับเซลส์ที่ทำถึง',q:'ที่ C9 นับพนักงานแผนก ขาย ที่ยอดตั้งแต่ 50,000',c:'C9',d:[['ชื่อ','แผนก','ยอด'],['สมชาย','ขาย',62000],['วิภา','ขาย',48000],['อรุณ','บัญชี',70000],['นภา','ขาย',55000],['เจ','ขาย',51000],['บี','การตลาด',90000],['','',''],['','จำนวน','']],a:'=COUNTIFS(B2:B7,"ขาย",C2:C7,">=50000")',h:'COUNTIFS ใส่เป็นคู่ ช่วงเช็ก,เงื่อนไข ได้หลายคู่'},
+{l:3,f:'COUNTIF',t:'นับคนที่ยังไม่ส่งงาน',q:'ที่ B9 นับคนที่ช่องวันที่ส่งยังว่าง',c:'B9',d:[['ชื่อ','วันที่ส่ง'],['ก้อย','2/12'],['บอส',''],['มิว','3/12'],['ต้น',''],['นุ่น',''],['เอ','1/12'],['',''],['ยังไม่ส่ง','']],a:'=COUNTIF(B2:B7,"")',h:'เงื่อนไขเซลล์ว่างคือ ""',x:[{B3:'4/12'}]},
+{l:3,f:'SUMIF',t:'ค่าน้ำมันทั้งเดือน',q:'ที่ C9 รวมค่าใช้จ่ายหมวด ค่าน้ำมัน',c:'C9',d:[['วันที่','หมวด','บาท'],['1/12','ค่าน้ำมัน',800],['3/12','ค่าอาหาร',250],['8/12','ค่าน้ำมัน',1000],['12/12','ค่าทางด่วน',120],['20/12','ค่าน้ำมัน',950],['28/12','ค่าอาหาร',300],['','',''],['','ค่าน้ำมัน','']],a:'=SUMIF(B2:B7,"ค่าน้ำมัน",C2:C7)',h:'=SUMIF(ช่วงหมวด,"ค่าน้ำมัน",ช่วงบาท)'},
+{l:3,f:'COUNTIF',t:'นับจากเซลล์เงื่อนไข',q:'ที่ E3 นับว่าสินค้าใน E2 ถูกสั่งกี่ครั้ง',c:'E3',d:[['สินค้า','จำนวน','','','ค้นหา'],['กาแฟ',2,'','',"ชาเขียว"],['ชาเขียว',1,'','',''],['กาแฟ',3,'','',''],['โกโก้',1,'','',''],['ชาเขียว',2,'','',''],['ชาเขียว',1,'','','']],a:'=COUNTIF(A2:A7,E2)',h:'เงื่อนไขอ้างอิงเซลล์ได้เลย ไม่ต้องใส่ " "',x:[{E2:'กาแฟ'}]},
+{l:3,f:'SUMIF',t:'รวมยอดที่มากกว่าค่าในเซลล์',q:'ที่ E3 รวมยอดที่มากกว่าค่าใน E2',c:'E3',d:[['ออเดอร์','ยอด','','','มากกว่า'],['A1',1200,'','',1000],['A2',800,'','',''],['A3',2500,'','',''],['A4',950,'','',''],['A5',1800,'','',''],['A6',400,'','','']],a:'=SUMIF(B2:B7,">"&E2)',h:'ต่อเครื่องหมายกับเซลล์ด้วย & เช่น ">"&E2'},
+{l:3,f:'SUMIFS',t:'รวมยอดในช่วงราคา',q:'ที่ B9 รวมยอดที่อยู่ระหว่าง 1,000 ถึง 5,000 (รวมทั้งสองค่า)',c:'B9',d:[['ออเดอร์','ยอด'],['A1',650],['A2',1000],['A3',3200],['A4',5000],['A5',7400],['A6',2100],['',''],['รวม','']],a:'=SUMIFS(B2:B7,B2:B7,">=1000",B2:B7,"<=5000")',h:'ใช้ SUMIFS ใส่เงื่อนไข >= และ <= กับช่วงเดียวกัน'},
+{l:3,f:'COUNTIF',t:'นับออเดอร์ที่ไม่ยกเลิก',q:'ที่ B9 นับออเดอร์ที่สถานะไม่ใช่ ยกเลิก',c:'B9',d:[['ออเดอร์','สถานะ'],['A1','ส่งแล้ว'],['A2','ยกเลิก'],['A3','รอส่ง'],['A4','ส่งแล้ว'],['A5','ยกเลิก'],['A6','ส่งแล้ว'],['',''],['ไม่ยกเลิก','']],a:'=COUNTIF(B2:B7,"<>ยกเลิก")',h:'ไม่เท่ากับใช้ <> เช่น "<>ยกเลิก"',x:[{B3:'ส่งแล้ว'}]},
+{l:3,f:'AVERAGEIF',t:'ยอดเฉลี่ยไม่นับวันศูนย์',q:'ที่ B9 หายอดขายเฉลี่ยเฉพาะวันที่ยอดมากกว่า 0',c:'B9',d:[['วัน','ยอด'],['1',3200],['2',0],['3',2800],['4',4100],['5',0],['6',3900],['',''],['เฉลี่ย','']],a:'=AVERAGEIF(B2:B7,">0")',h:'=AVERAGEIF(ช่วง,">0")'},
+{l:3,f:'COUNTIF',t:'สัดส่วนบิลที่ชำระแล้ว',q:'ที่ B8 หาสัดส่วนบิลที่ชำระแล้วต่อบิลทั้งหมด ตอบเป็นทศนิยม',c:'B8',d:[['เลขบิล','สถานะ'],['INV001','ชำระแล้ว'],['INV002','ค้างชำระ'],['INV003','ชำระแล้ว'],['INV004','ชำระแล้ว'],['INV005','ค้างชำระ'],['',''],['สัดส่วน','']],a:'=COUNTIF(B2:B6,"ชำระแล้ว")/COUNTA(B2:B6)',h:'นับที่ชำระแล้ว หารด้วยจำนวนบิลทั้งหมด (COUNTA)',x:[{B3:'ชำระแล้ว'}]},
+{l:3,f:'SUMIFS',t:'ยอดค้างของลูกค้าหนึ่งราย',q:'ที่ C9 รวมยอดของ ร้านเจ๊นก ที่สถานะ ค้างชำระ',c:'C9',d:[['ลูกค้า','สถานะ','ยอด'],['ร้านเจ๊นก','ค้างชำระ',1500],['ร้านป้าแดง','ค้างชำระ',900],['ร้านเจ๊นก','ชำระแล้ว',2000],['ร้านเจ๊นก','ค้างชำระ',750],['ร้านป้าแดง','ชำระแล้ว',600],['ร้านเจ๊นก','ค้างชำระ',300],['','',''],['','ยอดค้าง','']],a:'=SUMIFS(C2:C7,A2:A7,"ร้านเจ๊นก",B2:B7,"ค้างชำระ")',h:'สองเงื่อนไขใช้ SUMIFS'},
+{l:3,f:'COUNTIFS',t:'ออเดอร์ LINE ที่ส่งแล้ว',q:'ที่ C9 นับออเดอร์ช่องทาง LINE ที่ส่งแล้ว',c:'C9',d:[['ออเดอร์','ช่องทาง','สถานะ'],['A1','LINE','ส่งแล้ว'],['A2','Facebook','ส่งแล้ว'],['A3','LINE','รอส่ง'],['A4','LINE','ส่งแล้ว'],['A5','TikTok','ส่งแล้ว'],['A6','LINE','ส่งแล้ว'],['','',''],['','จำนวน','']],a:'=COUNTIFS(B2:B7,"LINE",C2:C7,"ส่งแล้ว")',h:'COUNTIFS สองคู่ ช่องทางกับสถานะ',x:[{C2:'รอส่ง'}]},
+{l:3,f:'COUNTIF',t:'นับสินค้าที่ขึ้นต้นด้วยคำ',q:'ที่ B9 นับสินค้าที่ชื่อขึ้นต้นด้วยคำว่า เสื้อ',c:'B9',d:[['สินค้า','ราคา'],['เสื้อยืด',199],['กางเกงยีนส์',590],['เสื้อเชิ้ต',450],['หมวก',150],['เสื้อแจ็กเก็ต',890],['ถุงเท้า',49],['',''],['จำนวน','']],a:'=COUNTIF(A2:A7,"เสื้อ*")',h:'* แทนตัวอักษรอะไรก็ได้ เช่น "เสื้อ*"',x:[{A3:'เสื้อกล้าม'}]},
+// ระดับ 4 ค้นหาข้อมูล
+{l:4,f:'VLOOKUP',t:'ดึงราคาจากรหัส',q:'ที่ E3 ดึงราคาของรหัสใน E2',c:'E3',d:[['รหัส','ชื่อสินค้า','ราคา','','ค้นหา'],['P001','ปากกา',15,'','P003'],['P002','ดินสอ',8,'',''],['P003','ยางลบ',10,'',''],['P004','ไม้บรรทัด',20,'','']],a:'=VLOOKUP(E2,A2:C5,3,FALSE)',h:'=VLOOKUP(ค่าที่หา,ตาราง,คอลัมน์ที่ต้องการ,FALSE) ราคาอยู่คอลัมน์ที่ 3'},
+{l:4,f:'XLOOKUP',t:'ดึงชื่อสินค้าด้วย XLOOKUP',q:'ที่ E3 ดึงชื่อสินค้าของรหัสใน E2 ด้วย XLOOKUP',c:'E3',d:[['รหัส','ชื่อสินค้า','ราคา','','ค้นหา'],['P001','ปากกา',15,'','P004'],['P002','ดินสอ',8,'',''],['P003','ยางลบ',10,'',''],['P004','ไม้บรรทัด',20,'','']],a:'=XLOOKUP(E2,A2:A5,B2:B5)',h:'=XLOOKUP(ค่าที่หา,ช่วงที่หา,ช่วงคำตอบ)',x:[{E2:'P002'}]},
+{l:4,f:'VLOOKUP',t:'ชื่อพนักงานจากรหัส',q:'ที่ F3 ดึงชื่อพนักงานของรหัสใน F2',c:'F3',d:[['รหัส','ชื่อ','แผนก','','','ค้นหา'],['E01','สมชาย','ขาย','','','E03'],['E02','วิภา','บัญชี','','',''],['E03','อรุณ','คลัง','','',''],['E04','นภา','ขาย','','','']],a:'=VLOOKUP(F2,A2:C5,2,FALSE)',h:'ชื่ออยู่คอลัมน์ที่ 2 ของตาราง',x:[{F2:'E01'}]},
+{l:4,f:'VLOOKUP',t:'แผนกจากรหัส',q:'ที่ F3 ดึงแผนกของรหัสใน F2',c:'F3',d:[['รหัส','ชื่อ','แผนก','','','ค้นหา'],['E01','สมชาย','ขาย','','','E02'],['E02','วิภา','บัญชี','','',''],['E03','อรุณ','คลัง','','',''],['E04','นภา','ขาย','','','']],a:'=VLOOKUP(F2,A2:C5,3,FALSE)',h:'แผนกอยู่คอลัมน์ที่ 3',x:[{F2:'E03'}]},
+{l:4,f:'VLOOKUP',t:'อัตราค่าคอมตามขั้น',q:'ที่ E3 หาอัตราค่าคอมของยอดขายใน E2 (ตารางแบบขั้นบันได)',c:'E3',d:[['ยอดตั้งแต่','อัตรา','','','ยอดขาย'],[0,0,'','',42000],[10000,0.02,'','',''],[30000,0.03,'','',''],[50000,0.05,'','','']],a:'=VLOOKUP(E2,A2:B5,2,TRUE)',h:'ตารางขั้นบันไดใช้ TRUE (หาค่าใกล้เคียงที่ไม่เกิน) และคอลัมน์แรกต้องเรียงน้อยไปมาก'},
+{l:4,f:'VLOOKUP',t:'เกรดจากตาราง',q:'ที่ E3 หาเกรดของคะแนนใน E2 จากตารางเกณฑ์',c:'E3',d:[['คะแนนตั้งแต่','เกรด','','','คะแนน'],[0,'F','','',77],[50,'D','','',''],[60,'C','','',''],[70,'B','','',''],[80,'A','','','']],a:'=VLOOKUP(E2,A2:B6,2,TRUE)',h:'เหมือนข้อก่อน ใช้ TRUE กับตารางเกณฑ์',x:[{E2:55},{E2:90}]},
+{l:4,f:'HLOOKUP',t:'ราคาตามไซซ์',q:'ที่ B5 ดึงราคาของไซซ์ใน B4 จากตารางแนวนอน',c:'B5',d:[['ไซซ์','S','M','L','XL'],['ราคา',250,270,290,320],['','','','',''],['ไซซ์ที่เลือก','L','','',''],['ราคา','','','','']],a:'=HLOOKUP(B4,B1:E2,2,FALSE)',h:'HLOOKUP หาในแถวแรก แล้วดึงค่าจากแถวที่กำหนด',x:[{B4:'S'}]},
+{l:4,f:'INDEX',t:'ชื่อคนลำดับที่ ...',q:'ที่ E3 ดึงชื่อคนลำดับที่ใน E2 จากรายชื่อ B2:B6',c:'E3',d:[['ลำดับ','ชื่อ','','','ลำดับที่'],[1,'ก้อย','','',3],[2,'บอส','','',''],[3,'มิว','','',''],[4,'ต้น','','',''],[5,'นุ่น','','','']],a:'=INDEX(B2:B6,E2)',h:'=INDEX(ช่วง,ลำดับแถว)'},
+{l:4,f:'MATCH',t:'สาขาอยู่ลำดับที่เท่าไร',q:'ที่ E3 หาว่าสาขาใน E2 อยู่ลำดับที่เท่าไรในรายการ A2:A6',c:'E3',d:[['สาขา','ยอด','','','สาขา'],['บางนา',1200,'','','สายไหม'],['ลาดพร้าว',900,'','',''],['สายไหม',1500,'','',''],['รังสิต',700,'','',''],['บางแค',600,'','','']],a:'=MATCH(E2,A2:A6,0)',h:'=MATCH(ค่าที่หา,ช่วง,0) เลข 0 คือหาแบบตรงตัว',x:[{E2:'รังสิต'}]},
+{l:4,f:'INDEX MATCH',t:'เบอร์โทรจากชื่อ',q:'ที่ E3 ดึงเบอร์โทรของชื่อใน E2 (เบอร์อยู่คอลัมน์ซ้ายของชื่อ)',c:'E3',d:[['เบอร์โทร','ชื่อ','','','ชื่อ'],['081-111-2222','สมชาย','','','นภา'],['082-333-4444','วิภา','','',''],['083-555-6666','อรุณ','','',''],['084-777-8888','นภา','','','']],a:'=INDEX(A2:A5,MATCH(E2,B2:B5,0))',h:'MATCH หาตำแหน่งชื่อ แล้วให้ INDEX ดึงเบอร์ในตำแหน่งนั้น',x:[{E2:'วิภา'}]},
+{l:4,f:'XLOOKUP',t:'XLOOKUP ดึงค่าทางซ้าย',q:'ที่ E3 ดึงรหัสลูกค้าของชื่อร้านใน E2 ด้วย XLOOKUP',c:'E3',d:[['รหัส','ชื่อร้าน','','','ชื่อร้าน'],['C01','ร้านเจ๊นก','','','ร้านป้าแดง'],['C02','ร้านป้าแดง','','',''],['C03','ร้านลุงดำ','','',''],['C04','ร้านพี่หมี','','','']],a:'=XLOOKUP(E2,B2:B5,A2:A5)',h:'XLOOKUP ช่วงคำตอบอยู่ทางซ้ายได้',x:[{E2:'ร้านลุงดำ'}]},
+{l:4,f:'XLOOKUP',t:'หาไม่เจอให้ขึ้นข้อความ',q:'ที่ E3 ดึงชื่อสินค้าของรหัสใน E2 ถ้าไม่มีให้ขึ้นว่า ไม่พบ',c:'E3',d:[['รหัส','ชื่อสินค้า','ราคา','','ค้นหา'],['P001','ปากกา',15,'','P009'],['P002','ดินสอ',8,'',''],['P003','ยางลบ',10,'',''],['P004','ไม้บรรทัด',20,'','']],a:'=XLOOKUP(E2,A2:A5,B2:B5,"ไม่พบ")',h:'XLOOKUP ค่าตัวที่ 4 คือคำที่จะขึ้นเมื่อหาไม่เจอ',x:[{E2:'P002'}]},
+{l:4,f:'IFERROR',t:'VLOOKUP ไม่ให้ขึ้น #N/A',q:'ที่ E3 ดึงราคาของรหัสใน E2 ถ้าไม่มีรหัสให้ขึ้น 0',c:'E3',d:[['รหัส','ชื่อสินค้า','ราคา','','ค้นหา'],['P001','ปากกา',15,'','P007'],['P002','ดินสอ',8,'',''],['P003','ยางลบ',10,'',''],['P004','ไม้บรรทัด',20,'','']],a:'=IFERROR(VLOOKUP(E2,A2:C5,3,FALSE),0)',h:'ครอบ VLOOKUP ด้วย IFERROR(...,0)',x:[{E2:'P003'}]},
+{l:4,f:'VLOOKUP',t:'ราคา x จำนวนจากตาราง',q:'ที่ E4 หายอดเงิน ราคาของรหัสใน E2 คูณจำนวนใน E3',c:'E4',d:[['รหัส','ชื่อสินค้า','ราคา','','สั่งซื้อ'],['P001','ปากกา',15,'','P002'],['P002','ดินสอ',8,'',36],['P003','ยางลบ',10,'',''],['P004','ไม้บรรทัด',20,'','']],a:'=VLOOKUP(E2,A2:C5,3,FALSE)*E3',h:'ดึงราคาด้วย VLOOKUP แล้วคูณจำนวน'},
+{l:4,f:'VLOOKUP',t:'ราคาหลังส่วนลดตามระดับสมาชิก',q:'ที่ E4 หาราคาหลังลด ระดับสมาชิกใน E2 ยอดซื้อใน E3',c:'E4',d:[['ระดับ','ส่วนลด','','','ลูกค้า'],['Silver',0.05,'','','Gold'],['Gold',0.1,'','',2500],['Platinum',0.15,'','','']],a:'=E3*(1-VLOOKUP(E2,A2:B4,2,FALSE))',h:'ราคาหลังลด = ยอดซื้อ x (1 - ส่วนลด)',x:[{E2:'Platinum'}]},
+{l:4,f:'INDEX MATCH',t:'ราคาจากสินค้าและไซซ์',q:'ที่ G3 ดึงราคาของสินค้าใน G1 ไซซ์ใน G2',c:'G3',d:[['สินค้า','S','M','L','','สินค้า','เสื้อเชิ้ต'],['เสื้อยืด',199,219,239,'','ไซซ์','M'],['เสื้อเชิ้ต',390,420,450,'','ราคา',''],['แจ็กเก็ต',890,950,990,'','','']],a:'=INDEX(B2:D4,MATCH(G1,A2:A4,0),MATCH(G2,B1:D1,0))',h:'INDEX(ตาราง,MATCH หาแถว,MATCH หาคอลัมน์)',x:[{G1:'แจ็กเก็ต',G2:'S'}]},
+{l:4,f:'XLOOKUP',t:'ดึงยอดแล้วคิด VAT',q:'ที่ E3 ดึงยอดของเลขบิลใน E2 แล้วคิด VAT 7% ปัด 2 ตำแหน่ง',c:'E3',d:[['เลขบิล','ลูกค้า','ยอด','','เลขบิล'],['INV001','ร้านเจ๊นก',1250,'','INV002'],['INV002','ร้านป้าแดง',3480,'',''],['INV003','ร้านลุงดำ',915,'','']],a:'=ROUND(XLOOKUP(E2,A2:A4,C2:C4)*7%,2)',h:'ดึงยอดด้วย XLOOKUP คูณ 7% แล้วครอบด้วย ROUND(...,2)'}
+];
+
+const TPL={d:[['วันที่','รายการ','หมวด','ประเภท','จำนวนเงิน','','สรุป','ยอด'],['1/12','เงินเดือน','รายได้','รับ',18000,'','รวมรายรับ',''],['2/12','ค่าเช่าห้อง','ที่พัก','จ่าย',4500,'','รวมรายจ่าย',''],['3/12','ข้าวกลางวัน','อาหาร','จ่าย',60,'','คงเหลือ',''],['5/12','ขายของออนไลน์','รายได้','รับ',2500,'','จำนวนรายการจ่าย',''],['8/12','ค่าน้ำมัน','เดินทาง','จ่าย',800,'','ค่าอาหารทั้งหมด',''],['10/12','ซื้อกับข้าว','อาหาร','จ่าย',450,'','สัดส่วนเงินเหลือ',''],['15/12','ค่าโทรศัพท์','สาธารณูปโภค','จ่าย',399,'','สถานะ',''],['20/12','ข้าวเย็น','อาหาร','จ่าย',120,'','','']],
+steps:[
+{f:'SUMIF',c:'H2',t:'ขั้น 1 รวมรายรับ',q:'ที่ H2 รวมเงินทุกแถวที่ประเภทเป็น รับ',a:'=SUMIF(D2:D9,"รับ",E2:E9)',h:'=SUMIF(ช่วงประเภท,"รับ",ช่วงจำนวนเงิน)'},
+{f:'SUMIF',c:'H3',t:'ขั้น 2 รวมรายจ่าย',q:'ที่ H3 รวมเงินทุกแถวที่ประเภทเป็น จ่าย',a:'=SUMIF(D2:D9,"จ่าย",E2:E9)',h:'เหมือนขั้น 1 แต่เปลี่ยนเงื่อนไขเป็น "จ่าย"'},
+{f:'-',c:'H4',t:'ขั้น 3 เงินคงเหลือ',q:'ที่ H4 หาเงินคงเหลือ รายรับลบรายจ่าย',a:'=H2-H3',h:'อ้างอิงผลของขั้น 1 และขั้น 2'},
+{f:'COUNTIF',c:'H5',t:'ขั้น 4 นับรายการจ่าย',q:'ที่ H5 นับว่ามีรายการจ่ายกี่รายการ',a:'=COUNTIF(D2:D9,"จ่าย")',h:'=COUNTIF(ช่วงประเภท,"จ่าย")',x:[{D9:'รับ'}]},
+{f:'SUMIFS',c:'H6',t:'ขั้น 5 ค่าอาหารทั้งหมด',q:'ที่ H6 รวมรายจ่ายหมวด อาหาร',a:'=SUMIFS(E2:E9,D2:D9,"จ่าย",C2:C9,"อาหาร")',h:'สองเงื่อนไขใช้ SUMIFS ช่วงที่จะรวมใส่ก่อน'},
+{f:'IFERROR',c:'H7',t:'ขั้น 6 สัดส่วนเงินเหลือ',q:'ที่ H7 หาสัดส่วนเงินคงเหลือต่อรายรับ ถ้าหารไม่ได้ให้ขึ้น 0',a:'=IFERROR(H4/H2,0)',h:'=IFERROR(คงเหลือ/รายรับ,0)',x:[{E2:0,E5:0}]},
+{f:'IF',c:'H8',t:'ขั้น 7 สถานะเดือนนี้',q:'ที่ H8 ถ้าคงเหลือน้อยกว่า 0 ให้ขึ้นว่า ใช้เกิน ไม่งั้นขึ้นว่า ยังเหลือ',a:'=IF(H4<0,"ใช้เกิน","ยังเหลือ")',h:'=IF(H4<0,"ใช้เกิน","ยังเหลือ")',x:[{E3:40000}]}]};
+TPL.steps.forEach((st,k)=>EX.push(Object.assign({l:5,d:TPL.d,pre:TPL.steps.slice(0,k).map(p=>[p.c,p.a])},st)));
+function toSheet(d){const s={};d.forEach((r,i)=>r.forEach((v,j)=>{if(v!==''&&v!==null)s[String.fromCharCode(65+j)+(i+1)]=v}));return s}
+function pert(s,f,add,skip){const o={};for(const k in s){const v=s[k];o[k]=typeof v==='number'&&k!==skip&&!/^[A-Z]1$/.test(k)?(Number.isInteger(v)?Math.round(v*f)+add:Math.round(v*f*100)/100):v}return o}
+function sheets(e){const m=toSheet(e.d);const all=[m,pert(m,1.37,0),pert(m,0.61,3)].concat((e.x||[]).map(o=>Object.assign({},m,o)));(e.pre||[]).forEach(([c,f])=>all.forEach(s=>{const r=XL.run(f,s);if(!r.e)s[c]=r.v}));return all}
+{
+const ERR={noeq:'สูตรใน Excel ต้องขึ้นต้นด้วยเครื่องหมาย =',thai:'ข้อความภาษาไทยในสูตรต้องอยู่ในเครื่องหมายคำพูด เช่น "บางนา"',smartquote:'เครื่องหมายคำพูดเป็นแบบโค้ง ลองพิมพ์ " แบบตรงจากแป้นพิมพ์',quote:'เครื่องหมายคำพูดยังไม่ครบคู่',syntax:'สูตรยังพิมพ์ไม่ครบ ลองเช็กวงเล็บและเครื่องหมายจุลภาค',args:'จำนวนค่าในวงเล็บยังไม่ถูก ลองเช็กว่าแต่ละส่วนคั่นด้วยจุลภาคครบ'};
+const XLE={'#DIV/0!':'สูตรหารด้วยศูนย์','#VALUE!':'สูตรเอาข้อความไปคำนวณเป็นตัวเลข หรือเลือกช่วงไม่ตรงกัน','#N/A':'หาค่าที่ต้องการไม่เจอ','#REF!':'อ้างอิงเกินขอบตาราง'};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=v=>v===null||v===undefined?'':typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:4}):typeof v==='boolean'?(v?'TRUE':'FALSE'):String(v);
+const KEY='edm_xlp_data';
+let S={lv:1,cur:0,fx:{},tries:{},done:{},shown:{},fb:{},fbk:{},pts:0};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.done)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
+const lvIdx=l=>EX.map((e,i)=>i).filter(i=>EX[i].l===l);
+const SYM=[['=','เริ่มสูตร/เท่ากับ'],['+','บวก'],['-','ลบ'],['*','คูณ'],['/','หาร'],['^','ยกกำลัง'],['%','เปอร์เซ็นต์'],['.','ทศนิยม'],['(','เปิดวงเล็บ'],[')','ปิดวงเล็บ'],[',','คั่นค่า'],[':','ถึง (ช่วง)'],['"','ข้อความ'],['&','ต่อข้อความ'],['$','ล็อกเซลล์'],['>','มากกว่า'],['<','น้อยกว่า'],['>=','ตั้งแต่'],['<=','ไม่เกิน'],['<>','ไม่เท่ากับ'],['⌫','ลบตัวท้าย'],['CLR','ล้างสูตร']];
+function keys(e){const fn=e.f.split(' ').filter(t=>/^[A-Z]+$/.test(t)).map(t=>[t+'(','สูตร '+t]);return fn.concat(SYM)}
+function render(){
+  const e=EX[S.cur],ids=lvIdx(S.lv);
+  $('lvs').innerHTML=LEVELS.map((n,i)=>{const L=lvIdx(i+1),d=L.filter(j=>S.done[j]).length;return`<button data-lv="${i+1}" aria-current="${S.lv===i+1}">${i<4?'ระดับ '+(i+1)+' ':'บทใหม่: '}${esc(n)} <small>${d}/${L.length}</small></button>`}).join('');
+  $('nums').innerHTML=ids.map(i=>`<button data-i="${i}" aria-current="${i===S.cur}" class="${S.done[i]?'done':''}" aria-label="ข้อ ${i+1}">${i+1}</button>`).join('');
+  $('task').innerHTML=`<div class="n">${e.l===5?'บทสร้างเทมเพลต ทำทีละขั้น จบบทได้เทมเพลตใช้งานจริง':'ข้อ '+(S.cur+1)+' จาก '+EX.length+' · ระดับ '+e.l}</div><h2>${esc(e.t)}</h2><span class="fn">${esc(e.f)}</span><p>${esc(e.q)}</p><p class="n">ช่องกรอบชมพูในตารางคือช่องที่ต้องใส่สูตร</p><p class="n">${S.tries[S.cur]&&!S.done[S.cur]?'คำใบ้: '+esc(e.h):'ทำถูกครั้งแรกได้ 10 คะแนน ถ้าต้องดูคำใบ้ได้ 5 คะแนน'}</p>`;
+  $('nb').textContent=e.c;$('fx').value=S.fx[S.cur]||'';
+  $('keys').innerHTML=keys(e).map(([k,t])=>`<button data-k="${esc(k)}" title="${esc(t)}"><b>${k==='CLR'?'ล้าง':esc(k)}</b><small>${esc(t)}</small></button>`).join('')+'<span class="tip">แตะหรือลากในตารางเพื่อใส่เซลล์</span>';
+  grid();fb();
+  const n=Object.keys(S.done).length;$('pts').textContent=S.pts+' คะแนน · '+n+'/'+EX.length+' ข้อ';
+}
+function grid(){
+  const e=EX[S.cur],sh=sheets(e)[0],cols=Math.max(...e.d.map(r=>r.length)),rows=e.d.length;let val=null;
+  if(S.done[S.cur]){const r=XL.run(S.fx[S.cur],sh);val=r.e?'':r.v}
+  let h='<tr><th></th>'+[...Array(cols)].map((_,c)=>`<th>${String.fromCharCode(65+c)}</th>`).join('')+'</tr>';
+  for(let r=1;r<=rows;r++){h+=`<tr><th>${r}</th>`;for(let c=0;c<cols;c++){const a=String.fromCharCode(65+c)+r,tg=a===e.c,v=tg?val:sh[a];
+    h+=`<td data-a="${a}" class="${typeof v==='number'?'num':''}${tg?' tg'+(S.done[S.cur]?' ok':''):''}${r===1?' hdr':''}"${tg?' tabindex="0" title="ช่องคำตอบ"':''}>${esc(fmt(v))}</td>`}h+='</tr>'}
+  $('grid').innerHTML=h}
+function fb(){const f=$('fb'),k=S.fbk[S.cur]||'',m=S.fb[S.cur];f.className='fb '+k;
+  let x=m?`${k==='ok'?'<b>ถูกต้อง</b> ':k==='no'?'<b>ยังไม่ใช่</b> ':''}${esc(m)}`:'พิมพ์สูตรในช่อง fx แล้วกดตรวจคำตอบ หรือกด Enter';
+  const row=[];if(k==='ok'&&S.cur<EX.length-1)row.push('<button class="ghost" id="nx">ข้อต่อไป</button>');
+  if(EX[S.cur].l===5&&lvIdx(5).every(i=>S.done[i])){x+='<br>เทมเพลตรายรับ-รายจ่ายของคุณครบแล้ว กดคัดลอกแล้ววางใน Excel ที่เซลล์ A1 จะได้ตารางพร้อมสูตรทั้งหมด';row.push('<button class="ghost" id="cp">คัดลอกเทมเพลตไปวางใน Excel</button>')}
+  if(k==='no'&&S.tries[S.cur]>=2&&!S.shown[S.cur])row.push('<button class="ghost" id="sa">ดูเฉลย</button>');
+  f.innerHTML=x+(row.length?`<div class="row">${row.join('')}</div>`:'')}
+const KTH={"ๅ": "1", "ภ": "4", "ถ": "5", "ุ": "6", "ึ": "7", "ค": "8", "ต": "9", "จ": "0", "ข": "-", "ช": "=", "ๆ": "q", "ไ": "w", "ำ": "e", "พ": "r", "ะ": "t", "ั": "y", "ี": "u", "ร": "i", "น": "o", "ย": "p", "บ": "[", "ล": "]", "ฃ": "\\", "ฟ": "a", "ห": "s", "ก": "d", "ด": "f", "เ": "g", "้": "h", "่": "j", "า": "k", "ส": "l", "ว": ";", "ง": "'", "ผ": "z", "ป": "x", "แ": "c", "อ": "v", "ิ": "b", "ื": "n", "ท": "m", "ม": ",", "ใ": ".", "ฝ": "/", "๑": "@", "๒": "#", "๓": "$", "๔": "%", "ู": "^", "฿": "&", "๕": "*", "๖": "(", "๗": ")", "๘": "_", "๙": "+", "๐": "Q", "ฎ": "E", "ฑ": "R", "ธ": "T", "ํ": "Y", "๊": "U", "ณ": "I", "ฯ": "O", "ญ": "P", "ฐ": "{", "ฅ": "|", "ฤ": "A", "ฆ": "S", "ฏ": "D", "โ": "F", "ฌ": "G", "็": "H", "๋": "J", "ษ": "K", "ศ": "L", "ซ": ":", "ฉ": "C", "ฮ": "V", "ฺ": "B", "์": "N", "ฒ": "<", "ฬ": ">", "ฦ": "?"};
+const KFULL={"ๅ": "1", "/": "2", "-": "3", "ภ": "4", "ถ": "5", "ุ": "6", "ึ": "7", "ค": "8", "ต": "9", "จ": "0", "ข": "-", "ช": "=", "ๆ": "q", "ไ": "w", "ำ": "e", "พ": "r", "ะ": "t", "ั": "y", "ี": "u", "ร": "i", "น": "o", "ย": "p", "บ": "[", "ล": "]", "ฃ": "\\", "ฟ": "a", "ห": "s", "ก": "d", "ด": "f", "เ": "g", "้": "h", "่": "j", "า": "k", "ส": "l", "ว": ";", "ง": "'", "ผ": "z", "ป": "x", "แ": "c", "อ": "v", "ิ": "b", "ื": "n", "ท": "m", "ม": ",", "ใ": ".", "ฝ": "/", "%": "~", "+": "!", "๑": "@", "๒": "#", "๓": "$", "๔": "%", "ู": "^", "฿": "&", "๕": "*", "๖": "(", "๗": ")", "๘": "_", "๙": "+", "๐": "Q", "\"": "W", "ฎ": "E", "ฑ": "R", "ธ": "T", "ํ": "Y", "๊": "U", "ณ": "I", "ฯ": "O", "ญ": "P", "ฐ": "{", ",": "}", "ฅ": "|", "ฤ": "A", "ฆ": "S", "ฏ": "D", "โ": "F", "ฌ": "G", "็": "H", "๋": "J", "ษ": "K", "ศ": "L", "ซ": ":", ".": "\"", "(": "Z", ")": "X", "ฉ": "C", "ฮ": "V", "ฺ": "B", "์": "N", "?": "M", "ฒ": "<", "ฬ": ">", "ฦ": "?"};
+function unthai(src,full){if(full)return[...src].map(c=>KFULL[c]??c).join('');let q=false,o='';for(const ch of src){if(ch==='"')q=!q;o+=(!q&&KTH[ch])?KTH[ch]:ch}return o}
+function check(){
+  const e=EX[S.cur];let src=$('fx').value.replace(/[\u201C\u201D\u201E\u201F\u2033]/g,'"').replace(/[\u2018\u2019]/g,"'");if(src!==$('fx').value)$('fx').value=src;S.fx[S.cur]=src;
+  if(!src.trim()){S.fb[S.cur]='พิมพ์สูตรในช่อง fx ก่อนนะ';S.fbk[S.cur]='no';fb();return}
+  if(S.done[S.cur])return;
+  const sh=sheets(e),exp=sh.map(s=>XL.run(e.a,s)),res=sh.map(s=>XL.run(src,s)),m=res[0];
+  let msg,ok=false;
+  let lay=null;if(m.e&&(m.e.code==='thai'||m.e.code==='noeq'||m.e.code==='syntax')&&/[\u0E00-\u0E7F]/.test(src)){for(const f of [0,1]){let u=unthai(src.trim(),f);if(!u.startsWith('='))u='='+u;const r=XL.run(u,sh[0]);if(!r.e){lay=u;break}}}
+  if(lay)msg='ดูเหมือนแป้นพิมพ์ยังเป็นภาษาไทยอยู่ สูตรที่ตั้งใจพิมพ์น่าจะเป็น '+lay+' ให้เปลี่ยนแป้นเป็นภาษาอังกฤษ (ปุ่ม ~ หรือ Alt+Shift) แล้วพิมพ์ใหม่';
+  else if(m.e){const c=m.e;msg=c.code?ERR[c.code]:c.xl==='#NAME?'?`Excel ไม่รู้จักชื่อ ${c.name} ลองเช็กการสะกดชื่อสูตร`:`ได้ ${c.xl} แปลว่า${XLE[c.xl]||'สูตรมีปัญหา'}`}
+  else if(m.refs.has(e.c))msg=`สูตรอ้างอิงเซลล์ ${e.c} ซึ่งเป็นช่องคำตอบเอง Excel จะเตือนว่าอ้างอิงวนรอบ`;
+  else{const mainOk=XL.same(m.v,exp[0].v),allOk=res.every((r,i)=>exp[i].e?true:!r.e&&XL.same(r.v,exp[i].v));
+    if(allOk){ok=true;msg='ได้ '+fmt(m.v)+' และสูตรยังใช้ได้เมื่อข้อมูลเปลี่ยน'}
+    else msg=mainOk?'ได้คำตอบถูก แต่ถ้าข้อมูลในตารางเปลี่ยน สูตรนี้จะให้ผลผิด ลองอ้างอิงเซลล์แทนการพิมพ์ค่าตรงๆ และเช็กเงื่อนไขให้ครบ':'ได้ '+fmt(m.v)+' ซึ่งยังไม่ตรงกับคำตอบ'}
+  S.tries[S.cur]=(S.tries[S.cur]||0)+1;
+  if(ok){S.done[S.cur]=1;if(!S.shown[S.cur])S.pts+=S.tries[S.cur]===1?10:5}
+  S.fb[S.cur]=msg;S.fbk[S.cur]=ok?'ok':'no';save();render()}
+const fxEl=$('fx');let caret=null,lastIns=null,drag=null;
+const keep=()=>{caret=[fxEl.selectionStart??fxEl.value.length,fxEl.selectionEnd??fxEl.value.length]};
+['keyup','click','select','focus'].forEach(t=>fxEl.addEventListener(t,keep));
+function ins(k){const f=fxEl;let[a,b]=caret||[f.value.length,f.value.length];lastIns=null;
+  if(k==='CLR'){f.value='';a=b=0;k=''}else if(k==='⌫'){if(a===b&&a>0)a--;k=''}
+  else if(!f.value.trim()&&k!=='='){f.value='=';a=b=1}
+  f.value=f.value.slice(0,a)+k+f.value.slice(b);const p=a+k.length;caret=[p,p];if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)){f.focus();try{f.setSelectionRange(p,p)}catch(e){}}S.fx[S.cur]=f.value;save()}
+function go(i){S.fx[S.cur]=fxEl.value;S.cur=i;S.lv=EX[i].l;caret=null;lastIns=null;save();render()}
+const rc=a=>[a.charCodeAt(0),+a.slice(1)];
+function rangeTxt(a,b){if(a===b)return a;const[c1,r1]=rc(a),[c2,r2]=rc(b);return String.fromCharCode(Math.min(c1,c2))+Math.min(r1,r2)+':'+String.fromCharCode(Math.max(c1,c2))+Math.max(r1,r2)}
+function mark(a,b){document.querySelectorAll('#grid td.sel').forEach(t=>t.classList.remove('sel'));if(!a)return;const[c1,r1]=rc(a),[c2,r2]=rc(b);document.querySelectorAll('#grid td[data-a]').forEach(t=>{const[c,r]=rc(t.dataset.a);if(c>=Math.min(c1,c2)&&c<=Math.max(c1,c2)&&r>=Math.min(r1,r2)&&r<=Math.max(r1,r2))t.classList.add('sel')})}
+function put(txt){let v=fxEl.value,s,e;if(!v.trim()){v='=';caret=[1,1];lastIns=null}
+  if(lastIns){s=lastIns.s;e=lastIns.s+lastIns.n}else[s,e]=caret||[v.length,v.length];
+  fxEl.value=v.slice(0,s)+txt+v.slice(e);lastIns={s,n:txt.length};const p=s+txt.length;caret=[p,p];S.fx[S.cur]=fxEl.value}
+$('grid').addEventListener('pointerdown',ev=>{const td=ev.target.closest('td[data-a]');if(!td||S.done[S.cur])return;
+  if(td.dataset.a===EX[S.cur].c){fxEl.focus();return}
+  ev.preventDefault();if(lastIns&&caret&&caret[0]!==lastIns.s+lastIns.n)lastIns=null;
+  drag={a:td.dataset.a,b:td.dataset.a,m:ev.pointerType==='mouse'};put(td.dataset.a);mark(drag.a,drag.b)});
+document.addEventListener('pointermove',ev=>{if(!drag)return;const el=document.elementFromPoint(ev.clientX,ev.clientY),td=el&&el.closest?el.closest('#grid td[data-a]'):null;
+  if(td&&td.dataset.a!==drag.b&&td.dataset.a!==EX[S.cur].c){drag.b=td.dataset.a;put(rangeTxt(drag.a,drag.b));mark(drag.a,drag.b)}});
+const endDrag=()=>{if(!drag)return;const m=drag.m;drag=null;if(m){fxEl.focus();try{fxEl.setSelectionRange(caret[0],caret[1])}catch(e){}}save()};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+$('lvs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const L=lvIdx(+b.dataset.lv);go(L.find(i=>!S.done[i])??L[0])});
+$('nums').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)go(+b.dataset.i)});
+$('keys').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)ins(b.dataset.k)});
+$('go').addEventListener('click',check);
+$('fx').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();check()}});
+$('fx').addEventListener('input',()=>{lastIns=null;keep();S.fx[S.cur]=$('fx').value;save()});
+$('fb').addEventListener('click',ev=>{
+  if(ev.target.id==='cp'){const F={};TPL.steps.forEach(st=>F[st.c]=st.a);const tsv=TPL.d.map((r,i)=>r.map((v,j)=>F[String.fromCharCode(65+j)+(i+1)]||v).join('\t')).join('\n');
+    const btn=ev.target,fail=()=>{btn.insertAdjacentHTML('afterend','<textarea readonly rows="4" style="width:100%;margin-top:8px;font:13px monospace">'+esc(tsv)+'</textarea><div class="n">คัดลอกอัตโนมัติไม่ได้ ให้เลือกข้อความในกล่องนี้แล้วคัดลอกเอง</div>');btn.remove()};
+    let pr;try{pr=navigator.clipboard&&navigator.clipboard.writeText(tsv)}catch(e){}if(pr)pr.then(()=>{btn.textContent='คัดลอกแล้ว วางใน Excel ได้เลย'},fail);else fail()}
+  if(ev.target.id==='nx'){go(S.cur+1);$('fx').focus()}
+  if(ev.target.id==='sa'){const e=EX[S.cur];caret=null;lastIns=null;S.shown[S.cur]=1;$('fx').value=e.a;S.fx[S.cur]=e.a;S.fb[S.cur]='สูตรเฉลยอยู่ในช่อง fx แล้ว กดตรวจคำตอบเพื่อดูผล ข้อนี้ไม่ได้คะแนน';S.fbk[S.cur]='';save();fb();$('fx').focus()}});
+const start=d=>{if(d&&d.done)S=Object.assign(S,d);render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+
+</script>
+<script src="../assets/track.js?v=6" defer></script><script src="../assets/member.js?v=127" defer></script>
+</body>
+</html>
