@@ -751,7 +751,7 @@ $('grid').addEventListener('keydown',ev=>{const td=ev.target.closest&&ev.target.
  $('sbEx').addEventListener('click',()=>{if(LK())return;B={c:{A1:'รายการ',B1:'จ่ายแล้ว',C1:'บาท',A2:'ค่าเช่า',B2:true,C2:6500,A3:'ค่าไฟ',B3:false,C3:1280,A4:'ค่าเน็ต',B4:true,C4:599,A6:'รวมทั้งหมด',C6:'=SUM(C2:C4)',A7:'จ่ายแล้ว',C7:'=SUMIF(B2:B4,TRUE,C2:C4)',A8:'ค้างจ่าย',C8:'=C6-C7'}};sv();cur='C8';draw()});
  window.addEventListener('focus',()=>draw());draw()}
 const deep=()=>{const h=location.hash.slice(1);if(h in SLUG){S.cur=SLUG[h];S.lv=EX[S.cur].l;caret=null;lastIns=null;render();document.getElementById('app').scrollIntoView({behavior:'smooth'})}};addEventListener('hashchange',deep);
-const start=d=>{if(d&&d.done)S=Object.assign(S,d);if(S.cur>=EX.length)S.cur=0;if(!Object.keys(S.done).length&&!Object.keys(S.fx).length&&S.cur===0){S.cur=lvIdx(10)[0];S.lv=10}render();deep()};
+const start=d=>{if(d&&d.done)S=Object.assign(S,d);if(S.cur>=EX.length)S.cur=0;if(!Object.keys(S.done).length&&!Object.keys(S.fx).length&&S.cur===0){S.cur=lvIdx(10)[0];S.lv=10}if(locked(S.cur)){const q=ORD.flatMap(l=>lvIdx(l)),n=q.find(i=>!locked(i)&&!S.done[i]);S.cur=n??q.find(i=>!locked(i));S.lv=EX[S.cur].l}render();deep()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 
