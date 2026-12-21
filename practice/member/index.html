@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สมาชิกฝึก Excel | Excel Data Master</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&display=swap">
+<style>
+:root{--r:#E2466C;--rd:#B8264B;--rs:#FFF0F3;--ink:#1F1A1C;--mut:#6B6266;--line:#E6DDE0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Anuphan,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#FFF5F7,#fff 360px)}
+header.top{display:flex;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto;padding:12px 18px;gap:10px}
+header.top a.br{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}
+header.top img{width:36px;height:36px;border-radius:50%}
+header.top a.bk{color:var(--mut);text-decoration:none;font-size:15px}
+main{max-width:640px;margin:30px auto;padding:0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center;box-shadow:0 16px 40px rgba(31,26,28,.06)}
+h1{font-size:28px;margin:0 0 8px}
+p{color:var(--mut);margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:999px;background:var(--r);color:#fff;font-weight:600;text-decoration:none;margin-top:16px;border:0;font-size:16px;cursor:pointer}
+.ok{color:#1E7145;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top"><a class="br" href="/practice/"><img src="/assets/logo.jpg" alt="">ฝึก Excel</a><a class="bk" href="/practice/">กลับไปหน้าฝึก</a></header>
+<main><div class="card" id="st"><h1>สมาชิกฝึก Excel</h1><p>กำลังตรวจสอบบัญชีของคุณ...</p></div></main>
+<script>
+(function(){
+  const st=document.getElementById('st'),thD=ms=>{const d=new Date(ms);return d.getDate()+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][d.getMonth()]+' '+(d.getFullYear()+543)};
+  let done=false;
+  function tick(){
+    const M=window.EDM_MEMBER,me=M&&M.me;if(done||!me||!me.token)return;
+    if(!M.allowed('practice'))return;
+    let exp=Number(me.exp)||0;if(me.sx&&me.sx.practice)exp=Number(me.sx.practice)||exp;if(exp<=Date.now())return;
+    done=true;const tri=me.status==='ทดลองใช้'&&!me.paid;
+    st.innerHTML='<h1 class="ok">'+(tri?'เริ่มทดลองสมาชิกแล้ว':'คุณเป็นสมาชิกแล้ว')+'</h1><p>ปลดล็อกทุกข้อถึง '+thD(exp)+'</p><a class="btn" href="/practice/">ไปฝึกต่อ</a>';
+    setTimeout(()=>{location.href='/practice/'},2500);
+  }
+  setInterval(tick,600);
+})();
+</script>
+<script src="/assets/member.js?v=127"></script>
+<script src="/assets/track.js?v=6" defer></script>
+</body>
+</html>

@@ -207,12 +207,34 @@ footer{border-top:1px solid var(--line);color:var(--mut)}footer a{color:var(--rd
 .tst.out{opacity:0;transform:translate(-50%,-14px)}
 @media(prefers-reduced-motion:no-preference){.tst{animation:tin .35s ease-out}@keyframes tin{from{opacity:0;transform:translate(-50%,12px) scale(.96)}}}
 @media(max-width:700px){.lvb{flex-basis:100%}.lvb strong{font-size:18px}.hero .bdg{margin:10px 0 0}.hero .ctas{margin-top:12px}.cta{display:inline-flex!important;min-height:44px;padding:8px 18px;font-size:15px}.cta2{min-height:44px;padding:8px 16px;font-size:14px}.tst{top:70px}}
+
+.nums button.lk{color:#B9AEB2;background:#FBF8F9;border-style:dashed}
+.nums button.lk:after{content:"";display:inline-block;width:7px;height:6px;margin-left:3px;border:1.5px solid currentColor;border-radius:1px;vertical-align:1px;box-shadow:0 -3px 0 -1.5px #FBF8F9,0 -4px 0 -1.5px currentColor}
+.mbt{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:#8A5A00;background:#FFF4D6;border:1px solid #F2D98B;border-radius:999px;padding:2px 10px}
+.fb.lkc{background:#FFFBF0;color:var(--ink)}.fb.lkc b{color:#8A5A00}
+.fb .row a{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.fb .row a.lkb{background:var(--r);color:#fff}.fb .row a.ghost{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+#fx:disabled{background:#F7F4F5;cursor:not-allowed}.go:disabled{opacity:.45;cursor:not-allowed}
+.eb a{color:var(--rd);text-decoration:underline}
+#plans .plh{font-size:28px;font-weight:700;margin:10px 0 16px}
+.pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pl{position:relative;border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;background:#fff;display:flex;flex-direction:column}
+.pl.hot{border:2px solid var(--r);box-shadow:0 16px 40px rgba(226,70,108,.14)}
+.pl .tag{position:absolute;top:-12px;left:22px;background:var(--r);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px}
+.pl h3{margin:0 0 4px;font-size:19px}.pl .pr{margin:0;font-size:28px;font-weight:700}.pl .pr small{font-size:15px;color:var(--mut);font-weight:500}
+.pl .pd{margin:2px 0 12px;color:var(--mut);font-size:14px}
+.pl ul{margin:0 0 18px;padding-left:20px;flex:1}.pl li{margin:4px 0;font-size:15px}
+.plb{display:flex;justify-content:center;align-items:center;min-height:46px;border-radius:999px;background:var(--r);color:#fff;font-weight:600;text-decoration:none}
+.plb.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.plb2{display:block;text-align:center;margin-top:8px;font-size:14px;color:var(--rd)}
+.pln{color:var(--mut);font-size:14px;margin-top:14px}.pln a{color:var(--rd)}
+@media(max-width:860px){.pls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="site"><div class="w"><a class="brand" href="/"><img src="/assets/logo.jpg" alt="">Excel Data Master</a><nav class="sn"><a href="#app">เริ่มฝึก</a><a href="#topics">เลือกตามสูตร</a><a class="homeb" href="/">หน้าร้าน</a></nav></div></header>
 <section class="hero"><div class="hw"><div class="hl">
-<p class="eb">ฝึกฟรี 76 โจทย์ · 9 หมวด · ไม่ต้องสมัคร</p>
+<p class="eb">ฝึกฟรี 46 โจทย์ · ไม่ต้องสมัคร · <span id="mch"></span></p>
 <h1>ฝึกสูตร Excel<br><em>แบบลงมือทำจริง</em></h1>
 <p class="sub">โจทย์จากงานจริงในออฟฟิศ พิมพ์สูตรลงตารางที่หน้าตาเหมือน Excel ระบบตรวจให้ทันที ผิดมีคำใบ้ ถูกได้คะแนน มีทั้งงานเงินเดือน สต๊อก บัญชี และเวิร์กช็อปทำเทมเพลตใช้ได้จริง</p>
 <div class="stats"><div class="lvb"><span class="lvn">เลเวล <b id="lvN">1</b></span><strong id="lvT">มือใหม่หัดสูตร</strong><i><s id="lvB"></s></i><span class="lvx" id="lvX">0 / 20 XP</span></div><div><b id="stD">0/76</b><span>ข้อที่ทำแล้ว</span></div><div><b id="stF">0</b><span>วันติดต่อกัน</span></div><div><b id="stP">0</b><span>XP ทั้งหมด</span></div><span hidden><b id="stR"></b><s id="stB"></s></span></div>
@@ -242,7 +264,11 @@ footer{border-top:1px solid var(--line);color:var(--mut)}footer a{color:var(--rd
 </section>
 </main>
 <p class="note">ข้อมูลในตารางแต่งขึ้นสำหรับฝึก ระบบลองสูตรของคุณกับข้อมูลชุดอื่นที่ซ่อนไว้ด้วย เพื่อให้แน่ใจว่าสูตรใช้ได้จริง ความคืบหน้าเก็บไว้ในเบราว์เซอร์นี้</p>
-<div class="sec"><div class="lock"><h2>อีก 55 ข้อ กำลังจะเปิดให้สมาชิก</h2><p>ระดับ 2 เงื่อนไข · ระดับ 3 นับและรวมตามเงื่อนไข · ระดับ 4 ค้นหาข้อมูล และบทสร้างเทมเพลตรายรับ-รายจ่ายทีละขั้น ทำจบได้ไฟล์ใช้งานจริง ระหว่างนี้ฝึกระดับ 1 และข้อตัวอย่างได้ฟรี</p></div></div>
+<div class="sec" id="plans"><h2 class="plh">เลือกแบบที่เหมาะกับคุณ</h2><div class="pls">
+<div class="pl"><h3>ฝึกฟรี</h3><p class="pr">0 บาท</p><p class="pd">ไม่ต้องสมัคร เปิดแล้วทำได้เลย</p><ul><li>พื้นฐาน 25 ข้อ และสูตรยอดนิยม 7 ข้อ</li><li>ข้อแรก 2 ข้อของทุกหมวด</li><li>เวิร์กช็อปตั้งราคาขาย 2 ขั้นแรก</li><li>เลเวล เหรียญ และคะแนนเก็บในเครื่องนี้</li></ul><a class="plb ghost" href="#app">เริ่มฝึกเลย</a></div>
+<div class="pl"><h3>ทดลองสมาชิก</h3><p class="pr">ฟรี 7 วัน</p><p class="pd">สมัครด้วยอีเมล ไม่ต้องจ่ายเงิน</p><ul><li>ปลดล็อกทุกข้อทุกหมวด 7 วัน</li><li>เวิร์กช็อปครบทุกขั้น คัดลอกเทมเพลตไปใช้ใน Excel</li><li>รับแจ้งเตือนทาง LINE ก่อนหมดเวลาทดลอง</li></ul><a class="plb ghost" href="/practice/member/?start=signup">ทดลองฟรี 7 วัน</a></div>
+<div class="pl hot"><span class="tag">คุ้มที่สุด</span><h3>สมาชิก</h3><p class="pr">1,490 บาท<small>/ปี</small></p><p class="pd">ตกเดือนละ 124 บาท · หรือรายเดือน 199 บาท</p><ul><li>ทุกข้อ ทุกหมวด ไม่จำกัด</li><li>เวิร์กช็อปเทมเพลตทุกชุด และชุดใหม่ที่เพิ่มเข้ามา</li><li>โจทย์ใหม่เพิ่มทุกเดือน</li></ul><a class="plb" href="https://script.google.com/macros/s/AKfycbylmvweKvqw7t8snmpWOFm3Gr6TlN4eKZYX5_CCM_MUvwcgROoNkzwBdVb0DPb2Sqi4/exec?buy=1&sys=practice&plan=y" target="_blank" rel="noopener">สมัครรายปี 1,490 บาท</a><a class="plb2" href="https://script.google.com/macros/s/AKfycbylmvweKvqw7t8snmpWOFm3Gr6TlN4eKZYX5_CCM_MUvwcgROoNkzwBdVb0DPb2Sqi4/exec?buy=1&sys=practice&plan=m" target="_blank" rel="noopener">หรือรายเดือน 199 บาท</a></div>
+</div><p class="pln">สมัครแล้วกลับมาที่หน้านี้ในแท็บเดิม ข้อที่ล็อกจะเปิดให้ทันที มีบัญชีอยู่แล้ว <a href="/practice/member/?start=login">เข้าสู่ระบบ</a></p></div>
 <div class="sec seo">
 <h2>ฝึก Excel แบบลงมือทำ ต่างจากดูคลิปอย่างไร</h2>
 <p>หลายคนเรียน Excel จากวิดีโอ ดูจบแล้วเข้าใจ แต่พอเปิดไฟล์งานจริงกลับเขียนสูตรไม่ออก เพราะการดูคนอื่นทำไม่เหมือนการลงมือเอง หน้านี้ให้คุณพิมพ์สูตรลงในตารางเอง ระบบคำนวณให้ทันทีว่าถูกหรือผิด ถ้าผิดจะบอกว่าพลาดตรงไหน เช่น เลือกช่วงไม่ครบ ลืมใส่เครื่องหมายคำพูด หรือใช้เครื่องหมายเทียบผิด แต่ละข้อใช้เวลาแค่ 1 ถึง 3 นาที ทำวันละไม่กี่ข้อก็จำสูตรได้จริง</p>
@@ -426,12 +452,20 @@ const KEY='edm-practice-live-v1';
 let S={lv:1,cur:0,fx:{},tries:{},done:{},shown:{},fb:{},fbk:{},pts:0};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.done)S=Object.assign(S,o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
+const API='https://script.google.com/macros/s/AKfycbylmvweKvqw7t8snmpWOFm3Gr6TlN4eKZYX5_CCM_MUvwcgROoNkzwBdVb0DPb2Sqi4/exec';
+function memInfo(){let me=null;try{me=JSON.parse(sessionStorage.getItem('edm_member')||'null');if(!me){const r=JSON.parse(localStorage.getItem('edm_member_rm')||'null');if(r&&r.u&&r.u.paid&&r.u.token&&Date.now()-(r.t||0)<30*864e5)me=r.u}}catch(e){}
+ if(!me||!me.token)return null;const raw=me.sys;let ok=raw==null||raw==='';if(!ok)ok=String(Array.isArray(raw)?raw.join(','):raw).toLowerCase().split(/[\s,|]+/).includes('practice');
+ let exp=Number(me.exp)||0;if(me.sx&&me.sx.practice)exp=Number(me.sx.practice)||exp;return{me,ok,exp,act:ok&&exp>Date.now(),tri:me.status==='ทดลองใช้'&&!me.paid}}
+let MI=memInfo();
+const isFree=i=>{const e=EX[i];return e.l<=2||lvIdx(e.l).indexOf(i)<2};
+const locked=i=>!isFree(i)&&!(MI&&MI.act);
+const thD=ms=>{const d=new Date(ms);return d.getDate()+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][d.getMonth()]+' '+(d.getFullYear()+543)};
 const LV=[[0,'มือใหม่หัดสูตร'],[20,'นักกดผลรวม'],[50,'สายคีย์ข้อมูล'],[90,'คนคล่อง SUM'],[140,'เจ้าแห่ง IF'],[200,'นักดึงข้อมูล'],[280,'พนักงานตัวท็อป'],[370,'มือโปรสรุปรายงาน'],[480,'ที่ปรึกษา Excel'],[600,'เซียน Excel']];
 const lvOf=x=>{let i=0;while(i<LV.length-1&&x>=LV[i+1][0])i++;return i};
 const dstr=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const today=()=>dstr(Date.now()),yday=()=>dstr(Date.now()-864e5);
 const streak=()=>S.last===today()||S.last===yday()?(S.stk||0):0;
-function dailyIdx(){const t=today();let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))%9973;const free=EX.map((e,i)=>i).filter(i=>!S.done[i]);const pool=free.length?free:EX.map((e,i)=>i);return pool[h%pool.length]}
+function dailyIdx(){const t=today();let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))%9973;const free=EX.map((e,i)=>i).filter(i=>!S.done[i]&&!locked(i));const pool=free.length?free:EX.map((e,i)=>i);return pool[h%pool.length]}
 function toast(html,big){document.querySelectorAll('.tst').forEach(x=>x.remove());const t=document.createElement('div');t.className='tst'+(big?' big':'');t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),big?2600:1400);setTimeout(()=>t.remove(),big?3200:2000)}
 const lvIdx=l=>EX.map((e,i)=>i).filter(i=>EX[i].l===l);
 const SYM=[['=','เริ่มสูตร/เท่ากับ'],['+','บวก'],['-','ลบ'],['*','คูณ'],['/','หาร'],['^','ยกกำลัง'],['%','เปอร์เซ็นต์'],['.','ทศนิยม'],['(','เปิดวงเล็บ'],[')','ปิดวงเล็บ'],[',','คั่นค่า'],[':','ถึง (ช่วง)'],['"','ข้อความ'],['&','ต่อข้อความ'],['$','ล็อกเซลล์'],['>','มากกว่า'],['<','น้อยกว่า'],['>=','ตั้งแต่'],['<=','ไม่เกิน'],['<>','ไม่เท่ากับ'],['⌫','ลบตัวท้าย'],['CLR','ล้างสูตร']];
@@ -439,12 +473,12 @@ function keys(e){const fn=e.f.split(' ').filter(t=>/^[A-Z]+$/.test(t)).map(t=>[t
 function render(){
   const e=EX[S.cur],ids=lvIdx(S.lv);
   $('lvs').innerHTML=LEVELS.map((n,i)=>{const L=lvIdx(i+1),d=L.filter(j=>S.done[j]).length;return`<button data-lv="${i+1}" aria-current="${S.lv===i+1}"><span>${esc(n)}</span><small>${d}/${L.length} ข้อ</small><i><s style="width:${Math.round(d/L.length*100)}%"></s></i></button>`}).join('');
-  $('nums').innerHTML=ids.map(i=>`<button data-i="${i}" aria-current="${i===S.cur}" class="${S.done[i]?'done':''}" aria-label="ข้อ ${i+1}${S.done[i]?' ทำแล้ว':''}">${i+1}</button>`).join('');
-  $('task').innerHTML=`<div class="n">ข้อ ${S.cur+1} จาก ${EX.length} · ${esc(LEVELS[e.l-1])}</div><h2>${esc(e.t)}</h2><span class="fn">${esc(e.f)}</span><p>${esc(e.q)}</p><p class="n">ช่องกรอบชมพูในตารางคือช่องที่ต้องใส่สูตร</p><p class="n">${S.tries[S.cur]&&!S.done[S.cur]?'คำใบ้: '+esc(e.h):'ทำถูกครั้งแรกได้ 10 คะแนน ถ้าต้องดูคำใบ้ได้ 5 คะแนน'}</p>`;
+  $('nums').innerHTML=ids.map(i=>`<button data-i="${i}" aria-current="${i===S.cur}" class="${S.done[i]?'done':''}${locked(i)?' lk':''}" aria-label="ข้อ ${i+1}${S.done[i]?' ทำแล้ว':''}${locked(i)?' สำหรับสมาชิก':''}">${i+1}</button>`).join('');
+  $('task').innerHTML=`<div class="n">ข้อ ${S.cur+1} จาก ${EX.length} · ${esc(LEVELS[e.l-1])}</div><h2>${esc(e.t)}</h2><span class="fn">${esc(e.f)}</span>${locked(S.cur)?' <span class="mbt">สำหรับสมาชิก</span>':''}<p>${esc(e.q)}</p><p class="n">ช่องกรอบชมพูในตารางคือช่องที่ต้องใส่สูตร</p><p class="n">${S.tries[S.cur]&&!S.done[S.cur]?'คำใบ้: '+esc(e.h):'ทำถูกครั้งแรกได้ 10 คะแนน ถ้าต้องดูคำใบ้ได้ 5 คะแนน'}</p>`;
   $('nb').textContent=e.c;$('fx').value=S.fx[S.cur]||'';
   $('keys').innerHTML=keys(e).map(([k,t])=>`<button data-k="${esc(k)}" title="${esc(t)}"><b>${k==='CLR'?'ล้าง':esc(k)}</b><small>${esc(t)}</small></button>`).join('')+'<span class="tip">แตะหรือลากในตารางเพื่อใส่เซลล์</span>';
   grid();fb();
-  const n=Object.keys(S.done).length;$('pts').textContent=S.pts+' คะแนน · '+n+'/'+EX.length+' ข้อ';const pc=Math.round(n/EX.length*100);$('stP').textContent=S.pts;{const L=lvOf(S.pts),nx=LV[L+1];$('lvN').textContent=L+1;$('lvT').textContent=LV[L][1];$('lvB').style.width=(nx?Math.round((S.pts-LV[L][0])/(nx[0]-LV[L][0])*100):100)+'%';$('lvX').textContent=nx?(S.pts+' / '+nx[0]+' XP'):'เลเวลสูงสุดแล้ว';$('stF').textContent=streak();
+  const n=Object.keys(S.done).length;$('pts').textContent=S.pts+' คะแนน · '+n+'/'+EX.length+' ข้อ';const pc=Math.round(n/EX.length*100);$('stP').textContent=S.pts;{const L=lvOf(S.pts),nx=LV[L+1];$('lvN').textContent=L+1;$('lvT').textContent=LV[L][1];$('lvB').style.width=(nx?Math.round((S.pts-LV[L][0])/(nx[0]-LV[L][0])*100):100)+'%';$('lvX').textContent=nx?(S.pts+' / '+nx[0]+' XP'):'เลเวลสูงสุดแล้ว';$('stF').textContent=streak();$('mch').innerHTML=MI&&MI.act?(MI.tri?'ทดลองสมาชิกถึง '+thD(MI.exp):'สมาชิกถึง '+thD(MI.exp)):'<a href="#plans">ปลดล็อกทุกข้อ</a>';
  $('bdg').innerHTML='<em>เหรียญ</em>'+LEVELS.map((n,i)=>{const L2=lvIdx(i+1),d=L2.length&&L2.every(j=>S.done[j]);return`<span class="${d?'on':''}" title="${d?'จบหมวดนี้แล้ว':'ยังไม่จบหมวดนี้'}">${esc(n)}</span>`}).join('');
  const di=dailyIdx();$('daily').textContent='โจทย์ประจำวัน: '+EX[di].t;$('daily').dataset.i=di;}$('stD').textContent=n+'/'+EX.length;$('stR').textContent=pc+'%';$('stB').style.width=pc+'%';
 }
@@ -456,6 +490,8 @@ function grid(){
     h+=`<td data-a="${a}" class="${typeof v==='number'?'num':''}${tg?' tg'+(S.done[S.cur]?' ok':''):''}${r===1?' hdr':''}"${tg?' tabindex="0" title="ช่องคำตอบ"':''}>${esc(fmtA(e,a,v))}</td>`}h+='</tr>'}
   $('grid').innerHTML=h}
 function fb(){const f=$('fb'),k=S.fbk[S.cur]||'',m=S.fb[S.cur];f.className='fb '+k;
+  const L=locked(S.cur);$('fx').disabled=L;$('go').disabled=L;
+  if(L){f.className='fb lkc';const nf=EX.filter((e,i)=>!isFree(i)).length;f.innerHTML=`<b>ข้อนี้สำหรับสมาชิก</b> ${MI&&MI.ok?'สมาชิกของคุณหมดอายุแล้ว ต่ออายุเพื่อทำต่อได้เลย':MI?'บัญชีนี้ยังไม่ได้เปิดระบบฝึก Excel ทดลองฟรีหรือสมัครเพิ่มได้':'อีก '+nf+' ข้อ รวมเวิร์กช็อปเทมเพลตครบทุกขั้น ทดลองฟรี 7 วันได้ ไม่ต้องจ่ายเงิน'}<div class="row">${MI?'':'<a class="lkb" href="/practice/member/?start=signup">ทดลองฟรี 7 วัน</a>'}<a class="${MI?'lkb':'ghost'}" href="${API}?buy=1&sys=practice&plan=y" target="_blank" rel="noopener">สมาชิก 1,490 บาท/ปี</a><a class="ghost" href="${API}?buy=1&sys=practice&plan=m" target="_blank" rel="noopener">199 บาท/เดือน</a>${MI?'':'<a class="ghost" href="/practice/member/?start=login">เข้าสู่ระบบ</a>'}</div>`;return}
   let x=m?`${k==='ok'?'<b>ถูกต้อง</b> ':k==='no'?'<b>ยังไม่ใช่</b> ':''}${esc(m)}`:'พิมพ์สูตรในช่อง fx แล้วกดตรวจคำตอบ หรือกด Enter';
   const row=[];if(k==='ok'&&S.cur<EX.length-1)row.push('<button class="ghost" id="nx">ข้อต่อไป</button>');
   {const e=EX[S.cur];if(e.tp){const st=EX.filter(z=>z.tp===e.tp);if(e===st[st.length-1]&&st.every(z=>S.done[EX.indexOf(z)])){TPL={d:e.d,steps:(e.pre||[]).map(([c,a])=>({c,a})).concat([{c:e.c,a:e.a}])};x+='<br>เทมเพลต'+esc(e.tpn)+'ของคุณครบแล้ว กดคัดลอกแล้ววางใน Excel ที่เซลล์ A1 จะได้ตารางพร้อมสูตรทั้งหมด แก้ตัวเลขเป็นของร้านคุณได้เลย';row.push('<button class="ghost" id="cp">คัดลอกเทมเพลตไปวางใน Excel</button>')}}}
@@ -465,7 +501,7 @@ const KTH={"ๅ": "1", "ภ": "4", "ถ": "5", "ุ": "6", "ึ": "7", "ค": "8
 const KFULL={"ๅ": "1", "/": "2", "-": "3", "ภ": "4", "ถ": "5", "ุ": "6", "ึ": "7", "ค": "8", "ต": "9", "จ": "0", "ข": "-", "ช": "=", "ๆ": "q", "ไ": "w", "ำ": "e", "พ": "r", "ะ": "t", "ั": "y", "ี": "u", "ร": "i", "น": "o", "ย": "p", "บ": "[", "ล": "]", "ฃ": "\\", "ฟ": "a", "ห": "s", "ก": "d", "ด": "f", "เ": "g", "้": "h", "่": "j", "า": "k", "ส": "l", "ว": ";", "ง": "'", "ผ": "z", "ป": "x", "แ": "c", "อ": "v", "ิ": "b", "ื": "n", "ท": "m", "ม": ",", "ใ": ".", "ฝ": "/", "%": "~", "+": "!", "๑": "@", "๒": "#", "๓": "$", "๔": "%", "ู": "^", "฿": "&", "๕": "*", "๖": "(", "๗": ")", "๘": "_", "๙": "+", "๐": "Q", "\"": "W", "ฎ": "E", "ฑ": "R", "ธ": "T", "ํ": "Y", "๊": "U", "ณ": "I", "ฯ": "O", "ญ": "P", "ฐ": "{", ",": "}", "ฅ": "|", "ฤ": "A", "ฆ": "S", "ฏ": "D", "โ": "F", "ฌ": "G", "็": "H", "๋": "J", "ษ": "K", "ศ": "L", "ซ": ":", ".": "\"", "(": "Z", ")": "X", "ฉ": "C", "ฮ": "V", "ฺ": "B", "์": "N", "?": "M", "ฒ": "<", "ฬ": ">", "ฦ": "?"};
 function unthai(src,full){if(full)return[...src].map(c=>KFULL[c]??c).join('');let q=false,o='';for(const ch of src){if(ch==='"')q=!q;o+=(!q&&KTH[ch])?KTH[ch]:ch}return o}
 function check(){
-  const e=EX[S.cur];let src=$('fx').value.replace(/[\u201C\u201D\u201E\u201F\u2033]/g,'"').replace(/[\u2018\u2019]/g,"'");if(src!==$('fx').value)$('fx').value=src;S.fx[S.cur]=src;
+  if(locked(S.cur))return;const e=EX[S.cur];let src=$('fx').value.replace(/[\u201C\u201D\u201E\u201F\u2033]/g,'"').replace(/[\u2018\u2019]/g,"'");if(src!==$('fx').value)$('fx').value=src;S.fx[S.cur]=src;
   if(!src.trim()){S.fb[S.cur]='พิมพ์สูตรในช่อง fx ก่อนนะ';S.fbk[S.cur]='no';fb();return}
   if(S.done[S.cur])return;
   const sh=sheets(e),exp=sh.map(s=>XL.run(e.a,s)),res=sh.map(s=>XL.run(src,s)),m=res[0];
@@ -508,8 +544,9 @@ document.addEventListener('pointermove',ev=>{if(!drag)return;const el=document.e
 const endDrag=()=>{if(!drag)return;const m=drag.m;drag=null;if(m){fxEl.focus();try{fxEl.setSelectionRange(caret[0],caret[1])}catch(e){}}save()};
 document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 $('lvs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const L=lvIdx(+b.dataset.lv);go(L.find(i=>!S.done[i])??L[0])});
+window.addEventListener('focus',()=>{const n=memInfo();if(JSON.stringify(n)!==JSON.stringify(MI)){MI=n;render()}});
 $('daily').addEventListener('click',()=>{go(+$('daily').dataset.i);$('app').scrollIntoView({behavior:'smooth'})});
-$('ctaN').addEventListener('click',ev=>{const n=EX.findIndex((e,i)=>!S.done[i]);if(n>=0){go(n)}});
+$('ctaN').addEventListener('click',ev=>{const n=EX.findIndex((e,i)=>!S.done[i]&&!locked(i));if(n>=0){go(n)}});
 $('nums').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)go(+b.dataset.i)});
 $('keys').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)ins(b.dataset.k)});
 $('go').addEventListener('click',check);
