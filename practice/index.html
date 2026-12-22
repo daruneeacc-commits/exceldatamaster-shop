@@ -276,7 +276,7 @@ footer{border-top:1px solid var(--line);color:var(--mut)}footer a{color:var(--rd
 .ck #grid td.bad{outline:2px solid var(--rd);outline-offset:-2px}
 @media(max-width:1180px){.lsn{grid-template-columns:240px minmax(0,1fr)}.rail{display:none}}
 @media(max-width:900px){.lsn{display:block;padding:0}.side{display:none}.lsn #lvs,.lsn #nums{display:flex}.lh{padding:12px 18px 0}.lsn main{padding:12px 18px 0}.bar{margin:14px 0 0;border-radius:0;border-left:0;border-right:0}.bar .bn,.bar .bc{padding:10px 18px}}
-@media(pointer:coarse){.bar .bn small{display:none}}
+@media(pointer:coarse){.bar .bn small{display:none}td[data-a]{touch-action:pan-x}#sbG td[data-a]{touch-action:manipulation}.wb #fx,td.inp input,td.inp select,#sbF{font-size:16px!important}}
 #grid td:has(.cbx),#sbG td:has(.cbx){text-align:center}#grid td .cbx,#sbG td .cbx{display:inline-block;width:16px;height:16px;border:1.5px solid #8a8f98;border-radius:3px;vertical-align:middle;background:#fff}#grid td .cbx.on,#sbG td .cbx.on{background:#1E7A46;border-color:#1E7A46;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}
 @media(max-width:520px){.lh h2{font-size:18px}.bar .bs{padding:8px 12px;font-size:13.5px}}
 /* ===== หน้าจอแบบโปรแกรม Excel (21 ธ.ค.) ===== */
@@ -706,7 +706,7 @@ const isD=(e,a)=>e.df&&e.df.includes(a.replace(/\d+/g,''))&&!(e.nf||[]).includes
 const fmtA=(e,a,v)=>typeof v==='number'&&isD(e,a)?fmtD(v):typeof v==='number'&&(e.tm||[]).includes(a)?(s=>(e.tf==='mm:ss'?[Math.floor(s/60),s%60]:[Math.floor(s/3600)%24,Math.floor(s/60)%60]).map(x=>String(x).padStart(2,'0')).join(':'))(Math.round(v*86400)):fmt(v);
 const fmt=v=>v===null||v===undefined?'':typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:4}):typeof v==='boolean'?(v?'TRUE':'FALSE'):String(v);
 const KEY='edm-practice-live-v1';
-const MOB=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches;let RM=null;/* ตารางแบบ Excel จริง (practice/xl/room.js) เมื่อโหลดเสร็จ */
+const MOB=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches;let RM=null,TMPX=false;/* ตารางแบบ Excel จริง (practice/xl/room.js) เมื่อโหลดเสร็จ */
 let S={lv:1,cur:0,fx:{},tries:{},done:{},shown:{},fb:{},fbk:{},pts:0};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.done)S=Object.assign(S,o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
@@ -757,7 +757,7 @@ function render(){
   $('task').innerHTML=`<div class="n">ข้อ ${lvIdx(e.l).indexOf(S.cur)+1} จาก ${lvIdx(e.l).length} · ${esc(LEVELS[e.l-1])}</div><h2>${esc(e.t)}</h2>${e.f?'<span class="fn">'+esc(e.f)+'</span>':''}${locked(S.cur)?' <span class="mbt">สำหรับสมาชิก</span>':''}<p>${esc(e.q)}</p>${learnCard(e)}<p class="n">${e.k==='menu'?'<b>กดตรงไหน</b> '+esc(e.w)+(MOB?' · บทกดเมนูทำบนคอมถนัดกว่า':''):e.k==='click'?'คลิกที่เซลล์ในตารางด้านล่าง':RM?(MOB?'พิมพ์สูตรของช่อง '+e.c+' ในกรอบเขียวเหนือตาราง แล้วกดตกลง · แตะเซลล์ในตารางเพื่อใส่ชื่อเซลล์ได้ · ทำผิดกด ย้อนกลับ หรือ ลบในช่อง เหนือตาราง':'พิมพ์สูตรในช่องสีชมพู ('+e.c+') แล้วกด Enter ระบบตรวจให้ทันที · ทำผิดกด ย้อนกลับ (Ctrl+Z) หรือเลือกช่องแล้วกด Delete'):'ช่องกรอบชมพูในตารางคือช่องที่ต้องใส่สูตร'}</p><p class="n">${S.tries[S.cur]&&!S.done[S.cur]?'คำใบ้: '+esc(e.h):'ทำถูกครั้งแรกได้ 10 คะแนน ถ้าต้องดูคำใบ้ได้ 5 คะแนน'}</p>`;
   $('app').classList.toggle('ck',e.k==='click');$('nb').textContent=e.k==='click'?(S.done[S.cur]?e.c:(PK||'A1')):e.c;$('fx').value=S.fx[S.cur]||'';
   $('keys').innerHTML=keys(e).map(([k,t])=>`<button data-k="${esc(k)}" title="${esc(t)}"><b>${k==='CLR'?'ล้าง':esc(k)}</b><small>${esc(t)}</small></button>`).join('')+'<span class="tip">แตะหรือลากในตารางเพื่อใส่เซลล์</span>';
-  grid();fb();why();lesson();curr();$('app').classList.toggle('mn',e.k==='menu');if(RM)RM.show(S.cur,FR);else if(e.k==='menu'&&window.XLgo)window.XLgo(1);
+  grid();fb();why();lesson();curr();$('app').classList.toggle('mn',e.k==='menu');if(RM)RM.show(S.cur,FR);else if(e.k==='menu'&&window.XLgo&&(!MOB||TMPX))window.XLgo(1);
   const n=Object.keys(S.done).length;$('pts').textContent=S.pts+' คะแนน · '+n+'/'+EX.length+' ข้อ';const pc=Math.round(n/EX.length*100);$('stP').textContent=S.pts;{const L=lvOf(S.pts),nx=LV[L+1];$('lvN').textContent=L+1;$('lvT').textContent=LV[L][1];$('lvB').style.width=(nx?Math.round((S.pts-LV[L][0])/(nx[0]-LV[L][0])*100):100)+'%';$('lvX').textContent=nx?(S.pts+' / '+nx[0]+' XP'):'เลเวลสูงสุดแล้ว';$('stF').textContent=streak();$('mch').innerHTML=OWN?'โหมดเจ้าของร้าน เปิดทุกข้อ':MI&&MI.act?(MI.tri?'ทดลองสมาชิกถึง '+thD(MI.exp):'สมาชิกถึง '+thD(MI.exp)):'<a href="#plans">ปลดล็อกทุกข้อ</a>';
  $('bdg').innerHTML='<em>เหรียญ</em>'+LEVELS.map((n,i)=>{const L2=lvIdx(i+1),d=L2.length&&L2.every(j=>S.done[j]);return`<span class="${d?'on':''}" title="${d?'จบหมวดนี้แล้ว':'ยังไม่จบหมวดนี้'}">${esc(n)}</span>`}).join('');
  const di=dailyIdx();$('daily').textContent='โจทย์ประจำวัน: '+EX[di].t;$('daily').dataset.i=di;}$('stD').textContent=n+'/'+EX.length;$('stR').textContent=pc+'%';$('stB').style.width=pc+'%';
@@ -799,8 +799,8 @@ function grid(){
 function fb(){const f=$('fb'),k=S.fbk[S.cur]||'',m=S.fb[S.cur];f.className='fb '+k;
   const L=locked(S.cur);$('fx').disabled=L;$('go').disabled=L;
   if(L){f.className='fb lkc';const nf=EX.filter((e,i)=>!isFree(i)).length;f.innerHTML=`<b>ข้อนี้สำหรับสมาชิก</b> ${MI&&MI.ok?'สมาชิกของคุณหมดอายุแล้ว ต่ออายุเพื่อทำต่อได้เลย':MI?'บัญชีนี้ยังไม่ได้เปิดระบบฝึก Excel ทดลองฟรีหรือสมัครเพิ่มได้':'อีก '+nf+' ข้อ รวมเวิร์กช็อปเทมเพลตครบทุกขั้น ทดลองฟรี 7 วันได้ ไม่ต้องจ่ายเงิน'}<div class="row">${MI?'':'<a class="lkb" href="/practice/member/?start=signup">ทดลองฟรี 7 วัน</a>'}<a class="${MI?'lkb':'ghost'}" href="${API}?buy=1&sys=practice&plan=y" target="_blank" rel="noopener">สมาชิก 1,490 บาท/ปี</a><a class="ghost" href="${API}?buy=1&sys=practice&plan=m" target="_blank" rel="noopener">199 บาท/เดือน</a>${MI?'':'<a class="ghost" href="/practice/member/?start=login">เข้าสู่ระบบ</a>'}</div>`;return}
-  let x=m?`${k==='ok'?'<b>ถูกต้อง</b> ':k==='no'?'<b>ยังไม่ใช่</b> ':''}${esc(m)}`:(EX[S.cur].k==='click'?'คลิกเซลล์ในตารางที่โจทย์บอก':EX[S.cur].k==='menu'?(RM?'ทำตามโจทย์ในตาราง ทำถูกแล้วจะขึ้นว่าถูกต้องเอง':window.XLbad?'เปิดตารางแบบ Excel ไม่ได้ ลองเช็กอินเทอร์เน็ตหรืออัปเดตเบราว์เซอร์ แล้วเปิดหน้านี้ใหม่':'กำลังเปิดตารางแบบ Excel ข้อนี้ต้องใช้ตารางแบบใหม่'):RM?(MOB?'พิมพ์สูตรในกรอบเขียวเหนือตาราง แล้วกดตกลง':'พิมพ์สูตรในช่องสีชมพู แล้วกด Enter'):'พิมพ์สูตรในช่อง fx แล้วกดตรวจคำตอบ หรือกด Enter');
-  const row=[];
+  let x=m?`${k==='ok'?'<b>ถูกต้อง</b> ':k==='no'?'<b>ยังไม่ใช่</b> ':''}${esc(m)}`:(EX[S.cur].k==='click'?'คลิกเซลล์ในตารางที่โจทย์บอก':EX[S.cur].k==='menu'?(RM?'ทำตามโจทย์ในตาราง ทำถูกแล้วจะขึ้นว่าถูกต้องเอง':window.XLbad?'เปิดตารางแบบ Excel ไม่ได้ ลองเช็กอินเทอร์เน็ตหรืออัปเดตเบราว์เซอร์ แล้วเปิดหน้านี้ใหม่':oldG&&!RM?'บทนี้ฝึกกดเมนู ต้องใช้ตารางแบบ Excel ซึ่งเหมาะกับคอมพิวเตอร์ ถ้าเปิดบนมือถือแล้วค้าง ให้ข้ามไปทำข้ออื่นก่อน':'กำลังเปิดตารางแบบ Excel ข้อนี้ต้องใช้ตารางแบบใหม่'):RM?(MOB?'พิมพ์สูตรในกรอบเขียวเหนือตาราง แล้วกดตกลง':'พิมพ์สูตรในช่องสีชมพู แล้วกด Enter'):'พิมพ์สูตรในช่อง fx แล้วกดตรวจคำตอบ หรือกด Enter');
+  const row=[];if(EX[S.cur].k==='menu'&&!RM&&oldG)row.push('<button class="ghost" id="mgo">เปิดตารางแบบ Excel</button>');
   {const e=EX[S.cur];if(e.tp){const st=EX.filter(z=>z.tp===e.tp);if(e===st[st.length-1]&&st.every(z=>S.done[EX.indexOf(z)])){TPL={d:e.d,steps:(e.pre||[]).map(([c,a])=>({c,a})).concat([{c:e.c,a:e.a}])};x+='<br>เทมเพลต'+esc(e.tpn)+'ของคุณครบแล้ว กดคัดลอกแล้ววางใน Excel ที่เซลล์ A1 จะได้ตารางพร้อมสูตรทั้งหมด แก้ตัวเลขเป็นของร้านคุณได้เลย';if(e.tpx)x+='<br>'+esc(e.tpx);x+=e.tpw?'<br>'+e.tpw:'<br><b>ลองบันทึกข้อมูลจริงได้เลย</b> ติ๊กช่อง แก้รายการหรือจำนวนเงินในตาราง (แตะสองครั้งหรือพิมพ์ทับ) ยอดรวมคำนวณใหม่ด้วยสูตรของคุณทันที';row.push('<button class="ghost" id="wsr">ล้างข้อมูลที่บันทึก</button>');row.push('<button class="ghost" id="cp">คัดลอกเทมเพลตไปวางใน Excel</button>')}}}
   if(k==='no'&&S.tries[S.cur]>=2&&!S.shown[S.cur])row.push('<button class="ghost" id="sa">ดูเฉลย</button>');if(!S.done[S.cur]&&(S.fx[S.cur]||S.rd&&S.cur in S.rd)&&!EX[S.cur].k)row.push('<button class="ghost" id="rst">เริ่มข้อนี้ใหม่</button>');if(EX[S.cur].k==='menu'&&RM)row.push('<button class="ghost" id="mrs">เริ่มตารางใหม่</button>');
   f.innerHTML=x+(row.length?`<div class="row">${row.join('')}</div>`:'')}
@@ -839,24 +839,28 @@ function ins(k){const f=fxEl;let[a,b]=caret||[f.value.length,f.value.length];las
   if(k==='CLR'){f.value='';a=b=0;k=''}else if(k==='⌫'){if(a===b&&a>0)a--;k=''}
   else if(!f.value.trim()&&k!=='='){f.value='=';a=b=1}
   f.value=f.value.slice(0,a)+k+f.value.slice(b);const p=a+k.length;caret=[p,p];if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)){f.focus();try{f.setSelectionRange(p,p)}catch(e){}}S.fx[S.cur]=f.value;save()}
-function go(i){S.fx[S.cur]=fxEl.value;if(i!==S.cur)back();S.cur=i;S.lv=EX[i].l;caret=null;lastIns=null;save();render();{const q=document.querySelector('#grid td.tg'),w=$('grid').parentNode;w.scrollLeft=q?Math.max(0,q.offsetLeft+q.offsetWidth+12-w.clientWidth):0}}
+function go(i){S.fx[S.cur]=fxEl.value;if(i!==S.cur)back();S.cur=i;S.lv=EX[i].l;caret=null;lastIns=null;save();if(TMPX&&EX[i].k!=='menu'){location.reload();return}render();{const q=document.querySelector('#grid td.tg'),w=$('grid').parentNode;w.scrollLeft=q?Math.max(0,q.offsetLeft+q.offsetWidth+12-w.clientWidth):0}}
 const rc=a=>[a.charCodeAt(0),+a.slice(1)];
 function rangeTxt(a,b){if(a===b)return a;const[c1,r1]=rc(a),[c2,r2]=rc(b);return String.fromCharCode(Math.min(c1,c2))+Math.min(r1,r2)+':'+String.fromCharCode(Math.max(c1,c2))+Math.max(r1,r2)}
 function mark(a,b){document.querySelectorAll('#grid td.sel').forEach(t=>t.classList.remove('sel'));if(!a)return;const[c1,r1]=rc(a),[c2,r2]=rc(b);document.querySelectorAll('#grid td[data-a]').forEach(t=>{const[c,r]=rc(t.dataset.a);if(c>=Math.min(c1,c2)&&c<=Math.max(c1,c2)&&r>=Math.min(r1,r2)&&r<=Math.max(r1,r2))t.classList.add('sel')})}
 function put(txt){let v=fxEl.value,s,e;if(!v.trim()){v='=';caret=[1,1];lastIns=null}
   if(lastIns){s=lastIns.s;e=lastIns.s+lastIns.n}else[s,e]=caret||[v.length,v.length];
   fxEl.value=v.slice(0,s)+txt+v.slice(e);lastIns={s,n:txt.length};const p=s+txt.length;caret=[p,p];S.fx[S.cur]=fxEl.value}
-$('grid').addEventListener('pointerdown',ev=>{const td=ev.target.closest('td[data-a]');if(!td)return;
-  {const e=EX[S.cur];if(wbOn(e)){ev.preventDefault();const a=td.dataset.a,r=+a.slice(1),W=wbSheet(e);SEL=a;$('nb').textContent=a;
+/* iOS เปิดแป้นพิมพ์ให้เฉพาะ focus() ที่เรียกใน click ไม่ใช่ pointerdown */
+$('grid').addEventListener('click',ev=>{if(!TAP)return;const td=ev.target.closest('td[data-a]');if(!td)return;const e=EX[S.cur];if(wbOn(e))wbTap(td,e,true);else if(e.k!=='click'&&!S.done[S.cur]&&td.dataset.a===e.c)fxEl.focus()});
+let TAP=false;
+function wbTap(td,e,touch){const a=td.dataset.a,r=+a.slice(1),W=wbSheet(e);SEL=a;$('nb').textContent=a;
     if(W.F[a]){$('fx').value=W.F[a];selC(td);return}
     $('fx').value=W.sh[a]===undefined||W.sh[a]===''?'':String(W.sh[a]);
     if(r>1&&typeof W.sh[a]==='boolean'){S.ws[e.tp]=S.ws[e.tp]||{};S.ws[e.tp][a]=!W.sh[a];save();grid();return}
-    if(r>1&&(ev.pointerType!=='mouse'||e.dl&&e.dl[a]))edCell(a);else selC(td);return}}
+    if(r>1&&(touch||e.dl&&e.dl[a]))edCell(a);else selC(td);}
+$('grid').addEventListener('pointerdown',ev=>{TAP=ev.pointerType!=='mouse';const td=ev.target.closest('td[data-a]');if(!td)return;
+  {const e=EX[S.cur];if(wbOn(e)){if(TAP)return;ev.preventDefault();wbTap(td,e,false);return}}
   {const e=EX[S.cur];if(e.k==='click'){ev.preventDefault();if(S.done[S.cur]||locked(S.cur))return;const a=td.dataset.a;PK=a;S.tries[S.cur]=(S.tries[S.cur]||0)+1;
     if(a===e.c){award();S.fb[S.cur]='นี่คือเซลล์ '+a+' คอลัมน์ '+a[0]+' แถว '+a.slice(1);S.fbk[S.cur]='ok';save();render()}
     else{S.fb[S.cur]='นี่คือเซลล์ '+a+' ยังไม่ใช่ '+e.c+' · '+e.h;S.fbk[S.cur]='no';save();render();const t=document.querySelector('#grid td[data-a="'+a+'"]');if(t)t.classList.add('bad')}return}}
   if(S.done[S.cur])return;
-  if(td.dataset.a===EX[S.cur].c){fxEl.focus();return}
+  if(td.dataset.a===EX[S.cur].c){if(!TAP)fxEl.focus();return}
   ev.preventDefault();if(lastIns&&caret&&caret[0]!==lastIns.s+lastIns.n)lastIns=null;
   drag={a:td.dataset.a,b:td.dataset.a,m:ev.pointerType==='mouse'};put(td.dataset.a);mark(drag.a,drag.b)});
 document.addEventListener('pointermove',ev=>{if(!drag)return;const el=document.elementFromPoint(ev.clientX,ev.clientY),td=el&&el.closest?el.closest('#grid td[data-a]'):null;
@@ -922,12 +926,13 @@ $('grid').addEventListener('keydown',ev=>{const td=ev.target.closest&&ev.target.
    let dn=false;const fin=(ok,d)=>{if(dn)return;dn=true;ed=null;if(ok)set(a,i.value);if(d)cur=mv(a,d[0],d[1]);draw()};
    i.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();fin(1,[0,1])}else if(k.key==='Tab'){k.preventDefault();fin(1,[1,0])}else if(k.key==='Escape')fin(0)});
    i.addEventListener('input',()=>{fe.value=i.value});i.addEventListener('blur',()=>setTimeout(()=>fin(1),0))}
- G.addEventListener('pointerdown',ev=>{const td=ev.target.closest('td[data-a]');if(!td)return;const a=td.dataset.a;
+ let tp=false;G.addEventListener('click',ev=>{if(!tp)return;tp=false;const td=ev.target.closest('td[data-a]');if(!td||ed||LK())return;const a=td.dataset.a;if(typeof B.c[a]==='boolean'){cur=a;B.c[a]=!B.c[a];sv();draw();return}edit(a)});
+ G.addEventListener('pointerdown',ev=>{tp=false;const td=ev.target.closest('td[data-a]');if(!td)return;const a=td.dataset.a;
    const tgt=ed||(document.activeElement===fe?fe:null);
    if(tgt&&tgt.value.startsWith('=')&&a!==cur){ev.preventDefault();const p=tgt.selectionStart??tgt.value.length;tgt.value=tgt.value.slice(0,p)+a+tgt.value.slice(tgt.selectionEnd??p);tgt.focus();try{tgt.setSelectionRange(p+a.length,p+a.length)}catch(x){}if(ed)fe.value=ed.value;td.classList.add('rf');return}
-   if(ed)return;ev.preventDefault();G.focus({preventScroll:true});if(typeof B.c[a]==='boolean'&&a===cur&&!LK()){B.c[a]=!B.c[a];sv();draw();return}
+   if(ed)return;if(ev.pointerType!=='mouse'){tp=true;return}ev.preventDefault();G.focus({preventScroll:true});if(typeof B.c[a]==='boolean'&&a===cur&&!LK()){B.c[a]=!B.c[a];sv();draw();return}
    if(typeof B.c[a]==='boolean'&&!LK()){cur=a;B.c[a]=!B.c[a];sv();draw();return}
-   if(a===cur&&(ev.pointerType!=='mouse'||ev.detail>=2)){edit(a);return}cur=a;draw();if(ev.pointerType!=='mouse')edit(a)});
+   if(a===cur&&ev.detail>=2){edit(a);return}cur=a;draw()});
  G.addEventListener('dblclick',ev=>{const td=ev.target.closest('td[data-a]');if(td&&!ed)edit(td.dataset.a)});
  $('sbx').addEventListener('keydown',ev=>{if(ed||ev.target===fe||ev.target.closest('button,a'))return;const k=ev.key,ar={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],Tab:[1,0],Enter:[0,1]};
    if(ar[k]){ev.preventDefault();cur=mv(cur,...ar[k]);draw()}else if(k==='Delete'||k==='Backspace'){ev.preventDefault();set(cur,'');draw()}else if(k===' '&&typeof B.c[cur]==='boolean'){ev.preventDefault();B.c[cur]=!B.c[cur];sv();draw()}else if(k==='F2'){ev.preventDefault();edit(cur)}else if(k.length===1&&!ev.ctrlKey&&!ev.metaKey){ev.preventDefault();edit(cur,k)}});
@@ -938,7 +943,8 @@ $('grid').addEventListener('keydown',ev=>{const td=ev.target.closest&&ev.target.
  $('sbEx').addEventListener('click',()=>{if(LK())return;B={c:{A1:'รายการ',B1:'จ่ายแล้ว',C1:'บาท',A2:'ค่าเช่า',B2:true,C2:6500,A3:'ค่าไฟ',B3:false,C3:1280,A4:'ค่าเน็ต',B4:true,C4:599,A6:'รวมทั้งหมด',C6:'=SUM(C2:C4)',A7:'จ่ายแล้ว',C7:'=SUMIF(B2:B4,TRUE,C2:C4)',A8:'ค้างจ่าย',C8:'=C6-C7'}};sv();cur='C8';draw()});
  window.addEventListener('focus',()=>draw());draw()}
 /* ===== ตารางแบบ Excel จริง: โหลดทีหลัง ถ้าโหลดไม่ได้ใช้ตารางเดิมต่อ ===== */
-const GK='edm-practice-grid';let oldG=false;try{oldG=localStorage.getItem(GK)==='old'}catch(x){}
+const GK='edm-practice-grid';let oldG=MOB;try{const v=localStorage.getItem(GK);oldG=MOB||v==='old'}catch(x){}
+/* มือถือ/แท็บเล็ต: ใช้ตารางเบาเป็นค่าเริ่มต้น (22 ธ.ค. iPhone จริงกดอะไรไม่ได้เมื่อโหลดตารางแบบ Excel) · บทกดเมนูเปิดเฉพาะบทด้วย #mgo แล้วโหลดหน้าใหม่ตอนออก (TMPX) */
 {let ld=0;const st=t=>{$('xls').textContent=t};
  const attach=mod=>{const wb=document.querySelector('#app .wb');wb.classList.add('xlon');$('lsn').classList.add('xl');
   try{RM=mod.openRoom({el:'xlapp',mobile:matchMedia('(max-width:700px)').matches,XL,toSheet,isD,base:e=>sheets(e)[0],
@@ -954,7 +960,9 @@ const GK='edm-practice-grid';let oldG=false;try{oldG=localStorage.getItem(GK)===
  window.XLgo=force=>{if(!window.XLimport){window.XLwant=force;return}if(ld||oldG&&!force)return;ld=1;st('กำลังเปิดตารางแบบ Excel…');const l=document.createElement('link');l.rel='stylesheet';l.href='/practice/xl/engine.css?v=2';document.head.append(l);
   window.XLimport().then(mod=>{const go2=()=>{if(document.activeElement===fxEl&&fxEl.value){fxEl.addEventListener('blur',()=>setTimeout(go2,300),{once:true});return}attach(mod)};go2()}).catch(x=>{console.warn('ใช้ตารางแบบเดิม',x);st('');$('sbx').classList.add('old');window.XLbad=1;fb()})};
  $('xlo').addEventListener('click',()=>{try{if(RM)localStorage.setItem(GK,'old');else localStorage.removeItem(GK)}catch(x){}save();if(RM)location.reload();else{oldG=false;window.XLgo(1);if(ld)$('xlo').hidden=true}});
- if(oldG){$('xlo').hidden=false;$('xlo').textContent='ใช้ตารางแบบ Excel'}
+ if(oldG&&!MOB){$('xlo').hidden=false;$('xlo').textContent='ใช้ตารางแบบ Excel'}
+ if(MOB)$('sbx').classList.add('old');
+ $('fb').addEventListener('click',ev=>{if(ev.target.id!=='mgo')return;TMPX=true;oldG=false;window.XLgo(1);$('xlo').hidden=true;fb()});
  const full=v=>{document.body.classList.toggle('xlfull',v);$('xlf').textContent=v?'ออกจากเต็มจอ':'เต็มจอ'};$('xlf').addEventListener('click',()=>full(!document.body.classList.contains('xlfull')))}
 const deep=()=>{const h=location.hash.slice(1);if(h in SLUG){S.cur=SLUG[h];S.lv=EX[S.cur].l;caret=null;lastIns=null;render();document.getElementById('app').scrollIntoView({behavior:'smooth'})}};addEventListener('hashchange',deep);
 const start=d=>{if(d&&d.done)S=Object.assign(S,d);back(1);if(S.cur>=EX.length)S.cur=0;if(!Object.keys(S.done).length&&!Object.keys(S.fx).length&&S.cur===0){S.cur=lvIdx(10)[0];S.lv=10}if(locked(S.cur)){const q=ORD.flatMap(l=>lvIdx(l)),n=q.find(i=>!locked(i)&&!S.done[i]);S.cur=n??q.find(i=>!locked(i));S.lv=EX[S.cur].l}render();deep()};

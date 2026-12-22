@@ -7,7 +7,7 @@ html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:10
 #top{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#1E7145;color:#fff}#top b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #top a,#top button{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
 #wrap{position:relative;flex:1;min-height:0}#sheet{position:absolute;inset:0}
-#msg{max-width:520px;margin:12vh auto 0;padding:0 20px;text-align:center}#msg h1{font-size:24px;margin:0 0 8px}#msg p{color:#6B6266}#msg a{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;background:#B8264B;color:#fff;font-weight:600;text-decoration:none;margin:4px}
+#msg{position:relative;z-index:1;max-width:520px;margin:12vh auto 0;padding:0 20px;text-align:center}#msg h1{font-size:24px;margin:0 0 8px}#msg p{color:#6B6266}#msg a{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;background:#B8264B;color:#fff;font-weight:600;text-decoration:none;margin:4px}
 @media(max-width:600px){#top a,#top button{padding:0 10px;font-size:13px}#top b{font-size:14px}}
 </style></head><body>
 <div id="top"><a href="/practice/">กลับห้องเรียน</a><b>สมุดลองเอง</b><button id="ex" type="button" hidden>ตัวอย่าง</button><button id="cl" type="button" hidden>ล้างทั้งหมด</button></div>
@@ -21,9 +21,13 @@ function member(){let me=null;try{if(sessionStorage.getItem('edm_practice_own')=
 const EX={A1:'รายการ',B1:'จ่ายแล้ว',C1:'บาท',A2:'ค่าเช่า',B2:true,C2:6500,A3:'ค่าไฟ',B3:false,C3:1280,A4:'ค่าเน็ต',B4:true,C4:599,A6:'รวมทั้งหมด',C6:'=SUM(C2:C4)',A7:'จ่ายแล้ว',C7:'=SUMIF(B2:B4,TRUE,C2:C4)',A8:'ค้างจ่าย',C8:'=C6-C7'};
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 if(!member())$('msg').innerHTML='<h1>สมุดลองเองสำหรับสมาชิก</h1><p>แผ่นงานแบบ Excel เต็มหน้าจอ ออกแบบตารางและลองสูตรได้ไม่จำกัด ทดลองฟรี 7 วัน ไม่ต้องจ่ายเงิน</p><a href="/practice/member/?start=signup">ทดลองฟรี 7 วัน</a><a href="/practice/member/?start=login" style="background:#fff;color:#B8264B;border:1.5px solid #B8264B">เข้าสู่ระบบ</a>';
-else import('/practice/xl/room.js?v=3').then(m=>{let warned=false;$('msg').remove();
+else if((matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:700px)').matches)&&!$('msg').dataset.go){
+ $('msg').innerHTML='<h1>หน้านี้เหมาะกับคอมพิวเตอร์</h1><p>บนมือถือและแท็บเล็ต ใช้สมุดลองเองในหน้าห้องเรียนได้เลย พิมพ์ได้ทันที</p><a href="/practice/#sbx">ใช้สมุดบนมือถือ</a><button type="button" id="gox" style="min-height:46px;padding:0 24px;border-radius:999px;border:1.5px solid #B8264B;background:#fff;color:#B8264B;font:inherit;margin:4px">เปิดแบบเต็มต่อไป</button>';
+ $('gox').onclick=()=>{$('msg').innerHTML='<p>กำลังเปิดตาราง</p>';load()}}
+else load();
+function load(){import('/practice/xl/room.js?v=3').then(m=>{let warned=false;$('msg').remove();
   const bk=m.openBook({el:'sheet',mobile:matchMedia('(max-width:700px)').matches,load:()=>get(K2)||(get(K1)||{}).c||{},save:o=>{try{localStorage.setItem(K2,JSON.stringify(o))}catch(e){if(!warned){warned=true;$('top').querySelector('b').textContent='สมุดลองเอง · พื้นที่เก็บเต็ม งานล่าสุดยังไม่ถูกบันทึก'}}}});
   const arm=(b,t,f)=>{let k=0;b.hidden=false;b.onclick=()=>{if(!k){b.textContent='กดอีกครั้ง ข้อมูลเดิมจะหาย';k=setTimeout(()=>{k=0;b.textContent=t},3000);return}clearTimeout(k);k=0;b.textContent=t;f()}};
   arm($('ex'),'ตัวอย่าง',()=>bk.open(EX));arm($('cl'),'ล้างทั้งหมด',()=>bk.open({}));window.BOOK=bk})
- .catch(e=>{console.error(e);$('msg').innerHTML='<h1>เปิดตารางไม่ได้</h1><p>ลองเช็กอินเทอร์เน็ตหรืออัปเดตเบราว์เซอร์ แล้วเปิดหน้านี้ใหม่</p><a href="/practice/">กลับห้องเรียน</a>'});
+ .catch(e=>{console.error(e);$('msg').innerHTML='<h1>เปิดตารางไม่ได้</h1><p>ลองเช็กอินเทอร์เน็ตหรืออัปเดตเบราว์เซอร์ แล้วเปิดหน้านี้ใหม่</p><a href="/practice/">กลับห้องเรียน</a>'})}
 </script></body></html>
