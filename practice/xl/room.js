@@ -1,10 +1,11 @@
 /* ห้องเรียน: ตารางแบบ Excel จริง (22 ธ.ค. 2026)
  * หน้า practice/index.html ยังเป็นคนตรวจคำตอบ คะแนน และล็อกสมาชิกเหมือนเดิม ไฟล์นี้แค่แสดงตารางและส่งสูตรกลับไปตรวจ
  * ถ้าไฟล์นี้โหลดไม่ได้ หน้าเว็บใช้ตารางแบบเดิมต่อ */
-import {makeSheet} from './engine.js?v=1';
+import {makeSheet} from './engine.js?v=2';
+import {makeRibbon} from './ribbon.js?v=1';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const PINK='#FFE3EA',GREEN='#DDF3E4',HEAD='#F1F1F1';
-const MKEY='edm-practice-menu-v1';
+const MKEY={inv:'edm-practice-menu-v1',tips:'edm-practice-tips-v1'};
 const A=(r,c)=>{let s='';c++;while(c>0){s=String.fromCharCode(65+(c-1)%26)+s;c=Math.floor((c-1)/26)}return s+(r+1)};
 const RC=a=>{const m=/^([A-Z]+)(\d+)$/.exec(a);let c=0;for(const x of m[1])c=c*26+x.charCodeAt(0)-64;return[+m[2]-1,c-1]};
 
@@ -58,17 +59,41 @@ function menuSteps(U){
   return S.map(([n,a,c,d])=>({n,a,d,test(){try{return c()||null}catch(e){return e.message}}}));
 }
 
+/* ---------- บทเคล็ดลับ 8 ขั้น: ลากสูตร ล็อกเซลล์ ตั้งชื่อช่วง แสดงสูตร แปลงเป็นค่า ตรึงหัว ---------- */
+const TIP='ขาย',ROWS=[2,3,4,5,6];
+const tipBook=id=>({id,name:'เคล็ดลับสูตร',sheetOrder:['t'],styles:{},sheets:{t:{id:'t',name:TIP,rowCount:60,columnCount:14,defaultColumnWidth:84,columnData:{0:{w:130},6:{w:96}},cellData:(()=>{const c=cells([['สินค้า','จำนวน','ราคา','ยอดขาย','VAT','','ค่าคงที่',''],['เสื้อยืด',12,190],['หมวกปีก',7,250],['ถุงผ้า',20,89],['แก้วเก็บเย็น',5,320],['พวงกุญแจ',31,45],['รวม'],['เฉลี่ย']]);
+  c[0][6]={v:'อัตรา VAT'};c[0][7]={v:.07,t:2,s:{n:{pattern:'0%'}}};c[1][3]={f:'=B2*C2'};for(const k of[0,1,2,3,4])c[0][k].s={bl:1,bg:{rgb:HEAD}};return c})()}}});
+function tipSteps(U){
+  const sh=()=>{const s=U.getActiveWorkbook().getSheetByName(TIP);if(!s)throw Error(`ไม่พบชีต ${TIP} กด "เริ่มตารางใหม่" เพื่อเอาชีตกลับมา`);return s};
+  const rg=a=>sh().getRange(a),val=a=>{const v=rg(a).getValue();return v===undefined||v===''?null:v},raw=a=>(rg(a).getFormula()||'').replace(/\s/g,'').toUpperCase(),near=(a,b)=>typeof a==='number'&&Math.abs(a-b)<.005;
+  const amt=r=>val('B'+r)*val('C'+r),sum=()=>ROWS.reduce((s,r)=>s+amt(r),0),names=()=>U.getActiveWorkbook().getDefinedNames();
+  const isF=(a,exp)=>!raw(a)?(val(a)===null?`ช่อง ${a} ยังว่างอยู่`:`ช่อง ${a} เป็นค่าที่พิมพ์เอง ต้องเป็นสูตรที่ขึ้นต้นด้วย =`):near(val(a),exp)?null:`ช่อง ${a} ได้ ${val(a)} ยังไม่ตรง ลองเช็กสูตรอีกครั้ง`;
+  const first=L=>{for(const f of L){const m=f();if(m)return m}return null};
+  const set=(a,f)=>rg(a).setValue({f});
+  return[
+   ['D2',()=>first(ROWS.map(r=>()=>isF('D'+r,amt(r)))),()=>ROWS.forEach(r=>set('D'+r,`=B${r}*C${r}`))],
+   ['E2',()=>first(ROWS.map(r=>()=>{const f=raw('E'+r);if(f&&/H\d/.test(f.replace(/\$/g,''))&&!/H\$1/.test(f))return`สูตรใน E${r} ยังไม่ได้ล็อก H1 พิมพ์เป็น $H$1 แล้วลากลงใหม่`;if(f&&!/H\$1/.test(f))return`สูตรใน E${r} ต้องดึงอัตราจาก $H$1`;return isF('E'+r,val('D'+r)*val('H1'))})),()=>ROWS.forEach(r=>set('E'+r,`=D${r}*$H$1`))],
+   ['D7',()=>isF('D7',sum())||(/SUM\(/.test(raw('D7'))?null:'ข้อนี้ลองใช้ SUM ที่ D7'),()=>set('D7','=SUM(D2:D6)')],
+   ['D2',()=>{const n=names().find(x=>x.getName().toLowerCase()==='sales');if(!n)return'ยังไม่มีชื่อ Sales';return/D2:D6$/.test(n.getFormulaOrRefString().replace(/\$/g,'').toUpperCase())?null:'ชื่อ Sales ต้องชี้ไปที่ D2:D6'},()=>{const w=U.getActiveWorkbook(),o=names().find(x=>x.getName().toLowerCase()==='sales');if(o)w.deleteDefinedName(o.getName());w.insertDefinedName('Sales',`${TIP}!$D$2:$D$6`)}],
+   ['D8',()=>isF('D8',sum()/5)||(/SALES/.test(raw('D8'))?null:'ค่าถูกแล้ว ลองเปลี่ยน D2:D6 ในสูตรเป็นคำว่า Sales'),()=>set('D8','=AVERAGE(Sales)')],
+   ['A1',()=>U.showFormulas()?null:'ตารางยังแสดงตัวเลขอยู่ กด Formulas › Show Formulas',()=>U.showFormulas(true)],
+   ['G2',()=>first(ROWS.map(r=>()=>raw('G'+r)?`ช่อง G${r} ยังเป็นสูตรอยู่ ลบแล้ววางใหม่แบบ Values`:val('G'+r)===null?`ช่อง G${r} ยังว่างอยู่`:near(val('G'+r),amt(r))?null:`ช่อง G${r} ยังไม่ตรงกับ D${r}`)),()=>ROWS.forEach(r=>rg('G'+r).setValue({v:amt(r),t:2,f:null}))],
+   ['A1',()=>{const f=sh().getFreeze();return f&&f.ySplit===1?null:'แถวแรกยังไม่ถูกตรึง'},()=>sh().setFrozenRows(1)]
+  ].map(([a,c,d],i)=>({n:TIP,a,d,view:i===5,test(){try{return c()||null}catch(e){return e.message}}}));
+}
+
 /* ---------- ตัวแสดงตาราง ----------
  * P = {el,mobile,XL,toSheet,isD,info(i),onFormula(src),onSubmit(),onPick(a),onSheet(diff),onMenu(ok,msg,loud)} */
 export function openRoom(P){
-  const U=makeSheet({container:P.el,mobile:P.mobile});
+  const U=makeSheet({container:P.el,mobile:P.mobile,toolbar:false});
   if(P.mobile)keepView(U);
   const cur=()=>U.getActiveWorkbook();
   const cell=a=>cur().getActiveSheet().getRange(a);
-  const STEPS=menuSteps(U);
+  const BOOK={inv:{steps:menuSteps(U),make:menuBook},tips:{steps:tipSteps(U),make:tipBook}},bkOf=e=>e.bk||'inv',step=()=>BOOK[bkOf(on.I.e)].steps[on.I.e.m];
   let on=null,seq=0,busy=true,tm=0;
   const bar=TOUCH?typeBar(U,{host:document.getElementById(P.el),cancel:P.mobile,canType:()=>on&&!on.I.locked&&on.I.e.k!=='click',
     onCommit:(a,t)=>{if(!on||on.mode!=='ex'||a!==on.I.e.c||on.done)return;P.onFormula(t);if(t)P.onSubmit()}}):null;
+  const host=document.getElementById(P.el),rib=makeRibbon(U,{before:bar?bar.el:host,host,mobile:P.mobile,bar});
 
   function build(I){
     const{e,done,wb,ws,fx}=I,ck=e.k==='click',sh=Object.assign(P.toSheet(e.d),wb?ws:{}),F={},cd={},wide={},n=e.d.length,m=Math.max(...e.d.map(r=>r.length));
@@ -79,13 +104,13 @@ export function openRoom(P){
     for(const a in F)put(a,{f:F[a]});
     if(!ck)for(let r=0;r<n;r++)for(let c=0;c<m;c++){const a=A(r,c),s={...base};
       if(r===0||(e.hr||[]).includes(a)){s.bl=1;s.bg={rgb:HEAD}}
-      if(P.isD(e,a)&&r>0)s.n={pattern:'dd/mm/yyyy'};
+      if(P.isD(e,a)&&r>0)s.n={pattern:'dd/mm/yyyy'};else if((e.tm||[]).includes(a))s.n={pattern:e.tf||'hh:mm'};
       if(a===e.c&&!wb)s.bg={rgb:done?GREEN:PINK};
       else if(wb&&e.dl&&e.dl[a])s.bg={rgb:'#FFF6D6'};
       /* ผลลัพธ์ทศนิยมยาว แสดง 2 ตำแหน่ง กันตารางโชว์เป็น 2.27E+00 */
       if(!s.n&&(F[a]||a===e.c)){const v=P.XL.run(a===e.c?e.a:F[a],P.base(e)).v;if(typeof v==='number'&&Math.abs(v*1e4-Math.round(v*1e4))>1e-6)s.n={pattern:'0.00'}}
       put(a,{s})}
-    for(let c=0;c<m;c++){let w=0;for(let r=0;r<n;r++){const v=sh[A(r,c)];if(F[A(r,c)])w=Math.max(w,9);if(v!==undefined&&!(e.cs&&e.cs[A(r,c)]))w=Math.max(w,String(v).replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g,'').length)}wide[c]={w:Math.max(P.mobile?76:92,Math.min(230,Math.round(w*8.4+22)))}}
+    for(let c=0;c<m;c++){let w=0;for(let r=0;r<n;r++){const v=sh[A(r,c)];if(F[A(r,c)])w=Math.max(w,9);if(v!==undefined&&!(e.cs&&e.cs[A(r,c)]))w=Math.max(w,String(v).replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g,'').length)}wide[c]={w:Math.max(P.mobile&&!(e.df&&String(e.df).includes("ABCDEFGHIJKLMNOPQRSTUVWXYZ"[c]))?76:92,Math.min(230,Math.round(w*8.4+22)))}}
     return{id:'ex'+(++seq),name:'practice',sheetOrder:['s'],styles:{},sheets:{s:{id:'s',name:'Sheet1',rowCount:Math.max(30,n+12),columnCount:Math.max(12,m+4),defaultColumnWidth:84,defaultRowHeight:26,cellData:cd,columnData:wide,mergeData:Object.entries(e.cs||{}).map(([a,k])=>{const[r,c]=RC(a);return{startRow:r,endRow:r,startColumn:c,endColumn:c+k-1}})}}};
   }
   function dress(I){const{e,wb}=I,bl=[];
@@ -93,19 +118,19 @@ export function openRoom(P){
     if(bl.length){const r0=Math.min(...bl.map(x=>x[0])),r1=Math.max(...bl.map(x=>x[0])),c0=Math.min(...bl.map(x=>x[1])),c1=Math.max(...bl.map(x=>x[1]));cell(A(r0,c0)+':'+A(r1,c1)).setDataValidation(U.newDataValidation().requireCheckbox('TRUE','FALSE').build())}
     if(wb)for(const a in e.dl||{}){const k=e.dl[a];cell(a).setDataValidation(U.newDataValidation().requireValueInRange(cell(k[0]+':'+k[k.length-1])).build())}}
   function swap(data){const o=cur();U.createWorkbook(data);if(o)U.disposeUnit(o.getId())}
-  const loadMenu=()=>{try{const o=JSON.parse(localStorage.getItem(MKEY)||'null');if(o&&o.sheets){o.id='menu'+(++seq);return o}}catch(x){}return menuBook('menu'+(++seq))};
-  const saveMenu=()=>{try{localStorage.setItem(MKEY,JSON.stringify(cur().save()))}catch(x){}};
+  const loadMenu=k=>{try{const o=JSON.parse(localStorage.getItem(MKEY[k])||'null');if(o&&o.sheets){o.id='menu'+(++seq);return o}}catch(x){}return BOOK[k].make('menu'+(++seq))};
+  const saveMenu=()=>{try{localStorage.setItem(MKEY[bkOf(on.I.e)],JSON.stringify(cur().save()))}catch(x){}};
 
   async function show(i,force){
     const I=P.info(i),mode=I.e.k==='menu'?'menu':I.wb?'wb':'ex';
     if(on&&!force&&on.mode===mode&&(mode==='menu'?on.i===i:on.i===i)){if(mode==='ex'&&I.done&&!on.done){on.done=true;if(I.e.k!=='click')cell(I.e.c).setBackgroundColor(GREEN)}return}
-    const my={i,mode,done:I.done,I};if(bar){bar.reset();bar.show(!I.locked&&I.e.k!=='click')}
+    if(!on||on.i!==i)U.closeSide();const my={i,mode,done:I.done,I},bk=bkOf(I.e);if(!(mode==='menu'&&bk==='tips'&&I.e.m===5))U.showFormulas(false);if(bar){bar.reset();bar.show(!I.locked&&I.e.k!=='click')}
     if(mode==='menu'){
-      busy=true;const keep=on&&on.mode==='menu'&&!force;on=my;if(!keep)swap(force==='reset'?menuBook('menu'+(++seq)):loadMenu());
+      busy=true;const keep=on&&on.mode==='menu'&&bkOf(on.I.e)===bk&&!force,L=BOOK[bk].steps;on=my;if(!keep)swap(force==='reset'?BOOK[bk].make('menu'+(++seq)):loadMenu(bk));
       if(I.locked){busy=false;return}
       await wait(keep?50:900);if(on!==my)return;
       /* ข้ามขั้นมาก็ทำต่อได้: เติมขั้นก่อนหน้าที่ยังไม่มีในตารางให้ */
-      for(let k=0;k<I.e.m;k++)if(STEPS[k].test()){try{STEPS[k].d()}catch(x){}await wait(350);if(on!==my)return}
+      for(let k=0;k<I.e.m;k++)if(!L[k].view&&L[k].test()){try{L[k].d()}catch(x){}await wait(350);if(on!==my)return}
       busy=false;later();if(bar)bar.load();return}
     busy=true;on=my;swap(build(I));dress(I);
     try{cell(I.e.k==='click'?'A1':mode==='wb'?'A2':I.e.c).activate()}catch(x){}
@@ -118,23 +143,24 @@ export function openRoom(P){
   async function check(){
     if(!on||on.I.locked)return;const my=on;
     if(bar)bar.commit(true);busy=true;try{if(cur().isCellEditing())await cur().endEditingAsync(true)}catch(x){}await wait(250);busy=false;if(on!==my)return;
-    if(on.mode==='menu'){const m=STEPS[on.I.e.m].test();P.onMenu(!m,m,true);return}
+    if(on.mode==='menu'){const m=step().test();P.onMenu(!m,m,true);return}
     if(on.mode==='ex'&&on.I.e.k!=='click'){P.onFormula(raw(on.I.e.c));P.onSubmit()}
   }
   async function answer(){if(!on)return;if(bar){bar.reset();setTimeout(bar.load,1100)}busy=true;
-    if(on.mode==='menu'){const s=STEPS[on.I.e.m];try{cur().getSheetByName(s.n).activate();s.d();cur().getSheetByName(s.n).getRange(s.a).activate()}catch(x){}await wait(800);busy=false;P.onMenu(!s.test(),s.test(),true);later()}
+    if(on.mode==='menu'){const s=step();try{cur().getSheetByName(s.n).activate();s.d();cur().getSheetByName(s.n).getRange(s.a).activate()}catch(x){}await wait(800);busy=false;P.onMenu(!s.test(),s.test(),true);later()}
     else{cell(on.I.e.c).setValue({f:on.I.e.a});busy=false}}
   function collect(){const{e}=on.I,skip=P.skip(e),d={};
     e.d.forEach((r,i)=>{if(i>0)r.forEach((b,j)=>{const a=A(i,j);if(skip[a])return;let v=cell(a).getValue();if(v===undefined||v===null)v='';if(typeof b==='boolean')v=v===true||v===1||v==='TRUE'||v==='1';if(v!==(b??''))d[a]=v})});P.onSheet(d)}
   function later(){clearTimeout(tm);tm=setTimeout(()=>{if(!on||busy||on.I.locked)return;
     if(on.mode==='wb')collect();
-    else if(on.mode==='menu'){if(cur().isCellEditing())return;const m=STEPS[on.I.e.m].test();P.onMenu(!m,m,false);saveMenu()}},500)}
+    else if(on.mode==='menu'){if(cur().isCellEditing())return;const m=step().test();P.onMenu(!m,m,false);saveMenu()}},500)}
   U.addEvent(U.Event.CommandExecuted,later);
+  const sf=U.showFormulas;U.showFormulas=v=>{const r=sf(v);if(v!==undefined)later();return r};
   U.addEvent(U.Event.SheetEditEnded,ev=>{if(busy||!on||on.mode!=='ex'||on.done||!ev.isConfirm||on.I.locked||on.I.e.k==='click')return;if(A(ev.row,ev.column)!==on.I.e.c)return;const my=on;
     setTimeout(()=>{if(on!==my||on.done)return;const s=raw(my.I.e.c);P.onFormula(s);if(s.trim())P.onSubmit()},200)});
   U.addEvent(U.Event.SelectionMoveEnd,ev=>{if(busy||!on||on.done||on.I.locked||on.I.e.k!=='click')return;const s=ev.selections&&ev.selections[0];if(s)P.onPick(A(s.startRow,s.startColumn))});
   if(P.mobile)U.addEvent(U.Event.CellClicked,ev=>{if(busy||!on||on.done||on.I.locked||on.I.e.k!=='click')return;P.onPick(A(ev.row,ev.column))});
-  return{show,check,answer,get mode(){return on&&on.mode},U,STEPS,raw};
+  return{show,check,answer,get mode(){return on&&on.mode},U,BOOK,raw,rib};
 }
 
 /* มือถือ: พอเปิดแป้นพิมพ์ ตัวตารางเลื่อนไปไกลจนไม่เห็นข้อมูล (มันคิดว่าใช้เต็มจอ) จึงเลื่อนกลับมาที่ช่องที่กำลังพิมพ์ */
@@ -177,12 +203,14 @@ function typeBar(U,o){
     if(dirty)commit();setTimeout(load,0)});
   if(o.cancel)U.addEvent(U.Event.BeforeSheetEditStart,ev=>{ev.cancel=true});
   let lt=0;U.addEvent(U.Event.CommandExecuted,()=>{clearTimeout(lt);lt=setTimeout(()=>{if(box.hidden||dirty||document.activeElement===inp)return;try{load()}catch(x){}},250)});
-  return{load,commit,get dirty(){return dirty},get at(){return at},show(v){box.hidden=!v},reset(){dirty=false;ref=null;at=null;inp.value='';lb.textContent=''}};
+  /* กดชื่อสูตรจากแถบเมนู: ใส่ชื่อสูตรในช่องพิมพ์ให้ (range = ช่วงที่ AutoSum เดาให้) */
+  const fn=(n,range)=>{if(!o.canType())return;if(!at)load();if(dirty&&inp.value.trim())put(n+'(');else{inp.value='='+n+'('+(range?range+')':'');car=inp.value.length;dirty=true;ref=null}inp.focus({preventScroll:true});inp.setSelectionRange(car,car)};
+  return{load,commit,fn,el:box,get hidden(){return box.hidden},get dirty(){return dirty},get at(){return at},show(v){box.hidden=!v},reset(){dirty=false;ref=null;at=null;inp.value='';lb.textContent=''}};
 }
 
 /* ---------- สมุดลองเอง (หน้า /practice/sheet/) ---------- */
 export function openBook({el,mobile,load,save}){
-  const U=makeSheet({container:el,mobile});let n=0,bar=null;if(mobile)keepView(U);
+  const U=makeSheet({container:el,mobile,toolbar:false});let n=0,bar=null;if(mobile)keepView(U);
   const open=c=>{const o=U.getActiveWorkbook(),cd={};
     if(c&&c.sheets)U.createWorkbook(Object.assign(c,{id:'book'+(++n)}));
     else{for(const a in c||{}){const[r,k]=RC(a),v=c[a];(cd[r]||(cd[r]={}))[k]=typeof v==='string'&&v.startsWith('=')?{f:v}:typeof v==='boolean'?{v:v?1:0,t:3}:typeof v==='number'?{v,t:2}:{v:String(v),t:1}}
@@ -190,6 +218,7 @@ export function openBook({el,mobile,load,save}){
       for(const a in c||{})if(typeof c[a]==='boolean')U.getActiveWorkbook().getActiveSheet().getRange(a).setDataValidation(U.newDataValidation().requireCheckbox('TRUE','FALSE').build())}
     if(o)U.disposeUnit(o.getId())};
   open(load());if(TOUCH){bar=typeBar(U,{host:document.getElementById(el).parentNode,cancel:mobile,canType:()=>true});setTimeout(bar.load,600)}
+  const box=document.getElementById(el).parentNode;makeRibbon(U,{before:bar?bar.el:box,host:box,mobile,bar});
   let t;const sv=()=>{clearTimeout(t);t=setTimeout(()=>save(U.getActiveWorkbook().save()),700)};
   U.addEvent(U.Event.CommandExecuted,sv);
   return{open:c=>{if(bar)bar.reset();open(c);sv();if(bar)setTimeout(bar.load,300)},U};
