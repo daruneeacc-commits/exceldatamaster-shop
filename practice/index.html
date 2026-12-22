@@ -355,6 +355,7 @@ footer{border-top:1px solid var(--line);color:var(--mut)}footer a{color:var(--rd
 .sbx:not(.old) .sbw,.sbx:not(.old) .sbt,.sbx.old .sbo{display:none}
 @media(min-width:1181px){.lsn.xl{max-width:1640px;grid-template-columns:240px minmax(0,1fr)}.lsn.xl .rail{grid-column:2;position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}.lsn.xl .rail h3,.lsn.xl .rail .rn{margin:0}.lsn.xl .rail .rk{border:0;gap:10px;padding:0}.lsn.xl .rail .lvm{margin:0;min-width:180px}.lsn.xl .rail .rb{width:auto;margin:0}}
 .mn #xlapp{height:clamp(560px,72vh,720px)}
+@media(max-width:900px){.lsn.xl .bar{position:static}}
 @media(max-width:700px){#xlapp,.mn #xlapp{height:62vh}.wb.xlon{display:block}.xt .xi{display:none}}
 body.xlfull{overflow:hidden}
 .xlfull .lsn{position:fixed;inset:0;z-index:70;display:block;max-width:none!important;padding:0;background:#fff}.xlfull .side,.xlfull .rail,.xlfull .lsn #lvs,.xlfull .lsn #nums{display:none!important}
@@ -632,7 +633,7 @@ const isD=(e,a)=>e.df&&e.df.includes(a.replace(/\d+/g,''))&&!(e.nf||[]).includes
 const fmtA=(e,a,v)=>typeof v==='number'&&isD(e,a)?fmtD(v):fmt(v);
 const fmt=v=>v===null||v===undefined?'':typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:4}):typeof v==='boolean'?(v?'TRUE':'FALSE'):String(v);
 const KEY='edm-practice-live-v1';
-const MOB=matchMedia('(max-width:700px)').matches;let RM=null;/* ตารางแบบ Excel จริง (practice/xl/room.js) เมื่อโหลดเสร็จ */
+const MOB=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches;let RM=null;/* ตารางแบบ Excel จริง (practice/xl/room.js) เมื่อโหลดเสร็จ */
 let S={lv:1,cur:0,fx:{},tries:{},done:{},shown:{},fb:{},fbk:{},pts:0};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.done)S=Object.assign(S,o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
@@ -669,7 +670,7 @@ function render(){
   const e=EX[S.cur],ids=lvIdx(S.lv);
   $('lvs').innerHTML=ORD.map(l=>[LEVELS[l-1],l-1]).map(([n,i])=>{const L=lvIdx(i+1),d=L.filter(j=>S.done[j]).length;return`<button data-lv="${i+1}" aria-current="${S.lv===i+1}"><span>${esc(n)}</span><small>${d}/${L.length} ข้อ</small><i><s style="width:${Math.round(d/L.length*100)}%"></s></i></button>`}).join('');
   $('nums').innerHTML=ids.map(i=>`<button data-i="${i}" aria-current="${i===S.cur}" class="${S.done[i]?'done':''}${locked(i)?' lk':''}" aria-label="ข้อ ${i+1}${S.done[i]?' ทำแล้ว':''}${locked(i)?' สำหรับสมาชิก':''}">${i+1}</button>`).join('');
-  $('task').innerHTML=`<div class="n">ข้อ ${lvIdx(e.l).indexOf(S.cur)+1} จาก ${lvIdx(e.l).length} · ${esc(LEVELS[e.l-1])}</div><h2>${esc(e.t)}</h2>${e.f?'<span class="fn">'+esc(e.f)+'</span>':''}${locked(S.cur)?' <span class="mbt">สำหรับสมาชิก</span>':''}<p>${esc(e.q)}</p><p class="n">${e.k==='menu'?'<b>กดตรงไหน</b> '+esc(e.w)+(MOB?' · บทนี้เมนูจัดวางแบบคอม แนะนำให้ทำบนคอม':''):e.k==='click'?'คลิกที่เซลล์ในตารางด้านล่าง':RM?(MOB?'แตะช่องสีชมพู ('+e.c+') สองครั้ง หรือกดปุ่มรูปแป้นพิมพ์ แล้วพิมพ์สูตร เสร็จแล้วกดตรวจคำตอบ':'พิมพ์สูตรในช่องสีชมพู ('+e.c+') แล้วกด Enter ระบบตรวจให้ทันที'):'ช่องกรอบชมพูในตารางคือช่องที่ต้องใส่สูตร'}</p><p class="n">${S.tries[S.cur]&&!S.done[S.cur]?'คำใบ้: '+esc(e.h):'ทำถูกครั้งแรกได้ 10 คะแนน ถ้าต้องดูคำใบ้ได้ 5 คะแนน'}</p>`;
+  $('task').innerHTML=`<div class="n">ข้อ ${lvIdx(e.l).indexOf(S.cur)+1} จาก ${lvIdx(e.l).length} · ${esc(LEVELS[e.l-1])}</div><h2>${esc(e.t)}</h2>${e.f?'<span class="fn">'+esc(e.f)+'</span>':''}${locked(S.cur)?' <span class="mbt">สำหรับสมาชิก</span>':''}<p>${esc(e.q)}</p><p class="n">${e.k==='menu'?'<b>กดตรงไหน</b> '+esc(e.w)+(MOB?' · บทนี้เมนูจัดวางแบบคอม แนะนำให้ทำบนคอม':''):e.k==='click'?'คลิกที่เซลล์ในตารางด้านล่าง':RM?(MOB?'พิมพ์สูตรของช่อง '+e.c+' ในกรอบเขียวเหนือตาราง แล้วกดตกลง · แตะเซลล์ในตารางเพื่อใส่ชื่อเซลล์ได้':'พิมพ์สูตรในช่องสีชมพู ('+e.c+') แล้วกด Enter ระบบตรวจให้ทันที'):'ช่องกรอบชมพูในตารางคือช่องที่ต้องใส่สูตร'}</p><p class="n">${S.tries[S.cur]&&!S.done[S.cur]?'คำใบ้: '+esc(e.h):'ทำถูกครั้งแรกได้ 10 คะแนน ถ้าต้องดูคำใบ้ได้ 5 คะแนน'}</p>`;
   $('app').classList.toggle('ck',e.k==='click');$('nb').textContent=e.k==='click'?(S.done[S.cur]?e.c:(PK||'A1')):e.c;$('fx').value=S.fx[S.cur]||'';
   $('keys').innerHTML=keys(e).map(([k,t])=>`<button data-k="${esc(k)}" title="${esc(t)}"><b>${k==='CLR'?'ล้าง':esc(k)}</b><small>${esc(t)}</small></button>`).join('')+'<span class="tip">แตะหรือลากในตารางเพื่อใส่เซลล์</span>';
   grid();fb();lesson();curr();$('app').classList.toggle('mn',e.k==='menu');if(RM)RM.show(S.cur);else if(e.k==='menu'&&window.XLgo)window.XLgo(1);
@@ -714,7 +715,7 @@ function grid(){
 function fb(){const f=$('fb'),k=S.fbk[S.cur]||'',m=S.fb[S.cur];f.className='fb '+k;
   const L=locked(S.cur);$('fx').disabled=L;$('go').disabled=L;
   if(L){f.className='fb lkc';const nf=EX.filter((e,i)=>!isFree(i)).length;f.innerHTML=`<b>ข้อนี้สำหรับสมาชิก</b> ${MI&&MI.ok?'สมาชิกของคุณหมดอายุแล้ว ต่ออายุเพื่อทำต่อได้เลย':MI?'บัญชีนี้ยังไม่ได้เปิดระบบฝึก Excel ทดลองฟรีหรือสมัครเพิ่มได้':'อีก '+nf+' ข้อ รวมเวิร์กช็อปเทมเพลตครบทุกขั้น ทดลองฟรี 7 วันได้ ไม่ต้องจ่ายเงิน'}<div class="row">${MI?'':'<a class="lkb" href="/practice/member/?start=signup">ทดลองฟรี 7 วัน</a>'}<a class="${MI?'lkb':'ghost'}" href="${API}?buy=1&sys=practice&plan=y" target="_blank" rel="noopener">สมาชิก 1,490 บาท/ปี</a><a class="ghost" href="${API}?buy=1&sys=practice&plan=m" target="_blank" rel="noopener">199 บาท/เดือน</a>${MI?'':'<a class="ghost" href="/practice/member/?start=login">เข้าสู่ระบบ</a>'}</div>`;return}
-  let x=m?`${k==='ok'?'<b>ถูกต้อง</b> ':k==='no'?'<b>ยังไม่ใช่</b> ':''}${esc(m)}`:(EX[S.cur].k==='click'?'คลิกเซลล์ในตารางที่โจทย์บอก':EX[S.cur].k==='menu'?(RM?'ทำตามโจทย์ในตาราง ทำถูกแล้วจะขึ้นว่าถูกต้องเอง':window.XLbad?'เปิดตารางแบบ Excel ไม่ได้ ลองเช็กอินเทอร์เน็ตหรืออัปเดตเบราว์เซอร์ แล้วเปิดหน้านี้ใหม่':'กำลังเปิดตารางแบบ Excel ข้อนี้ต้องใช้ตารางแบบใหม่'):RM?(MOB?'พิมพ์สูตรในช่องสีชมพู แล้วกดตรวจคำตอบ':'พิมพ์สูตรในช่องสีชมพู แล้วกด Enter'):'พิมพ์สูตรในช่อง fx แล้วกดตรวจคำตอบ หรือกด Enter');
+  let x=m?`${k==='ok'?'<b>ถูกต้อง</b> ':k==='no'?'<b>ยังไม่ใช่</b> ':''}${esc(m)}`:(EX[S.cur].k==='click'?'คลิกเซลล์ในตารางที่โจทย์บอก':EX[S.cur].k==='menu'?(RM?'ทำตามโจทย์ในตาราง ทำถูกแล้วจะขึ้นว่าถูกต้องเอง':window.XLbad?'เปิดตารางแบบ Excel ไม่ได้ ลองเช็กอินเทอร์เน็ตหรืออัปเดตเบราว์เซอร์ แล้วเปิดหน้านี้ใหม่':'กำลังเปิดตารางแบบ Excel ข้อนี้ต้องใช้ตารางแบบใหม่'):RM?(MOB?'พิมพ์สูตรในกรอบเขียวเหนือตาราง แล้วกดตกลง':'พิมพ์สูตรในช่องสีชมพู แล้วกด Enter'):'พิมพ์สูตรในช่อง fx แล้วกดตรวจคำตอบ หรือกด Enter');
   const row=[];
   {const e=EX[S.cur];if(e.tp){const st=EX.filter(z=>z.tp===e.tp);if(e===st[st.length-1]&&st.every(z=>S.done[EX.indexOf(z)])){TPL={d:e.d,steps:(e.pre||[]).map(([c,a])=>({c,a})).concat([{c:e.c,a:e.a}])};x+='<br>เทมเพลต'+esc(e.tpn)+'ของคุณครบแล้ว กดคัดลอกแล้ววางใน Excel ที่เซลล์ A1 จะได้ตารางพร้อมสูตรทั้งหมด แก้ตัวเลขเป็นของร้านคุณได้เลย';if(e.tpx)x+='<br>'+esc(e.tpx);x+=e.tpw?'<br>'+e.tpw:'<br><b>ลองบันทึกข้อมูลจริงได้เลย</b> ติ๊กช่อง แก้รายการหรือจำนวนเงินในตาราง (แตะสองครั้งหรือพิมพ์ทับ) ยอดรวมคำนวณใหม่ด้วยสูตรของคุณทันที';row.push('<button class="ghost" id="wsr">ล้างข้อมูลที่บันทึก</button>');row.push('<button class="ghost" id="cp">คัดลอกเทมเพลตไปวางใน Excel</button>')}}}
   if(k==='no'&&S.tries[S.cur]>=2&&!S.shown[S.cur])row.push('<button class="ghost" id="sa">ดูเฉลย</button>');if(EX[S.cur].k==='menu'&&RM)row.push('<button class="ghost" id="mrs">เริ่มตารางใหม่</button>');
@@ -854,7 +855,7 @@ $('grid').addEventListener('keydown',ev=>{const td=ev.target.closest&&ev.target.
 const GK='edm-practice-grid';let oldG=false;try{oldG=localStorage.getItem(GK)==='old'}catch(x){}
 {let ld=0;const st=t=>{$('xls').textContent=t};
  const attach=mod=>{const wb=document.querySelector('#app .wb');wb.classList.add('xlon');$('lsn').classList.add('xl');
-  try{RM=mod.openRoom({el:'xlapp',mobile:MOB,XL,toSheet,isD,base:e=>sheets(e)[0],
+  try{RM=mod.openRoom({el:'xlapp',mobile:matchMedia('(max-width:700px)').matches,XL,toSheet,isD,base:e=>sheets(e)[0],
    info:i=>{const e=EX[i];return{e,done:!!S.done[i],locked:locked(i),wb:wbOn(e)&&i===S.cur,ws:e.tp&&S.ws&&S.ws[e.tp]||{},fx:a=>{const k=e.tp?EX.findIndex(z=>z.tp===e.tp&&z.c===a):i,f=(a===e.c||k>=0)?S.fx[a===e.c?i:k]:'';return f&&f.startsWith('=')&&!XL.run(f,sheets(e)[0]).e?f:''}}},
    /* ช่องที่ห้ามจำเป็นข้อมูล: ช่องสูตร และช่องว่างที่ผลของ FILTER ไหลลงมา (จำนวนแถวเปลี่ยนตามบิล) */
    skip:e=>{const W=wbSheet(e),o={...W.F},b=toSheet(e.d);for(const c in W.F){const r=XL.run(W.F[c],b);if(!r.sp)continue;const w=r.sp[0].length,m=/([A-Z]+)(\d+)/.exec(c),c0=m[1].charCodeAt(0);for(let y=+m[2];y<=e.d.length;y++){const ks=Array.from({length:w},(_,k)=>String.fromCharCode(c0+k)+y);if(y>+m[2]&&ks.some(k=>b[k]!==undefined&&b[k]!==''&&b[k]!==null||W.F[k]&&W.F[k]!==W.F[c]))break;ks.forEach(k=>o[k]=1)}}return o},
@@ -876,7 +877,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 
 </script>
 <script nomodule>document.getElementById('sbx').className+=' old'</script>
-<script type="module">window.XLimport=()=>import('/practice/xl/room.js?v=1');if(window.XLgo)window.XLgo(window.XLwant)</script>
+<script type="module">window.XLimport=()=>import('/practice/xl/room.js?v=2');if(window.XLgo)window.XLgo(window.XLwant)</script>
 <script src="/assets/track.js?v=6" defer></script>
 </body>
 </html>
