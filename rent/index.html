@@ -139,6 +139,7 @@ tfoot td{font-weight:600;border-top:1.5px solid var(--line)}
 .task input{width:24px;height:24px;accent-color:var(--p);flex:none}
 .task.done b{text-decoration:line-through;opacity:.55}
 .task div{flex:1}
+.pinov{position:fixed;inset:0;background:rgba(40,20,50,.45);display:grid;place-items:center;padding:14px;z-index:60}.pinov .sheet{width:min(380px,100%)}.pin{font-size:26px;letter-spacing:10px;text-align:center}.lkbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 14px;margin:0 0 12px;border-radius:14px;background:var(--sky);font-size:14px}.lkbar.own{background:var(--mint)}.rcode{font:600 26px/1.3 ui-monospace,monospace;letter-spacing:4px;text-align:center;padding:14px;border:2px dashed var(--line);border-radius:14px;margin:12px 0}
 .ov{position:fixed;inset:0;background:rgba(40,20,50,.38);display:grid;place-items:center;padding:14px;z-index:50}
 .ov[hidden]{display:none!important}
 .btn[hidden],img[hidden]{display:none!important}
@@ -250,6 +251,8 @@ menu:'<circle class="f" cx="7" cy="7" r="2.6"/><circle class="f" cx="17" cy="7" 
 copy:'<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
 down:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',up:'<path d="M12 16V5M7 9.5l5-5 5 5M5 20h14"/>',
 warn:'<path class="f" d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17h.01"/>',
+lock:'<rect class="f" x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/>',
+unlock:'<rect class="f" x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2M12 14.5v2.5"/>',
 msg:'<path class="f" d="M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-9l-4.5 3.5V17H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/>',
 tool:'<path class="f" d="M14.5 4.5a4 4 0 0 0-4.8 5.2L4 15.4a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.2-4.8l-2.4 2.4-2.3-.6-.6-2.3z"/>'
 };
@@ -267,6 +270,60 @@ const DEFCATS=['ชุดไทย','ชุดราตรี','ชุดเด�
 const usedCats=()=>[...new Set(S.dresses.map(d=>d.cat).filter(Boolean))];
 const CATS=()=>{if(Array.isArray(S.shop.cats)&&S.shop.cats.length)return S.shop.cats.slice();return DEFCATS.concat(usedCats().filter(c=>!DEFCATS.includes(c)))};
 const CATSALL=()=>{const b=CATS();return b.concat(usedCats().filter(c=>!b.includes(c)))};
+/* 24 ธ.ค. โหมดพนักงาน (คีย์ใหม่ shop.lock {on,s,h,rs,rh,money} · ไม่ได้เปิด = ทุกอย่างเหมือนเดิม)
+   เปิดแล้ว: พนักงานจดเช่า/รับชุด/คืนชุด/เพิ่มชุด-ลูกค้า-รายจ่ายได้ · แก้ไข ลบ ตั้งค่า สำรอง/กู้คืน (และรายงาน-รายจ่าย ถ้าเลือก) ต้องใส่ PIN เจ้าของ
+   ปลดล็อกอยู่ในแท็บนี้ ไม่แตะ 15 นาที = ล็อกเอง · กันได้ระดับหน้าเว็บเท่านั้น */
+const KO='edm_rent_own',KF='edm_rent_pinfail',IDLE=15*60000;
+const LK=()=>S.shop.lock||{};
+const lockOn=()=>!DEMO&&!!(LK().on&&LK().h);
+function ownT(){try{return +sessionStorage.getItem(KO)||0}catch(e){return 0}}
+function setOwn(v){try{v?sessionStorage.setItem(KO,String(Date.now())):sessionStorage.removeItem(KO)}catch(e){}}
+const isOwner=()=>!lockOn()||Date.now()-ownT()<IDLE;
+const LOCKP=()=>['setup'].concat(LK().money?['reports','costs']:[]);
+const GATE=['edit','del','fresh','rtx','catadd','catdel','catdef','tone','demo','dl','cp'];
+async function sha(salt,pin){let h=new TextEncoder().encode(salt+'|'+pin);for(let i=0;i<2000;i++)h=new Uint8Array(await crypto.subtle.digest('SHA-256',h));return [...h].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const rcode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return [...crypto.getRandomValues(new Uint8Array(8))].map(b=>A[b%A.length]).join('').replace(/(.{4})/,'$1-')};
+function fails(){try{return JSON.parse(localStorage.getItem(KF)||'{}')}catch(e){return {}}}
+function pinOv(html){let o=$('#pinov');if(!o){o=document.createElement('div');o.id='pinov';o.className='pinov';document.body.appendChild(o)}o.innerHTML='<div class="sheet">'+html+'</div>';o.hidden=false;o.querySelectorAll('[data-x]').forEach(x=>{x.removeAttribute('data-x');x.onclick=pinClose});setTimeout(()=>{const f=o.querySelector('input');f&&f.focus()},30);return o}
+function pinClose(){const o=$('#pinov');if(o)o.remove()}
+function pinDlg(then,why){
+  const o=pinOv(mhead('ใส่ PIN เจ้าของร้าน','lock','var(--sky)')+'<p class="mute">'+(why||'ส่วนนี้ (แก้ไข ลบ ตั้งค่า) ต้องให้เจ้าของร้านใส่ PIN')+'</p><form id="pinf"><input class="in pin" id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••" style="margin-top:12px"><p class="mute" id="pinErr" style="color:#b23;min-height:22px;margin-top:6px"></p><div class="foot"><button type="button" class="btn" data-pinx>ยกเลิก</button><button class="btn pr">ปลดล็อก</button></div></form><p style="margin-top:10px"><button type="button" class="btn sm" data-pinforgot style="border:0;background:none;text-decoration:underline">ลืม PIN</button></p>');
+  o.querySelector('[data-pinx]').onclick=pinClose;
+  o.querySelector('[data-pinforgot]').onclick=()=>forgotDlg(then);
+  o.querySelector('#pinf').onsubmit=async ev=>{ev.preventDefault();const err=$('#pinErr'),f=fails();if(f.until&&Date.now()<f.until){err.textContent='ใส่ผิดหลายครั้ง รอ '+Math.ceil((f.until-Date.now())/1000)+' วินาที';return}
+    const v=$('#pinIn').value.trim();if((await sha(LK().s,v))===LK().h){localStorage.removeItem(KF);setOwn(1);pinClose();const lb=$('#main .lkbar');if(lb)lb.outerHTML=lockBar();if(then)then();else render2()}
+    else{const n=(f.n||0)+1;localStorage.setItem(KF,JSON.stringify(n>=5?{n:0,until:Date.now()+60000}:{n}));err.textContent=n>=5?'ใส่ผิด 5 ครั้ง รอ 1 นาที':'PIN ไม่ถูกต้อง';$('#pinIn').value=''}};
+}
+function forgotDlg(then){
+  const o=pinOv(mhead('ลืม PIN','lock','var(--peach)')+'<p>ใส่ <b>รหัสกู้คืน</b> 8 ตัวที่ระบบให้จดไว้ตอนเปิดโหมดพนักงาน แล้วตั้ง PIN ใหม่ได้เลย</p><form id="rcf"><input class="in" id="rcIn" autocomplete="off" placeholder="เช่น AB12-CD34" style="margin-top:12px;text-transform:uppercase"><p class="mute" id="rcErr" style="color:#b23;min-height:22px;margin-top:6px"></p><div class="foot"><button type="button" class="btn" data-pinx>ยกเลิก</button><button class="btn pr">ยืนยัน</button></div></form><p class="mute" style="margin-top:10px;font-size:13px">ถ้าหารหัสกู้คืนไม่เจอ ทัก LINE @856tvnxs ให้ทีมงานช่วยค่ะ</p>');
+  o.querySelector('[data-pinx]').onclick=pinClose;
+  o.querySelector('#rcf').onsubmit=async ev=>{ev.preventDefault();const f=fails();if(f.until&&Date.now()<f.until){$('#rcErr').textContent='ใส่ผิดหลายครั้ง รอ '+Math.ceil((f.until-Date.now())/1000)+' วินาที';return}
+    const v=$('#rcIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if(LK().rh&&(await sha(LK().rs,v))===LK().rh){localStorage.removeItem(KF);setOwn(1);pinClose();setPinDlg(true)}
+    else{const n=(f.n||0)+1;localStorage.setItem(KF,JSON.stringify(n>=5?{n:0,until:Date.now()+60000}:{n}));$('#rcErr').textContent='รหัสกู้คืนไม่ถูกต้อง'}};
+}
+function setPinDlg(reset){const on=lockOn();
+  const o=pinOv(mhead(reset?'ตั้ง PIN ใหม่':on?'เปลี่ยน PIN เจ้าของร้าน':'เปิดโหมดพนักงาน','lock','var(--mint)')+(on||reset?'':'<p>ตั้ง PIN ของเจ้าของร้าน (ตัวเลข 4–6 หลัก) อย่าบอกพนักงาน</p>')+'<form id="spf"><div class="fg" style="margin-top:12px"><label>PIN ใหม่<input class="in pin" id="sp1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••"></label><label>ใส่ PIN อีกครั้ง<input class="in pin" id="sp2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••"></label></div><p class="mute" id="spErr" style="color:#b23;min-height:22px;margin-top:6px"></p><div class="foot"><button type="button" class="btn" data-pinx>'+(reset?'ไว้ทีหลัง':'ยกเลิก')+'</button><button class="btn pr">บันทึก PIN</button></div></form>');
+  o.querySelector('[data-pinx]').onclick=()=>{pinClose();render2()};
+  o.querySelector('#spf').onsubmit=async ev=>{ev.preventDefault();const a=$('#sp1').value.trim(),b=$('#sp2').value.trim();
+    if(!/^\d{4,6}$/.test(a)){$('#spErr').textContent='PIN ต้องเป็นตัวเลข 4–6 หลัก';return}if(a!==b){$('#spErr').textContent='PIN สองช่องไม่ตรงกัน';return}
+    const L={...LK()},first=!L.rh;L.s=rnd(16);L.h=await sha(L.s,a);L.on=1;let code='';
+    if(first){code=rcode();L.rs=rnd(16);L.rh=await sha(L.rs,code.replace('-',''))}
+    S.shop.lock=L;save();setOwn(1);pinClose();render2();
+    if(code)showCode(code,'เปิดโหมดพนักงานแล้ว');else toast('บันทึก PIN แล้ว')};
+}
+function showCode(code,t){const o=pinOv(mhead(t,'check','var(--mint)')+'<p>นี่คือ <b>รหัสกู้คืน</b> ใช้ตอนลืม PIN จดหรือถ่ายรูปเก็บไว้ที่ปลอดภัย อย่าให้พนักงานเห็น ระบบจะแสดงรหัสนี้ครั้งเดียว</p><div class="rcode">'+code+'</div><div class="foot"><button type="button" class="btn" data-rcp>คัดลอก</button><button type="button" class="btn pr" data-pinx>จดเก็บแล้ว</button></div>');
+  o.querySelector('[data-rcp]').onclick=()=>copy(code,'คัดลอกรหัสกู้คืนแล้ว');o.querySelector('[data-pinx]').onclick=pinClose}
+async function newCode(){const L={...LK()},code=rcode();L.rs=rnd(16);L.rh=await sha(L.rs,code.replace('-',''));S.shop.lock=L;save();showCode(code,'รหัสกู้คืนใหม่')}
+function render2(){if(PG[ui.page])render()}
+function lockBar(){if(!lockOn())return '';return isOwner()?'<div class="lkbar own"><span>'+ic('unlock')+' โหมดเจ้าของร้าน (ล็อกเองเมื่อไม่ใช้ 15 นาที)</span><button class="btn sm" data-act="lock">ล็อก กลับเป็นพนักงาน</button></div>':'<div class="lkbar"><span>'+ic('lock')+' โหมดพนักงาน · แก้ไข ลบ ตั้งค่า ต้องใส่ PIN เจ้าของ</span><button class="btn sm" data-act="unlock">เจ้าของร้าน</button></div>'}
+function lockedPage(){return '<div class="card" style="text-align:center;padding:40px 20px;max-width:520px;margin:40px auto"><span class="ib" style="--c:var(--sky);margin:0 auto 12px">'+ic('lock')+'</span><h2 style="justify-content:center">หน้านี้สำหรับเจ้าของร้าน</h2><p class="mute" style="margin:8px 0 16px">ใส่ PIN เจ้าของร้านเพื่อเปิดดู</p><button class="btn pr" data-act="unlock">ใส่ PIN</button></div>'}
+function lockCard(){const L=LK(),on=lockOn();
+  return '<div class="card"><h2>โหมดพนักงาน <span>'+(on?'เปิดอยู่':'ปิดอยู่')+'</span></h2><p class="mute" style="margin-bottom:10px">ให้พนักงานใช้บัญชีเดียวกันได้ จดรายการเช่า รับชุด คืนชุด เพิ่มชุดใหม่ได้ตามปกติ แต่ถ้าจะ <b>แก้ไข ลบ เข้าหน้าตั้งค่า หรือสำรอง/กู้คืนข้อมูล</b> ต้องใส่ PIN เจ้าของร้าน</p>'
+  +(on?'<label class="ck" style="margin-bottom:12px"><input type="checkbox" data-lk="money"'+(L.money?' checked':'')+'> ซ่อนหน้า รายจ่าย และ รายงาน จากพนักงานด้วย</label><div class="row"><button class="btn sm" data-act="lkpin">เปลี่ยน PIN</button><button class="btn sm" data-act="lkrc">สร้างรหัสกู้คืนใหม่</button><button class="btn sm" data-act="lock">ล็อกเดี๋ยวนี้</button><button class="btn sm dg" data-act="lkoff">ปิดโหมดพนักงาน</button></div>'
+  :'<button class="btn pr" data-act="lkpin">'+ic('lock')+'ตั้ง PIN และเปิดโหมดพนักงาน</button>')
+  +'<p class="mute" style="margin-top:12px;font-size:13px">PIN นี้ช่วยกันการแก้หรือลบโดยไม่ตั้งใจในหน้าเว็บ ไม่ใช่การแยกบัญชี คนที่รู้รหัสผ่านบัญชีสมาชิกหรือใช้เครื่องมือนักพัฒนาของเบราว์เซอร์ยังเข้าถึงข้อมูลได้</p></div>'}
 const RS=['รอลูกค้ารับ','เช่าอยู่','คืนแล้ว','ยกเลิก'];
 const RSC={'รอลูกค้ารับ':'--butter','เช่าอยู่':'--sky','คืนแล้ว':'--mint','ยกเลิก':'--line'};
 const DSC={'ว่าง':'--mint','รอลูกค้ารับ':'--butter','เช่าอยู่':'--sky','ซักรีด':'--lav','ซ่อม':'--peach','ขายแล้ว':'--line'};
@@ -476,7 +533,7 @@ PG.setup=()=>{const s=S.shop;const f=(k,l,t,ph)=>'<label>'+l+'<input class="in" 
   +'<div class="card"><h2>สีร้าน</h2><div class="sw">'+[['lav','#c3b8e6'],['pink','#e3a9bd'],['mint','#a5d5c1'],['sky','#a9c7e3'],['peach','#e8bea8']].map(t=>'<button data-act="tone" data-v="'+t[0]+'" style="background:'+t[1]+'" aria-pressed="'+(s.tone===t[0])+'" aria-label="'+t[0]+'"></button>').join('')+'</div>'
   +'<h2 style="margin-top:20px">สำรองข้อมูล</h2><p class="mute">'+(s.lastBackup?'สำรองล่าสุด '+thd(s.lastBackup):'ยังไม่เคยสำรอง')+'</p><div class="row" style="margin-top:10px"><button class="btn" data-act="dl">'+ic('down')+'ดาวน์โหลดไฟล์</button><button class="btn" data-act="cp">'+ic('copy')+'คัดลอกเป็นข้อความ</button><label class="btn" style="flex-direction:row">'+ic('up')+'กู้คืนจากไฟล์<input type="file" id="rf" accept=".json,application/json" hidden></label></div>'
   +'<details style="margin-top:12px"><summary>กู้คืนจากข้อความ</summary><textarea class="in" id="rt" style="margin-top:8px" placeholder="วางข้อความสำรองที่นี่"></textarea><button class="btn sm" data-act="rtx" style="margin-top:8px">กู้คืน</button></details>'
-  +'<div class="row" style="margin-top:16px">'+(isBlank()?'<button class="btn" data-act="demo">โหลดข้อมูลตัวอย่าง</button>':'')+'<button class="btn dg" data-act="fresh">ล้างข้อมูล เริ่มใหม่</button></div></div>'+catCard()+'</div>'};
+  +'<div class="row" style="margin-top:16px">'+(isBlank()?'<button class="btn" data-act="demo">โหลดข้อมูลตัวอย่าง</button>':'')+'<button class="btn dg" data-act="fresh">ล้างข้อมูล เริ่มใหม่</button></div></div>'+catCard()+lockCard()+'</div>'};
 function catCard(){const L=CATS(),n=c=>S.dresses.filter(d=>d.cat===c).length;
   return '<div class="card"><h2>ประเภทชุด <span>'+L.length+' ประเภท</span></h2><p class="mute" style="margin-bottom:10px">ตั้งเองได้ เพิ่มได้ไม่จำกัด ใช้ตอนเพิ่มชุดและเช็กชุดว่าง · แก้ชื่อแล้วชุดในประเภทนั้นเปลี่ยนตาม · ลบประเภทแล้วชุดเดิมยังอยู่ครบ</p><div id="catl">'+L.map((c,i)=>'<div class="xrow" style="grid-template-columns:minmax(0,1fr) 64px 40px"><input class="in" data-ci="'+i+'" value="'+esc(c)+'" aria-label="ชื่อประเภท"><span class="mute" style="text-align:right">'+n(c)+' ชุด</span><button type="button" class="btn ico sm dg" data-act="catdel" data-v="'+i+'" aria-label="ลบ">'+ic('x')+'</button></div>').join('')+'</div>'
   +'<div class="xrow" style="grid-template-columns:minmax(0,1fr) auto;margin-top:10px"><input class="in" id="catn" placeholder="เพิ่มประเภทใหม่ เช่น ชุดเจ้าสาว"><button type="button" class="btn sm pr" data-act="catadd">'+ic('plus')+'เพิ่ม</button></div>'
@@ -561,7 +618,7 @@ function msgDlg(id){const r=S.rentals.find(x=>x.id===id);openM(mhead('ข้อ�
 
 /* ---------- render ---------- */
 function applyTone(){document.body.dataset.tone=S.shop.tone||'lav'}
-function render(){const h=location.hash.slice(1);ui.page=PG[h]?h:'overview';shell();bars();$('#main').innerHTML=PG[ui.page]();document.title=MENU[mi(ui.page)][1]+' · '+S.shop.name}
+function render(){const h=location.hash.slice(1);ui.page=PG[h]?h:'overview';shell();bars();$('#main').innerHTML=lockBar()+(LOCKP().includes(ui.page)&&!isOwner()?lockedPage():PG[ui.page]());document.title=MENU[mi(ui.page)][1]+' · '+S.shop.name}
 function renderList(){const l=$('#list');if(l&&PG[ui.page].list)l.innerHTML=PG[ui.page].list()}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function ask(msgT,yes,label){openM(mhead('ยืนยันอีกครั้ง','warn','var(--pink)')+'<p>'+msgT+'</p><div class="foot"><button class="btn" data-x>ยกเลิก</button><button class="btn pr" id="yes">'+(label||'ยืนยัน')+'</button></div>');$('#yes').onclick=()=>{closeM();yes()}}
@@ -572,10 +629,17 @@ function washDlg(){const ds=S.dresses.filter(d=>!d.sold&&!d.wash&&!d.repair&&dst
 function washDone(id){const d=DR(id);openM(mhead((d.repair?'ซ่อมเสร็จ':'ซักเสร็จ')+' พร้อมให้เช่า','check','var(--mint)')+'<form id="wd" data-id="'+id+'"><p><b>'+esc(d.name)+'</b></p><div class="fg" style="margin-top:10px"><label>ค่า'+(d.repair?'ซ่อม':'ซัก')+' (ไม่บังคับ)<input class="in" name="amt" inputmode="decimal" placeholder="0"></label></div><p class="note">ใส่ค่าใช้จ่าย ระบบลงในเมนูรายจ่ายให้</p><div class="foot"><button type="button" class="btn" data-x>ยกเลิก</button><button class="btn pr">'+ic('check')+'พร้อมให้เช่า</button></div></form>')}
 
 window.addEventListener('hashchange',()=>{ui.q='';ui.f='all';ui.day=null;render();scrollTo(0,0)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!lockOn())return;if(isOwner()){setOwn(1);return}
+  if(GATE.includes(b.dataset.act)){e.stopImmediatePropagation();e.preventDefault();pinDlg(()=>b.isConnected&&b.click())}},true);
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-x]')){closeM();if(!e.target.closest('a'))e.preventDefault();return}
   if(e.target.id==='ov'){closeM();return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,c=b.dataset.c;
+  if(a==='unlock'){pinDlg(null,'ใส่ PIN เพื่อใช้โหมดเจ้าของร้าน');return}
+  if(a==='lock'){setOwn(0);render();toast('ล็อกแล้ว ตอนนี้เป็นโหมดพนักงาน');return}
+  if(a==='lkpin'){setPinDlg();return}
+  if(a==='lkrc'){newCode();return}
+  if(a==='lkoff'){ask('ปิดโหมดพนักงาน?<br><span class="mute">ทุกคนที่ใช้บัญชีนี้จะแก้และลบได้ทุกอย่างเหมือนเดิม</span>',()=>{delete S.shop.lock;save();setOwn(0);render();toast('ปิดโหมดพนักงานแล้ว')},'ปิดโหมด');return}
   if(a==='catadd'){const v=($('#catn').value||'').trim(),L=CATS();if(!v){toast('พิมพ์ชื่อประเภทก่อนนะคะ');return}if(L.includes(v)){toast('มีประเภทนี้แล้ว');return}L.push(v);catSet(L);toast('เพิ่มประเภทแล้ว');return}
   if(a==='catdel'){const L=CATS(),i=+b.dataset.v,c=L[i];if(L.length<2){toast('ต้องมีอย่างน้อย 1 ประเภท');return}const k=S.dresses.filter(d=>d.cat===c).length;ask('ลบประเภท “'+esc(c)+'”?'+(k?'<br><span class="mute">ชุด '+k+' ชุดที่เป็นประเภทนี้ยังอยู่ครบ ไม่ถูกลบ แก้ประเภทของชุดได้ทีหลัง</span>':''),()=>{L.splice(i,1);catSet(L)},'ลบประเภท');return}
   if(a==='catdef'){ask('กลับไปใช้รายการประเภทเริ่มต้น?<br><span class="mute">ชุดเดิมไม่เปลี่ยน</span>',()=>{delete S.shop.cats;save();render()});return}
@@ -623,6 +687,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='phf'&&t.files[0]){shrink(t.files[0],u=>{$('#gf [name=_ph]').value=u;const v=$('#phv');v.src=u;v.hidden=false;$('#phl').textContent='เปลี่ยนรูป';$('[data-act=phdel]').hidden=false});t.value=''}
   if(t.id==='rf'&&t.files[0]){const r=new FileReader();r.onload=()=>restore(r.result);r.readAsText(t.files[0]);t.value=''}
   if(t.closest('#shopf'))render();
+  if(t.dataset.lk==='money'){S.shop.lock={...LK(),money:t.checked?1:0};save();render()}
   if(t.dataset.ci!=null){const L=CATS(),i=+t.dataset.ci,o=L[i],v=t.value.trim();if(!v||v===o){t.value=o;return}if(L.includes(v)){toast('มีประเภทนี้แล้ว');t.value=o;return}L[i]=v;let k=0;S.dresses.forEach(d=>{if(d.cat===o){d.cat=v;k++}});catSet(L);toast(k?'แก้ชื่อแล้ว ชุด '+k+' ชุดเปลี่ยนตาม':'แก้ชื่อแล้ว')}
 });
 document.addEventListener('input',e=>{const t=e.target;
