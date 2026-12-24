@@ -429,22 +429,255 @@
   var SK = "edm_sync", cloudTimer = null, dirtySince = 0, pushing = false, cloudOn = false;
   function cGet() { try { return JSON.parse(localStorage.getItem(SK) || "{}") || {}; } catch (e) { return {}; } }
   function cSet(o) { try { localStorage.setItem(SK, JSON.stringify(o)); } catch (e) {} }
-  function snap() { var o = {}; CK.forEach(function (k) { var v = null; try { v = localStorage.getItem(k); } catch (e) {} if (v != null) o[k] = v; }); return JSON.stringify({ v: 1, keys: o }); }
+  function snapOf(K) { var o = {}; CK.forEach(function (k) { if (K[k] != null) o[k] = K[k]; }); return JSON.stringify({ v: 1, keys: o }); }
+  function snap() { return snapOf(keysNow()); }
   function hashOf(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return String(h >>> 0) + ":" + str.length; }
   function emptyLocal() { return ["edm_leave_data", "edm_vlg_data", "edm_rent_data", "edm_rp_data", "edm_ts_data", "edm_daily_data", "edm_biz_data", "edm_exam_data", "edm_lifeplan_data", "edm_petbook_data", "edm_form_docs", "edm_due_items", "edm_bill_docs", "edm_stock_items", "edm_pay_emps", "edm_book_list", "edm_book_res", "edm_book_hotel_list", "edm_book_resort_list", "edm_book_dorm_list", "edm_book_meet_list", "edm_book_salon_list", "edm_book_tech_list", "edm_cafe_menu", "edm_time_log", "edm_todo_items", "edm_tdsheet_items", "edm_fin_items", "edm_ord_items", "edm_pos_sales", "edm_goal_items", "edm_spend_items", "edm_plan_tasks", "edm_pet_pets", "edm_loan_items", "edm_att_emps", "edm_hr_emps"].every(function (k) { var v = localStorage.getItem(k); return !v || v === "[]" || (k === "edm_petbook_data" && !/"pets":\[\{/.test(v)) || (k === "edm_exam_data" && !/"kids":\[\{/.test(v)) || (k === "edm_daily_data" && !/"ln":\[\{/.test(v)) || (k === "edm_ts_data" && !/"orders":\[\{/.test(v)) || (k === "edm_rent_data" && !/"(rentals|dresses)":\[\{/.test(v)) || (k === "edm_vlg_data" && !/"(houses|pays|tx)":\[\{/.test(v)) || (k === "edm_leave_data" && !/"emps":\[\{/.test(v)) || (k === "edm_rp_data" && !/"(orders|products)":\[\{/.test(v)) || (k === "edm_biz_data" && !/"(cust|deals|proj|tasks|ev|docs|tx)":\[\{/.test(v)) || (k === "edm_lifeplan_data" && !/"(tasks|events|tx|fam|goals|journal|subj|habits)":\[\{/.test(v)); }) && !/"pur":\[\{|"cash":\[\{/.test(localStorage.getItem("edm_acc") || ""); }
   function timeTh(ts) { var d = new Date(ts); return thDate(ts) + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  /* ---------- 24 ธ.ค. (v136): หลายเครื่องจดพร้อมกัน ข้อมูลไม่ทับกัน ----------
+   * เดิม: ส่งข้อมูลทั้งก้อนขึ้นไปทับ เครื่องที่ส่งทีหลังลบรายการของอีกเครื่อง
+   * ใหม่: จำ "ฉบับตั้งต้น" (ข้อมูลที่ตรงกับในระบบครั้งล่าสุด เก็บใน IndexedDB) แล้วรวม 3 ทาง ตั้งต้น / เครื่องนี้ / ในระบบ
+   *   - เพิ่มคนละเครื่อง = อยู่ครบ · แก้คนละช่องของรายการเดียวกัน = รวมกัน · แก้ช่องเดียวกัน = ใช้ของเครื่องที่บันทึกทีหลัง (อีกฉบับอยู่ใน edm_sync_log)
+   *   - ลบเครื่องหนึ่ง แต่อีกเครื่องเพิ่งแก้ = เก็บไว้ ไม่ลบ
+   * หน้าเว็บถือข้อมูลไว้ในหน่วยความจำ จึงเขียนข้อมูลที่รวมแล้วลงเครื่อง + โหลดหน้าใหม่ เฉพาะตอนไม่ได้ใช้งานอยู่ (idle) หรือเมื่อผู้ใช้กดแสดง
+   * หลังบ้าน v62: push ส่ง base (เวลาฉบับที่เครื่องนี้รู้จัก) มีคนบันทึกใหม่กว่า = ตอบ conflict พร้อมข้อมูล ไม่เขียนทับ · หลังบ้านเก่า = ดึงก่อนส่ง */
+  var same = function (a, b) { return a === b || JSON.stringify(a) === JSON.stringify(b); };
+  var isO = function (x) { return !!x && typeof x === "object" && !Array.isArray(x); };
+  function idKey(A) {
+    var all = [].concat.apply([], A); if (!all.length || !all.every(isO)) return "";
+    return ["id", "code", "no", "key", "k", "name", "n"].filter(function (f) {
+      return A.every(function (L) { var s = {}; return L.every(function (x) { var v = x[f]; if (v == null || v === "" || typeof v === "object" || s["_" + v]) return false; return (s["_" + v] = 1); }); });
+    })[0] || "";
+  }
+  /* คืนค่าที่รวมแล้ว · c = {n: ช่องที่ชนกันในรายการนี้} · ent = อยู่ในรายการ (บิล/การเช่า 1 ใบ) */
+  function merge3(b, l, r, c, path, ent, log) {
+    if (same(l, r) || same(r, b)) return l;
+    if (same(l, b)) return r;
+    if (Array.isArray(l) && Array.isArray(r)) {
+      var bb = Array.isArray(b) ? b : [], f = idKey([bb, l, r]);
+      if (f) return mergeList(bb, l, r, f, path, log);
+      if (!ent) return mergeBag(bb, l, r);
+    } else if (isO(l) && isO(r)) {
+      var o = {}, B = isO(b) ? b : {};
+      Object.keys(l).concat(Object.keys(r)).forEach(function (k) {
+        if (k in o || k === "__proto__") return;
+        var inL = k in l, inR = k in r, inB = k in B;
+        if (inL && inR) o[k] = merge3(B[k], l[k], r[k], c, path + "." + k, ent, log);
+        else if (inL) { if (!inB || !same(l[k], B[k])) o[k] = l[k]; }
+        else if (!inB || !same(r[k], B[k])) o[k] = r[k];
+      });
+      return o;
+    }
+    if (typeof l === "number" && typeof r === "number" && /seq|counter|cnt/i.test(path)) return Math.max(l, r);   // ตัวนับเลขที่เอกสาร
+    if (/^edm_att_rec/.test(path) && typeof l === "string" && typeof r === "string") {   // เช็กชื่อ: 1 ตัวอักษรต่อวัน
+      var n = Math.max(l.length, r.length), t = ""; b = typeof b === "string" ? b : "";
+      for (var i = 0; i < n; i++) { var x = l[i] || ".", y = r[i] || ".", z = b[i] || "."; t += x === z ? y : x; }
+      return t;
+    }
+    c.n++; return l;
+  }
+  function mergeList(b, l, r, f, path, log) {
+    var idx = function (A) { var m = new Map(); A.forEach(function (x) { m.set(String(x[f]), x); }); return m; };
+    var B = idx(b), L = idx(l), R = idx(r), out = new Map(), extra = [], rec = {};
+    // รายการประจำที่ทุกเครื่องสร้างเองอัตโนมัติ (rid + วันที่เดียวกัน) เก็บรายการเดียว
+    r.forEach(function (x) { if (x.rid && x.d && !B.has(String(x[f]))) rec[x.rid + "|" + x.d] = 1; });
+    L.forEach(function (x, k) {
+      var y = R.get(k), z = B.get(k);
+      if (!y) { if (z ? !same(x, z) : !(x.rid && x.d && rec[x.rid + "|" + x.d])) out.set(k, x); return; }
+      if (!z && f !== "id" && !same(x, y) && (x.name || x.n) !== (y.name || y.n)) { out.set(k, y); extra.push(x); return; }   // รหัสชนกันแต่คนละรายการ = เก็บทั้งคู่
+      var c = { n: 0 }, v = merge3(z, x, y, c, path, true, log);
+      if (c.n) { v = x; log.push({ key: path, id: k, lost: y }); }
+      out.set(k, v);
+    });
+    R.forEach(function (y, k) { if (!L.has(k)) { var z = B.get(k); if (!z || !same(y, z)) out.set(k, y); } });
+    // เลขที่ซ้ำ: สองเครื่องออกเลขเดียวกันพร้อมกัน → เก็บทั้งคู่ แล้วเตือน
+    if (f === "id") { var no = {}; R.forEach(function (y, k) { if (!B.has(k) && y.no) no["_" + y.no] = 1; }); L.forEach(function (x, k) { if (!B.has(k) && !R.has(k) && x.no && no["_" + x.no]) log.dup.push(String(x.no)); }); }
+    // ลำดับ: ยึดเครื่องนี้ถ้าเครื่องนี้จัดลำดับใหม่ ไม่งั้นยึดในระบบ แล้วแทรกของอีกฝั่งต่อจากตัวก่อนหน้าเดิม
+    var ord = function (A, M) { return Array.from(A.keys()).filter(function (k) { return M.has(k); }).join("\n"); };
+    var main = ord(L, B) === ord(B, L) ? R : L, side = main === R ? L : R, after = new Map(), head = [], prev = null, res = [];
+    side.forEach(function (_, k) { if (out.has(k) && !main.has(k)) { if (prev == null) head.push(k); else { if (!after.has(prev)) after.set(prev, []); after.get(prev).push(k); } } else if (main.has(k) && out.has(k)) prev = k; });
+    head.forEach(function (k) { res.push(out.get(k)); });
+    main.forEach(function (_, k) { if (out.has(k)) res.push(out.get(k)); (after.get(k) || []).forEach(function (j) { res.push(out.get(j)); }); });
+    return res.concat(extra);
+  }
+  /* รายการไม่มีรหัส (เช่น ประวัติ, รายชื่อหมวด): เก็บของทั้งสองฝั่ง ตัดเฉพาะที่ฝั่งใดฝั่งหนึ่งลบ */
+  function mergeBag(b, l, r) {
+    var cnt = function (A) { var m = new Map(); A.forEach(function (x) { var k = JSON.stringify(x); m.set(k, (m.get(k) || 0) + 1); }); return m; };
+    var B = cnt(b), L = cnt(l), R = cnt(r), left = new Map(), g = function (M, k) { return M.get(k) || 0; };
+    [L, R].forEach(function (M) { M.forEach(function (_, k) { var bn = g(B, k); left.set(k, bn ? Math.max(0, g(L, k) + g(R, k) - bn) : Math.max(g(L, k), g(R, k))); }); });
+    var out = [], take = function (x) { var k = JSON.stringify(x), n = g(left, k); if (n > 0) { left.set(k, n - 1); out.push(x); } };
+    var lNew = l.findIndex(function (x) { return !B.has(JSON.stringify(x)); });
+    if (lNew === 0 && b.length) { r.filter(function (x) { return !B.has(JSON.stringify(x)); }).forEach(take); l.forEach(take); r.forEach(take); }   // ประวัติแบบใหม่สุดอยู่บน
+    else { l.forEach(take); r.forEach(take); }
+    return out;
+  }
+  function mergeKeys(B, L, R) {
+    var out = {}, log = []; log.dup = []; B = B || {};
+    var fam = function (k) { return k.split("_").slice(0, 2).join("_"); };
+    CK.forEach(function (k) {
+      var b = B[k], l = L[k], r = R[k], v;
+      if (r == null) { var may = KEEP.indexOf(k) < 0 && (NEWK.indexOf(k) < 0 || NEWK.some(function (x) { return fam(x) === fam(k) && R[x] != null; })); v = b != null && l === b && may ? null : l; }
+      else if (l == null) v = b != null && r === b ? null : r;
+      else if (l === r || r === b) v = l; else if (l === b) v = r;
+      else {
+        var P = function (s) { try { return s == null ? undefined : JSON.parse(s); } catch (e) { return NaN; } }, jl = P(l), jr = P(r), jb = P(b), c = { n: 0 };
+        if (jl !== jl || jr !== jr) { v = jl !== jl ? r : l; }
+        else { v = JSON.stringify(merge3(jb !== jb ? undefined : jb, jl, jr, c, k, false, log)); if (c.n) log.push({ key: k, id: "", lost: null }); }
+      }
+      if (v != null) out[k] = v;
+    });
+    return { keys: out, log: log };
+  }
+  /* ---------- ฉบับตั้งต้น (IndexedDB) ---------- */
+  function idb(mode, fn) {
+    return new Promise(function (ok) {
+      try {
+        var q = indexedDB.open("edm_sync_base", 1);
+        q.onupgradeneeded = function () { q.result.createObjectStore("b"); };
+        q.onerror = q.onblocked = function () { ok(null); };
+        q.onsuccess = function () { var d = q.result, out = null; try { var t = d.transaction("b", mode), g = fn(t.objectStore("b")); if (g) g.onsuccess = function () { out = g.result; }; t.oncomplete = function () { d.close(); ok(out); }; t.onerror = t.onabort = function () { d.close(); ok(null); }; } catch (e) { d.close(); ok(null); } };
+      } catch (e) { ok(null); }
+    });
+  }
+  function baseGet(em, at) { return idb("readonly", function (s) { return s.get(em + "|" + at); }).then(function (d) { try { return d ? JSON.parse(d).keys : null; } catch (e) { return null; } }); }
+  function basePut(em, at, data) {   // เก็บของเดิมไว้ด้วย 1 ชุด จนกว่าจะเขียนสถานะใหม่เสร็จ
+    var keep = em + "|" + (cGet().at || 0), now = em + "|" + at;
+    return idb("readwrite", function (s) { s.put(data, now); s.getAllKeys().onsuccess = function (e) { e.target.result.forEach(function (k) { if (k !== keep && k !== now) s.delete(k); }); }; });
+  }
+  /* เขียนทุกคีย์ หรือไม่เขียนเลย (พื้นที่เต็มกลางทาง = คืนของเดิมทั้งหมด) */
+  function writeKeys(next) {
+    var old = keysNow(), chg = CK.filter(function (k) { return (next[k] == null ? null : next[k]) !== (old[k] == null ? null : old[k]); });
+    var size = function (O, k) { return O[k] == null ? 0 : O[k].length; };
+    // เขียนตัวที่เล็กลงก่อน ตัวที่ใหญ่ขึ้นทีหลัง · setItem ที่ล้มเหลวไม่แตะค่าเดิมของคีย์นั้น
+    var put = function (T, F, ks) { ks.slice().sort(function (x, y) { return (size(T, x) - size(F, x)) - (size(T, y) - size(F, y)); }).forEach(function (k) { if (T[k] == null) localStorage.removeItem(k); else if (localStorage.getItem(k) !== T[k]) localStorage.setItem(k, T[k]); }); };
+    for (var i = 0; i < 2; i++) {
+      try { put(next, old, chg); return true; } catch (e) { try { put(old, next, chg); } catch (x) {} if (!i) try { localStorage.removeItem("edm_sync_prev"); } catch (x) {} }
+    }
+    return false;
+  }
+  /* ---------- กำลังใช้งานอยู่ไหม (รวมหน้าย่อยใน /app/) ---------- */
+  var lastAct = 0, formDirty = false, lastH = "", polledAt = 0, pollWait = 60000, pend = null, pendL = "", frozen = false, applying = false;
+  function wins() { var W = [window]; try { [].forEach.call(document.querySelectorAll("iframe"), function (f) { try { if (f.contentWindow && f.contentWindow.document) W.push(f.contentWindow); } catch (e) {} }); } catch (e) {} return W; }
+  function watchDoc(w) {
+    try {
+      var d = w.document; if (d.__edmW) return; d.__edmW = 1;
+      ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (t) { d.addEventListener(t, function () { lastAct = Date.now(); }, { capture: true, passive: true }); });
+      ["input", "change"].forEach(function (t) { d.addEventListener(t, function (e) { if (e.isTrusted) { lastAct = Date.now(); formDirty = true; } }, true); });
+    } catch (e) {}
+  }
+  function watchFrames() { wins().forEach(watchDoc); }
+  document.addEventListener("load", function (e) { if (e.target && e.target.tagName === "IFRAME") watchFrames(); }, true);
+  function openWork() {   // มีหน้าต่างเปิด / พิมพ์ค้าง / ตะกร้าค้าง (หน้านั้นบอกผ่าน window.EDM_BUSY)
+    return wins().some(function (w) {
+      try {
+        if (w.EDM_BUSY && w.EDM_BUSY()) return true;
+        var d = w.document, a = d.activeElement;
+        if (lastAct && a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return true;
+        return [].some.call(d.querySelectorAll("dialog[open],.ov,#ov,.modal,.mod,#mod,[aria-modal=true]"), function (x) { return !x.closest(".edm-gate") && x.getClientRects().length > 0; });
+      } catch (e) { return true; }
+    });
+  }
+  function idle() { return !formDirty && !openWork() && (!lastAct || Date.now() - lastAct > 60000); }
+  /* แท็บอื่นในเครื่องเดียวกัน: ถามก่อนว่าว่างไหม แล้วโหลดใหม่พร้อมกัน (ไม่ให้แท็บเก่าบันทึกทับ) */
+  var bc = null, tabBusy = false; try { bc = new BroadcastChannel("edm_sync"); bc.onmessage = function (e) { var m = e.data || {}; if (m.ask) { if (cloudOn && !idle()) bc.postMessage({ busy: 1 }); } else if (m.busy) tabBusy = true; else if (m.reload && cloudOn && !frozen) { freeze(); location.reload(); } }; } catch (e) {}
+  function tell(m) { try { if (bc) bc.postMessage(m); } catch (e) {} }
+  function tabsIdle() { if (!bc) return Promise.resolve(true); tabBusy = false; tell({ ask: 1 }); return new Promise(function (ok) { setTimeout(function () { ok(!tabBusy); }, 250); }); }
+  /* ระหว่างรอโหลดหน้าใหม่ ห้ามหน้าเก่าเขียนข้อมูลเก่าทับ */
+  function freeze() {
+    frozen = true;
+    wins().forEach(function (w) { try { var p = w.Storage.prototype, S = p.setItem, D = p.removeItem; p.setItem = function (k) { if (CK.indexOf(String(k)) < 0) return S.apply(this, arguments); }; p.removeItem = function (k) { if (CK.indexOf(String(k)) < 0) return D.apply(this, arguments); }; } catch (e) {} });
+  }
+  /* แถบเล็กมุมล่าง */
+  var barEl = null;
+  function syncBar(msg, btn, fn) {
+    if (barEl) { barEl.remove(); barEl = null; } if (!msg) return;
+    if (!document.getElementById("edmSyncCss")) { var st = document.createElement("style"); st.id = "edmSyncCss"; st.textContent = ".edm-syncbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));margin:0 auto;z-index:2147470000;max-width:440px;display:flex;gap:10px;align-items:center;background:#1B1B2F;color:#fff;border-radius:14px;padding:10px 12px;font:14px/1.5 'IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}.edm-syncbar span{flex:1}.edm-syncbar button{min-height:40px;border:0;border-radius:10px;padding:6px 14px;font:inherit;font-weight:600;background:#fff;color:#1B1B2F;cursor:pointer}.edm-syncbar button.x{background:transparent;color:#fff;padding:6px 8px}@media print{.edm-syncbar{display:none!important}}"; document.head.appendChild(st); }
+    barEl = document.createElement("div"); barEl.className = "edm-syncbar"; barEl.setAttribute("role", "status");
+    var t = document.createElement("span"); t.textContent = msg; barEl.appendChild(t);
+    if (btn) { var b = document.createElement("button"); b.type = "button"; b.textContent = btn; b.onclick = fn; barEl.appendChild(b); }
+    var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "✕"; x.setAttribute("aria-label", "ปิด"); x.onclick = function () { syncBar(""); }; barEl.appendChild(x);
+    document.body.appendChild(barEl);
+  }
+  function said() { try { var m = sessionStorage.getItem("edm_sync_msg"); if (m) { sessionStorage.removeItem("edm_sync_msg"); setTimeout(function () { syncBar(m); if (!/ซ้ำ/.test(m)) setTimeout(function () { syncBar(""); }, 6000); }, 600); } } catch (e) {} }
+  /* ---------- ส่ง / ดึง / รวม ---------- */
+  function failed(r) { var S = cGet(); S.err = (r && r.msg) || "เชื่อมต่อไม่ได้"; S.errAt = Date.now(); cSet(S); return false; }
   function cloudPush(force) {
-    if (!me || !me.token || pushing) return Promise.resolve(false);
-    var data = snap(), h = hashOf(data), S = cGet(), wipe = localStorage.getItem("edm_sync_wipe") === "1";
+    if (!me || !me.token || pushing || frozen) return Promise.resolve(false);
+    var data = snap(), h = hashOf(data), S = cGet(), wipe = localStorage.getItem("edm_sync_wipe") === "1", over = !!force || wipe, em = me.email, tk = me.token;
     if (!force && h === S.h) return Promise.resolve(true);
     if (emptyLocal() && !wipe) { S.h = h; cSet(S); return Promise.resolve(true); } // ไม่สำรองทับด้วยข้อมูลว่าง (เช่น เครื่องใหม่)
-    pushing = true; var em = me.email;
-    return call({ a: "push", email: em, token: me.token, data: data }).then(function (r) {
-      pushing = false; if (!r || !r.ok) { var S2 = cGet(); S2.err = (r && r.msg) || "เชื่อมต่อไม่ได้"; S2.errAt = Date.now(); cSet(S2); return false; }
-      cSet({ email: em, h: h, at: r.ts, ok: Date.now() }); dirtySince = 0;
-      if (wipe) try { localStorage.removeItem("edm_sync_wipe"); } catch (e) {}
-      return true;
+    if (pend && !over) return h === pendL ? Promise.resolve(true) : pushMerged();
+    pushing = true;
+    var pre = over || S.cas ? Promise.resolve(null) : call({ a: "pull", email: em, token: tk, since: S.at || 0 });
+    return pre.then(function (q) {
+      if (q && !q.ok) { pushing = false; return failed(q); }
+      if (q && q.data && !q.same && !q.none) { pushing = false; return remoteNew(q); }
+      var o = { a: "push", email: em, token: tk, data: data }; if (!over) o.base = S.at || 0;
+      return call(o).then(function (r) {
+        pushing = false;
+        if (r && r.code === "conflict" && r.data) { var C = cGet(); C.cas = 1; cSet(C); return remoteNew(r); }
+        if (!r || !r.ok) return failed(r);
+        return basePut(em, r.ts, data).then(function () {
+          cSet({ email: em, h: h, at: r.ts, ok: Date.now(), cas: r.cas ? 1 : S.cas }); dirtySince = 0; if (over) { pend = null; pendL = ""; }
+          if (wipe) try { localStorage.removeItem("edm_sync_wipe"); } catch (e) {}
+          return true;
+        });
+      });
     }).catch(function () { pushing = false; return false; });
+  }
+  function poll() {   // ดูว่ามีเครื่องอื่นบันทึกใหม่ไหม: เฉพาะตอนเปิดหน้าอยู่ และใช้งานใน 15 นาทีที่ผ่านมา
+    var t = Date.now();
+    if (pushing || pend || document.visibilityState === "hidden" || t - polledAt < pollWait || (lastAct && t - lastAct > 9e5)) return;
+    polledAt = t; var S = cGet(); if (!S.at) return;
+    call({ a: "pull", email: me.email, token: me.token, since: S.at }).then(function (r) {
+      pollWait = r && r.ok ? 60000 : 300000; if (!r || !r.ok) return;
+      if (r.cas && !S.cas) { var C = cGet(); C.cas = 1; cSet(C); }
+      if (r.data && !r.same && !r.none && cGet().at === S.at) return remoteNew(r);
+    }).catch(function () { pollWait = 300000; });
+  }
+  function remoteNew(r) {   // มีข้อมูลใหม่กว่าในระบบ
+    var o; try { o = JSON.parse(r.data); } catch (e) { return false; } if (!o || !o.keys) return false;
+    pend = { ts: r.ts, data: r.data, keys: o.keys }; pendL = "";
+    if (idle()) return applyRemote();
+    return pushMerged().then(function (ok) { showNew(); return ok; });
+  }
+  function showNew() { if (pend && !frozen) syncBar("มีข้อมูลใหม่จากอีกเครื่อง บันทึกงานที่กรอกอยู่ก่อน แล้วกดแสดง", "แสดง", function () { applyRemote(true); }); }
+  var tries = 0;
+  function pushMerged() {   // กำลังใช้งานอยู่: ส่งฉบับที่รวมแล้วขึ้นระบบก่อน ยังไม่แตะข้อมูลในเครื่อง
+    var P = pend, S = cGet(), em = me && me.email; if (!P || !em || pushing) return Promise.resolve(false);
+    if (emptyLocal() || hashOf(snap()) === S.h) { pendL = hashOf(snap()); return Promise.resolve(true); }
+    pushing = true;
+    return baseGet(em, S.at).then(function (B) {
+      var L = keysNow(), lh = hashOf(snapOf(L)), M = mergeKeys(B || (lh === S.h ? L : null), L, P.keys), data = snapOf(M.keys);
+      if (data === snapOf(P.keys)) { pushing = false; pendL = lh; return true; }
+      return call({ a: "push", email: em, token: me.token, data: data, base: P.ts }).then(function (r) {
+        pushing = false;
+        if (r && r.code === "conflict" && r.data) { if (++tries > 4) { tries = 0; return false; } return remoteNew(r); }
+        if (!r || !r.ok) return failed(r);
+        tries = 0; pend = { ts: r.ts, data: data, keys: M.keys, log: (P.log || []).concat(M.log), dup: (P.dup || []).concat(M.log.dup) }; pendL = lh; dirtySince = 0;
+        var C = cGet(); C.ok = Date.now(); cSet(C); return true;
+      });
+    }).catch(function () { pushing = false; return false; });
+  }
+  function applyRemote(now) {   // เขียนฉบับที่รวมแล้วลงเครื่อง แล้วโหลดหน้าใหม่
+    var P = pend, S = cGet(), em = me && me.email; if (!P || !em || applying || pushing || frozen) return Promise.resolve(false);
+    applying = true;
+    return Promise.all([baseGet(em, S.at), tabsIdle()]).then(function (a) {
+      if (!now && (!a[1] || !idle())) { applying = false; return pushMerged().then(function () { showNew(); return true; }); }
+      return basePut(em, P.ts, P.data).then(function () {
+        applying = false; if (pend !== P || cGet().at !== S.at) return false;   // แท็บอื่นทำไปแล้ว
+        var L = keysNow(), before = snapOf(L), M = mergeKeys(emptyLocal() || (!a[0] && hashOf(before) === S.h) ? L : a[0], L, P.keys);
+        var log = (P.log || []).concat(M.log), dup = (P.dup || []).concat(M.log.dup);
+        if (log.length) { keepPrev("ก่อนรวมข้อมูลจากอีกเครื่อง"); try { var J = JSON.parse(localStorage.getItem("edm_sync_log") || "[]"); log.forEach(function (x) { var s = JSON.stringify(x.lost) || ""; J.unshift({ at: Date.now(), key: x.key, id: x.id, lost: s.length > 3000 ? "" : x.lost }); }); localStorage.setItem("edm_sync_log", JSON.stringify(J.slice(0, 40))); } catch (e) {} }
+        if (!writeKeys(M.keys)) { syncBar("พื้นที่เก็บข้อมูลในเครื่องนี้เต็ม จึงยังรวมข้อมูลจากอีกเครื่องไม่ได้ ข้อมูลเดิมยังอยู่ครบ"); return false; }
+        cSet({ email: em, h: hashOf(snapOf(P.keys)), at: P.ts, ok: Date.now(), cas: S.cas }); pend = null; pendL = ""; dirtySince = 0; syncBar("");
+        dup = dup.filter(function (x, i) { return dup.indexOf(x) === i; });
+        var msg = dup.length ? "สองเครื่องออกเลขที่ซ้ำกัน: " + dup.slice(0, 5).join(", ") + " เก็บไว้ทั้งคู่แล้ว กรุณาแก้เลขที่ 1 รายการ" : log.length ? "รวมข้อมูลจากอีกเครื่องแล้ว มี " + log.length + " รายการที่แก้ชนกัน ใช้ฉบับของเครื่องที่บันทึกทีหลัง" : "รวมข้อมูลจากอีกเครื่องแล้ว";
+        if (snap() === before) { if (dup.length) syncBar(msg); return true; }   // หน้านี้มีข้อมูลครบอยู่แล้ว ไม่ต้องโหลดใหม่
+        try { sessionStorage.setItem("edm_sync_msg", msg); } catch (e) {}
+        freeze(); tell({ reload: 1 }); location.reload(); return true;
+      });
+    }).catch(function () { applying = false; return false; });
   }
   /* สรุปข้อมูลชุดหนึ่ง (ใช้ถามผู้ใช้ตอนข้อมูลในเครื่องกับในระบบไม่ตรงกัน) */
   function keysNow() { var o = {}; CK.forEach(function (k) { var v = null; try { v = localStorage.getItem(k); } catch (e) {} if (v != null) o[k] = v; }); return o; }
@@ -464,26 +697,35 @@
     // ระบบที่เพิ่มภายหลัง (จอง / คาเฟ่): ถ้าข้อมูลบนระบบยังไม่มีระบบนั้นเลย ให้เก็บข้อมูลในเครื่องไว้ ไม่ลบทิ้ง
     var fam = function (k) { return k.split("_").slice(0, 2).join("_"); };
     var hasFam = function (k) { return NEWK.some(function (x) { return fam(x) === fam(k) && o.keys[x] != null; }); };
-    CK.forEach(function (k) { try { if (o.keys[k] != null) localStorage.setItem(k, o.keys[k]); else if (KEEP.indexOf(k) < 0 && (NEWK.indexOf(k) < 0 || hasFam(k))) localStorage.removeItem(k); } catch (e) {} });
-    try { localStorage.removeItem("edm_bill_draft"); } catch (e) {}
-    cSet({ email: me.email, h: hashOf(snap()), at: r.ts, ok: Date.now() });
-    toast("ดึงข้อมูลล่าสุดจากระบบแล้ว (บันทึกเมื่อ " + timeTh(r.ts) + ")");
-    setTimeout(function () { location.reload(); }, 900);
+    var now = keysNow(), next = {};
+    CK.forEach(function (k) { if (o.keys[k] != null) next[k] = o.keys[k]; else if (KEEP.indexOf(k) >= 0 || (NEWK.indexOf(k) >= 0 && !hasFam(k))) { if (now[k] != null) next[k] = now[k]; } });
+    var email = me.email;
+    return basePut(email, r.ts, r.data).then(function () {
+      if (!writeKeys(next)) { syncBar("พื้นที่เก็บข้อมูลในเครื่องนี้เต็ม จึงยังดึงข้อมูลล่าสุดไม่ได้ ข้อมูลเดิมยังอยู่ครบ"); return false; }
+      try { localStorage.removeItem("edm_bill_draft"); } catch (e) {}
+      cSet({ email: email, h: hashOf(snap()), at: r.ts, ok: Date.now(), cas: cGet().cas });
+      freeze(); tell({ reload: 1 });
+      toast("ดึงข้อมูลล่าสุดจากระบบแล้ว (บันทึกเมื่อ " + timeTh(r.ts) + ")");
+      setTimeout(function () { location.reload(); }, 900); return true;
+    });
   }
   function cloudTick() {
-    if (!me || !me.token) return;
+    if (!me || !me.token || frozen) return;
+    watchFrames();
     var h = hashOf(snap()), S = cGet();
-    if (h === S.h) { dirtySince = 0; return; }
+    if (h !== lastH) { if (lastH) formDirty = false; lastH = h; }   // เพิ่งบันทึก = ไม่มีงานค้างในฟอร์ม
+    if (pend) { if (idle()) { applyRemote(); return; } if (h === pendL) return; }
+    if (h === S.h) { dirtySince = 0; poll(); return; }
     if (!dirtySince) dirtySince = Date.now();
-    if (Date.now() - dirtySince > 20000) cloudPush();
+    if (Date.now() - dirtySince > 20000) cloudPush(); else poll();
   }
   function cloudInit() {
-    if (cloudOn || !me || !me.token) return; cloudOn = true;
+    if (cloudOn || !me || !me.token) return; cloudOn = true; watchDoc(window); watchFrames(); said();
     var S = cGet(), mine = S.email === me.email, other = !mine && S.email ? S.email : ""; // other = เครื่องนี้เคยเป็นข้อมูลของอีเมลอื่น
     if (!mine) S = { email: me.email, h: "", at: 0 };
     var wipe = localStorage.getItem("edm_sync_wipe") === "1";
-    var begin = function () { if (!cloudTimer) cloudTimer = setInterval(cloudTick, 15000); if (!cGet().h) cloudPush(); else cloudTick(); };
-    if (wipe) { cloudPush(true).then(begin); return; }
+    var begin = function (quiet) { if (!cloudTimer) cloudTimer = setInterval(cloudTick, 15000); lastH = lastH || hashOf(snap()); polledAt = Date.now(); if (quiet === true) return; if (!cGet().h) cloudPush(); else cloudTick(); };
+    if (wipe) { cloudPush(true).then(function () { begin(); }); return; }
     call({ a: "pull", email: me.email, token: me.token, since: mine ? S.at || 0 : 0 }).then(function (r) {
       if (other && r && r.ok && !emptyLocal()) {
         // เปลี่ยนบัญชีบนเครื่องเดียวกัน: ไม่เอาข้อมูลของบัญชีเดิมไปปนกับบัญชีนี้
@@ -492,25 +734,39 @@
           CK.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
           cSet({ email: me.email, h: "", at: 0 }); setTimeout(function () { location.reload(); }, 300); return;
         }
-        cSet(S); cloudPush(true).then(begin); return;
+        cSet(S); cloudPush(true).then(function () { begin(); }); return;
       }
-      if (!r || !r.ok || r.none || r.same || !r.data) { if (r && r.ok && (r.same || r.none) && !mine) cSet(S); begin(); return; }
+      if (r && r.cas) { S.cas = 1; if (mine) { var Sc = cGet(); Sc.cas = 1; cSet(Sc); } }
+      if (!r || !r.ok || r.none || r.same || !r.data) {
+        if (r && r.ok && (r.same || r.none) && !mine) cSet(S);
+        var cur = snap();   // สมาชิกเดิม: เครื่องที่ตรงกับในระบบอยู่แล้ว จำไว้เป็นฉบับตั้งต้นสำหรับรวมรายการ
+        if (r && r.same && mine && S.at && hashOf(cur) === S.h) baseGet(me.email, S.at).then(function (b) { if (!b) return basePut(me.email, S.at, cur); }).then(begin, begin); else begin();
+        return;
+      }
+      if (!mine || !S.at) return firstMeet(r, S, mine, begin);
+      return baseGet(me.email, S.at).then(function (b) {
+        if (!b || emptyLocal()) return firstMeet(r, S, mine, begin);
+        begin(true); return remoteNew(r);   // รู้ฉบับตั้งต้น → รวมรายการของทุกเครื่อง ไม่ต้องถาม
+      });
+    }).catch(function () { begin(); });
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") cloudPush(); else { polledAt = 0; cloudTick(); } });
+  }
+  /* เครื่องนี้ยังไม่มีฉบับตั้งต้น (เพิ่งเข้าสู่ระบบ / ข้อมูลเก่าก่อนมีระบบรวม) → ทางเดิมทุกอย่าง */
+  function firstMeet(r, S, mine, begin) {
       var local = snap();
       if (emptyLocal() || (mine && hashOf(local) === S.h)) return cloudRestore(r); // เครื่องนี้ไม่มีอะไรใหม่ → ใช้ข้อมูลจากระบบ
       var cl = {}; try { cl = summ(JSON.parse(r.data).keys || {}); } catch (e) { cl = { txt: "", total: 0 }; }
       var lo = summ(keysNow());
       // ข้อมูลตัวอย่าง ไม่ทับข้อมูลจริง: เครื่องนี้มีแต่ตัวอย่าง → ใช้ข้อมูลจากระบบ · ระบบมีแต่ตัวอย่าง → สำรองข้อมูลจริงในเครื่องขึ้นระบบ
       if (lo.demo && !cl.demo && cl.total) return cloudRestore(r);
-      if (cl.demo && !lo.demo && lo.total) { cSet(S); cloudPush(true).then(begin); return; }
+      if (cl.demo && !lo.demo && lo.total) { cSet(S); cloudPush(true).then(function () { begin(); }); return; }
       var msg = "ข้อมูลในเครื่องนี้ ไม่ตรงกับข้อมูลที่สำรองไว้ในระบบ\n\n☁️ ในระบบ (บันทึกเมื่อ " + timeTh(r.ts) + ")\n" + cl.txt + "\n\n📱 ในเครื่องนี้\n" + lo.txt +
         "\n\nตกลง = ใช้ข้อมูลในระบบ ☁️\nยกเลิก = ใช้ข้อมูลในเครื่องนี้ 📱 แล้วสำรองทับในระบบ\n\n(ข้อมูลอีกชุดเก็บสำรองไว้ ย้อนกลับได้ที่ สำรอง / กู้คืนข้อมูล)";
       if (confirm(msg)) return cloudRestore(r);
       try { localStorage.setItem("edm_sync_prev", JSON.stringify({ at: Date.now(), why: "ข้อมูลในระบบที่ถูกแทน (บันทึกเมื่อ " + timeTh(r.ts) + ")", data: r.data })); } catch (e) {}
-      cSet(S); cloudPush(true).then(begin);
-    }).catch(begin);
-    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") cloudPush(); });
+      cSet(S); cloudPush(true).then(function () { begin(); });
   }
-  function cloudStop() { cloudOn = false; if (cloudTimer) clearInterval(cloudTimer); cloudTimer = null; }
+  function cloudStop() { cloudOn = false; if (cloudTimer) clearInterval(cloudTimer); cloudTimer = null; pend = null; pendL = ""; syncBar(""); }
   function cloudLine() { var S = cGet(); return S.email && me && S.email === me.email && S.ok ? "☁️ สำรองขึ้นระบบแล้ว · " + timeTh(S.ok) : "☁️ ยังไม่ได้สำรองขึ้นระบบ"; }
 
   function startEmbed() {
@@ -573,6 +829,7 @@
     try { localStorage.setItem("edm_sync_prev", JSON.stringify({ at: Date.now(), why: "ข้อมูลก่อนกดย้อนกลับ", data: cur })); localStorage.removeItem("edm_bill_draft"); } catch (e) {}
     if (me && me.token) cloudPush(true); return true;
   }
+  window.EDM_MERGE = mergeKeys;
   window.EDM_MEMBER = { get me() { return me; }, prev: prevGet, prevRestore: prevRestore, summ: function (data) { try { return summ(JSON.parse(data).keys || {}); } catch (e) { return null; } }, allowed: function (k) { return allowed(me, k); }, buyUrl: buyUrl, sysList: function () { return sysList(me); }, call: call, check: check, openGate: openGate, push: cloudPush, cloud: cGet, ping: function () { return call({ a: "ping" }); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
